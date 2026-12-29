@@ -1,296 +1,487 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Zaiqa | ज़ायका</title>
 <style>
   :root {
-    --radius: 16px;
-    --gold: #e2a85c;
-    --gold-soft: rgba(226, 168, 92, 0.14);
-    --sage: #72b894;
-    --sage-soft: rgba(114, 184, 148, 0.14);
-    --rose: #d4726a;
+    --radius: 18px;
+    --saffron: #f59e0b;
+    --turmeric: #eab308;
+    --chili: #ef4444;
+    --mint: #10b981;
   }
 
-  /* ===== DARK: Espresso Obsidian + Soft Warm Glow (No harsh chamak) ===== */
-  [data-theme="dark"] {
-    --bg: #0e1013;
-    --bg-grad: radial-gradient(circle at 50% -10%, #1c1917 0%, #0e1013 65%);
-    --card: #16191f;
-    --card2: #1d2129;
-    --border: rgba(255, 255, 255, 0.08);
-    --border-accent: rgba(226, 168, 92, 0.35);
-    --text: #ece7df;
-    --muted: #9a9389;
-    --accent: var(--gold);
-    --accent2: var(--sage);
-    --accent-text: #1a1208;
-    --chip-bg: rgba(226, 168, 92, 0.12);
-    --chip-text: #e8be82;
-    --sage-chip-bg: rgba(114, 184, 148, 0.12);
-    --sage-chip-text: #8fd0ad;
-    --soft-glow: 0 0 22px rgba(226, 168, 92, 0.10);
-    --soft-glow-strong: 0 0 28px rgba(226, 168, 92, 0.18);
-    --modal-bg: rgba(6, 7, 9, 0.78);
-    --input-bg: #12151a;
-  }
-
-  /* ===== LIGHT: Warm Ivory + Copper ===== */
+  /* ===== LIGHT THEME (Warm Cream like screenshot) ===== */
   [data-theme="light"] {
-    --bg: #f6f2ea;
-    --bg-grad: radial-gradient(circle at 50% -10%, #fffdf9 0%, #efe9de 70%);
+    --bg: #faf3e8;
+    --bg2: #f3e6d3;
     --card: #ffffff;
-    --card2: #f8f4ec;
-    --border: rgba(60, 45, 30, 0.10);
-    --border-accent: rgba(184, 115, 51, 0.38);
-    --text: #24201c;
-    --muted: #73695e;
-    --accent: #b87333;
-    --accent2: #2f855a;
-    --accent-text: #ffffff;
-    --chip-bg: rgba(184, 115, 51, 0.12);
-    --chip-text: #8c521b;
-    --sage-chip-bg: rgba(47, 133, 90, 0.12);
-    --sage-chip-text: #246b47;
-    --soft-glow: 0 4px 18px rgba(184, 115, 51, 0.10);
-    --soft-glow-strong: 0 6px 24px rgba(184, 115, 51, 0.18);
-    --modal-bg: rgba(24, 20, 16, 0.55);
-    --input-bg: #f8f4ec;
+    --card2: #fdf6ec;
+    --chip: #ffffff;
+    --chip-active-bg: #fdf0dd;
+    --border: #ebd9bf;
+    --text: #1f1a17;
+    --muted: #7c6a58;
+    --accent: #c96a1b;
+    --accent-solid: #d97706;
+    --accent2: #059669;
+    --danger: #dc2626;
+    --shadow: rgba(180, 110, 30, 0.18);
+    --overlay: rgba(30, 20, 10, 0.55);
+  }
+
+  /* ===== DARK THEME (Masala Night) ===== */
+  [data-theme="dark"] {
+    --bg: #140e0a;
+    --bg2: #241710;
+    --card: #211610;
+    --card2: #2d1f16;
+    --chip: #2a1d15;
+    --chip-active-bg: #3d2818;
+    --border: #4a3322;
+    --text: #f5e9da;
+    --muted: #b79c82;
+    --accent: #f59e0b;
+    --accent-solid: #f59e0b;
+    --accent2: #34d399;
+    --danger: #f87171;
+    --shadow: rgba(245, 158, 11, 0.25);
+    --overlay: rgba(0, 0, 0, 0.75);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Arabic", system-ui, sans-serif;
-    background: var(--bg-grad);
+    font-family: "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Arabic", sans-serif;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
     color: var(--text);
     min-height: 100vh;
-    padding: 18px 16px 48px;
-    line-height: 1.55;
-    transition: background 0.35s ease, color 0.35s ease;
+    padding: 16px 14px 60px;
+    line-height: 1.5;
+    transition: background 0.35s, color 0.35s;
   }
 
-  .container { max-width: 1020px; margin: 0 auto; }
+  .container { max-width: 860px; margin: 0 auto; }
 
-  /* ===== Top Bar (No overlap on mobile) ===== */
-  .topbar {
+  /* ===== TOP BAR ===== */
+  .top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 6px 0 20px;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
     gap: 10px;
+    margin-bottom: 14px;
   }
 
-  .brand-icon {
-    font-size: 1.7rem;
-    line-height: 1;
-    filter: drop-shadow(0 0 8px rgba(226, 168, 92, 0.28));
-  }
-
-  .brand h1 {
-    font-size: 1.55rem;
-    font-weight: 800;
-    letter-spacing: 0.4px;
-    color: var(--text);
-  }
-
-  .brand h1 span {
-    color: var(--accent);
-    font-weight: 700;
-  }
-
-  .theme-btn {
+  .theme-toggle {
     background: var(--card);
-    border: 1px solid var(--border-accent);
-    color: var(--accent);
-    padding: 9px 14px;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 600;
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    font-size: 1.2rem;
     cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    box-shadow: var(--soft-glow);
-    transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 14px var(--shadow);
+    transition: transform 0.25s;
+    flex-shrink: 0;
   }
-  .theme-btn:hover {
-    background: var(--card2);
-    box-shadow: var(--soft-glow-strong);
+  .theme-toggle:hover { transform: rotate(20deg) scale(1.06); }
+
+  /* ===== HEADER ===== */
+  header { text-align: center; margin-bottom: 16px; }
+
+  .owner-wrap { display: flex; justify-content: center; margin-bottom: 10px; }
+
+  .owner-name {
+    display: inline-block;
+    padding: 7px 22px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    direction: rtl;
+    color: #fff;
+    font-family: "Noto Nastaliq Urdu", "Noto Sans Arabic", "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, rgba(245,158,11,0.25), rgba(16,185,129,0.25));
+    border: 1.5px solid var(--accent-solid);
+    border-radius: 999px;
+    text-shadow: 0 0 8px rgba(245,158,11,0.9);
+    box-shadow: 0 0 16px rgba(245,158,11,0.4);
+    animation: ownerGlow 2.6s ease-in-out infinite;
+  }
+  [data-theme="light"] .owner-name {
+    color: #5c2d05;
+    text-shadow: 0 0 6px rgba(217,119,6,0.35);
   }
 
-  .subtitle {
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.9rem;
-    margin: -8px 0 22px;
+  @keyframes ownerGlow {
+    0%, 100% { box-shadow: 0 0 12px rgba(245,158,11,0.35); transform: scale(1); }
+    50% { box-shadow: 0 0 26px rgba(245,158,11,0.85); transform: scale(1.025); }
   }
 
-  /* ===== Main Tabs ===== */
-  .tabs {
+  header h1 {
+    font-size: 1.9rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, var(--saffron), var(--chili), var(--accent-solid));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 0.5px;
+  }
+
+  header p { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+
+  /* ===== MAIN NAV TABS ===== */
+  .main-nav {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
 
-  .tab-btn {
+  .nav-btn {
+    flex: 1;
+    min-width: 130px;
     background: var(--card);
     color: var(--text);
-    border: 1px solid var(--border);
-    padding: 9px 16px;
-    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    padding: 11px 14px;
+    border-radius: 14px;
     cursor: pointer;
-    font-size: 0.88rem;
-    font-weight: 600;
-    transition: all 0.2s;
-  }
-
-  .tab-btn:hover {
-    border-color: var(--border-accent);
-    background: var(--card2);
-  }
-
-  .tab-btn.active {
-    background: var(--chip-bg);
-    color: var(--chip-text);
-    border-color: var(--border-accent);
-    box-shadow: var(--soft-glow);
-  }
-
-  /* ===== Search ===== */
-  .search-box {
+    font-size: 0.9rem;
+    font-weight: 700;
     display: flex;
-    gap: 10px;
-    margin: 14px 0 18px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .nav-btn:hover { border-color: var(--accent-solid); transform: translateY(-2px); }
+  .nav-btn.active {
+    background: var(--accent-solid);
+    color: #fff;
+    border-color: var(--accent-solid);
   }
 
-  .search-box input {
+  .badge-count {
+    background: var(--danger);
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-weight: 800;
+  }
+
+  /* ===== SMART SEARCH ROW ===== */
+  .search-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .search-row input {
     flex: 1;
-    padding: 11px 15px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--input-bg);
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
     color: var(--text);
     font-size: 0.95rem;
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px var(--shadow);
   }
-  .search-box input:focus {
-    border-color: var(--border-accent);
-    box-shadow: var(--soft-glow);
+  .search-row input:focus { border-color: var(--accent-solid); }
+
+  .surprise-btn {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    padding: 0 16px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: transform 0.2s;
+  }
+  .surprise-btn:hover { transform: scale(1.08); border-color: var(--accent-solid); }
+
+  /* ===== CATEGORY PILLS ===== */
+  .category-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
   }
 
-  /* ===== Dish Grid ===== */
+  .pill {
+    background: var(--chip);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px var(--shadow);
+  }
+  .pill:hover { border-color: var(--accent-solid); }
+  .pill.active {
+    background: var(--chip-active-bg);
+    color: var(--accent);
+    border-color: var(--accent-solid);
+  }
+
+  /* ===== SECTION HEADING ===== */
+  .section-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  /* ===== DISH CARDS (like screenshot) ===== */
   .dish-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 14px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 640px) {
+    .dish-grid { grid-template-columns: 1fr 1fr; }
   }
 
   .dish-card {
     background: var(--card);
     border-radius: var(--radius);
-    padding: 16px;
+    padding: 16px 18px;
     cursor: pointer;
-    border: 1px solid var(--border);
-    transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s, background 0.22s;
+    border: 1.5px solid var(--border);
+    transition: all 0.22s;
     position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
+    box-shadow: 0 3px 12px var(--shadow);
   }
-
   .dish-card:hover {
-    border-color: var(--border-accent);
-    background: var(--card2);
-    transform: translateY(-2px);
-    box-shadow: var(--soft-glow);
+    transform: translateY(-3px);
+    border-color: var(--accent-solid);
   }
 
-  .dish-head {
+  .dish-top {
     display: flex;
-    align-items: flex-start;
     justify-content: space-between;
+    align-items: flex-start;
     gap: 8px;
   }
 
-  .dish-card h3 { font-size: 1.03rem; font-weight: 700; }
-  .dish-card .hi { color: var(--accent); font-size: 0.9rem; margin-top: 2px; }
+  .dish-title-wrap { flex: 1; }
 
-  .gut-badge {
-    background: var(--sage-chip-bg);
-    color: var(--sage-chip-text);
-    border: 1px solid rgba(114, 184, 148, 0.28);
-    padding: 3px 8px;
-    border-radius: 999px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    white-space: nowrap;
+  .dish-title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
   }
+
+  .dish-hi {
+    color: var(--accent);
+    font-size: 0.94rem;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .fav-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.35rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 2px;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .fav-btn:hover { transform: scale(1.25); }
 
   .dish-meta {
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
-    font-size: 0.8rem;
+    margin-top: 10px;
+    font-size: 0.82rem;
     color: var(--muted);
+    font-weight: 600;
   }
 
-  /* ===== Modal ===== */
+  .dish-tag {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ===== CATEGORY MENU VIEW ===== */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 640px) {
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .menu-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 3px 12px var(--shadow);
+  }
+  .menu-card:hover {
+    border-color: var(--accent-solid);
+    transform: translateY(-3px);
+  }
+  .menu-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .menu-icon {
+    font-size: 1.6rem;
+    background: var(--card2);
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border);
+  }
+  .menu-card h3 { font-size: 1.05rem; font-weight: 800; }
+  .menu-card .hi { color: var(--accent); font-size: 0.85rem; font-weight: 600; }
+  .menu-preview {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.45;
+  }
+  .menu-count {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent2);
+  }
+
+  /* ===== MODAL ===== */
   .modal-overlay {
     position: fixed;
     inset: 0;
-    background: var(--modal-bg);
-    backdrop-filter: blur(6px);
+    background: var(--overlay);
     display: none;
     align-items: flex-start;
     justify-content: center;
-    padding: 24px 12px;
+    padding: 24px 14px;
     overflow-y: auto;
-    z-index: 100;
+    z-index: 200;
   }
   .modal-overlay.show { display: flex; }
 
   .modal {
     background: var(--card);
     border-radius: var(--radius);
-    max-width: 740px;
+    max-width: 680px;
     width: 100%;
-    padding: 24px;
+    padding: 24px 22px;
     position: relative;
-    border: 1px solid var(--border-accent);
-    box-shadow: 0 18px 50px rgba(0,0,0,0.45), var(--soft-glow);
+    border: 1.5px solid var(--border);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
   }
 
   .modal-close {
     position: absolute;
     top: 14px; right: 14px;
-    background: var(--card2);
-    color: var(--text);
-    border: 1px solid var(--border);
+    background: var(--danger);
+    color: #fff;
+    border: none;
     width: 34px; height: 34px;
     border-radius: 50%;
-    font-size: 1rem;
+    font-size: 1.05rem;
     cursor: pointer;
-    transition: border-color 0.2s, color 0.2s;
+    transition: transform 0.2s;
   }
-  .modal-close:hover {
-    border-color: var(--rose);
-    color: var(--rose);
+  .modal-close:hover { transform: rotate(90deg); }
+
+  .modal-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding-right: 36px;
   }
 
-  .modal h2 { font-size: 1.45rem; margin-bottom: 2px; padding-right: 36px; }
-  .modal .hi-title { color: var(--accent); font-size: 1.05rem; margin-bottom: 14px; }
+  .modal h2 { font-size: 1.45rem; font-weight: 900; }
+  .modal .hi-title { color: var(--accent); font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; }
+
+  .meta-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 12px 0 18px;
+    padding: 10px 14px;
+    background: var(--card2);
+    border-radius: 12px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    border-left: 4px solid var(--accent-solid);
+  }
+
+  .section-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin: 16px 0 8px;
+    padding-left: 8px;
+    border-left: 4px solid var(--accent-solid);
+  }
+  .section-title.opt { border-color: var(--accent2); }
+
+  ul.ing-list { list-style: none; }
+  ul.ing-list li {
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.9rem;
+  }
+  ul.ing-list li span.hi { color: var(--muted); }
+
+  .steps { counter-reset: s; list-style: none; }
+  .steps li {
+    counter-increment: s;
+    padding: 7px 0 7px 34px;
+    position: relative;
+    font-size: 0.9rem;
+  }
+  .steps li::before {
+    content: counter(s);
+    position: absolute;
+    left: 0; top: 7px;
+    width: 24px; height: 24px;
+    background: var(--accent-solid);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 0.8rem;
+  }
+  .steps.hi li::before { background: var(--accent2); }
 
   .lang-toggle {
     display: inline-flex;
@@ -303,215 +494,87 @@
   .lang-toggle button {
     background: transparent;
     border: none;
-    color: var(--muted);
+    color: var(--text);
     padding: 5px 14px;
     border-radius: 999px;
     cursor: pointer;
-    font-size: 0.8rem;
-    font-weight: 600;
+    font-size: 0.82rem;
+    font-weight: 700;
   }
   .lang-toggle button.active {
-    background: var(--chip-bg);
-    color: var(--chip-text);
+    background: var(--accent-solid);
+    color: #fff;
   }
 
-  .meta-row {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    align-items: center;
-    margin-bottom: 16px;
-    padding: 10px 14px;
-    background: var(--card2);
-    border-radius: 12px;
-    font-size: 0.86rem;
-    border: 1px solid var(--border);
-  }
-
-  .timer-jump-btn {
-    margin-left: auto;
-    background: var(--chip-bg);
-    color: var(--chip-text);
-    border: 1px solid var(--border-accent);
-    padding: 5px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 0.78rem;
-    font-weight: 600;
-  }
-
-  /* ===== Pet / Digestion Analysis Box ===== */
-  .pet-box {
-    background: var(--sage-chip-bg);
-    border: 1px solid rgba(114, 184, 148, 0.28);
-    border-radius: 12px;
-    padding: 14px 16px;
-    margin: 14px 0;
-  }
-  .pet-box h4 {
-    color: var(--sage);
-    font-size: 0.95rem;
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .pet-score {
-    display: inline-block;
-    background: rgba(114, 184, 148, 0.22);
-    color: var(--sage);
-    padding: 2px 9px;
-    border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    margin-left: 6px;
-  }
-  .pet-box ul {
-    list-style: none;
-    font-size: 0.87rem;
-    color: var(--text);
-  }
-  .pet-box ul li {
-    padding: 3px 0 3px 18px;
-    position: relative;
-  }
-  .pet-box ul li::before {
-    content: "•";
-    color: var(--sage);
-    position: absolute;
-    left: 4px;
-    font-weight: 900;
-  }
-  .pet-box .hi-pet { color: var(--muted); margin-top: 8px; font-size: 0.85rem; }
-
-  .section-title {
-    font-size: 0.95rem;
-    font-weight: 700;
-    margin: 16px 0 8px;
-    padding-left: 10px;
-    border-left: 3px solid var(--accent);
-  }
-  .section-title.opt { border-color: var(--accent2); }
-
-  ul.ing-list { list-style: none; }
-  ul.ing-list li {
-    padding: 6px 0;
-    border-bottom: 1px dashed var(--border);
-    font-size: 0.89rem;
-  }
-  ul.ing-list li span.hi { color: var(--muted); }
-
-  .steps { counter-reset: s; list-style: none; }
-  .steps li {
-    counter-increment: s;
-    padding: 7px 0 7px 36px;
-    position: relative;
-    font-size: 0.89rem;
-  }
-  .steps li::before {
-    content: counter(s);
-    position: absolute;
-    left: 0; top: 7px;
-    width: 24px; height: 24px;
-    background: var(--chip-bg);
-    color: var(--chip-text);
-    border: 1px solid var(--border-accent);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 0.78rem;
-  }
-  .steps.hi li::before {
-    background: var(--sage-chip-bg);
-    color: var(--sage-chip-text);
-    border-color: rgba(114, 184, 148, 0.3);
-  }
-
-  /* ===== Timer ===== */
+  /* ===== TIMER ===== */
   .timer-panel {
     background: var(--card);
     border-radius: var(--radius);
-    padding: 36px 22px;
+    padding: 34px 20px;
     text-align: center;
-    border: 1px solid var(--border);
-    box-shadow: var(--soft-glow);
+    border: 1.5px solid var(--border);
+    box-shadow: 0 4px 16px var(--shadow);
   }
-
   .timer-display {
-    font-size: 3.8rem;
-    font-weight: 700;
+    font-size: 3.6rem;
+    font-weight: 800;
     font-family: "Courier New", monospace;
     color: var(--accent);
-    margin: 18px 0;
+    margin: 16px 0;
     letter-spacing: 4px;
-    text-shadow: 0 0 18px rgba(226, 168, 92, 0.22);
   }
-
   .timer-inputs {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     justify-content: center;
     flex-wrap: wrap;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
-
   .timer-inputs input {
     width: 110px;
     padding: 10px 12px;
     border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--input-bg);
+    border: 1.5px solid var(--border);
+    background: var(--card2);
     color: var(--text);
-    font-size: 0.95rem;
+    font-size: 1rem;
     text-align: center;
-    outline: none;
   }
-  .timer-inputs input:focus { border-color: var(--border-accent); }
 
   .btn {
-    padding: 10px 20px;
+    padding: 11px 20px;
     border-radius: 10px;
-    border: 1px solid transparent;
+    border: none;
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.2s;
   }
-  .btn-primary {
-    background: var(--chip-bg);
-    color: var(--chip-text);
-    border-color: var(--border-accent);
-    box-shadow: var(--soft-glow);
-  }
-  .btn-primary:hover { box-shadow: var(--soft-glow-strong); }
+  .btn-primary { background: var(--accent-solid); color: #fff; }
+  .btn-primary:hover { filter: brightness(1.1); }
   .btn-secondary {
     background: var(--card2);
     color: var(--text);
-    border-color: var(--border);
+    border: 1.5px solid var(--border);
   }
-  .btn-secondary:hover { border-color: var(--border-accent); }
-  .btn-danger {
-    background: rgba(212, 114, 106, 0.14);
-    color: var(--rose);
-    border-color: rgba(212, 114, 106, 0.3);
-  }
-  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
   .hidden { display: none !important; }
-  .empty { text-align: center; padding: 50px 16px; color: var(--muted); }
 
-  @media (max-width: 600px) {
-    .brand h1 { font-size: 1.25rem; }
-    .timer-display { font-size: 2.7rem; }
-    .modal { padding: 18px; }
-    .dish-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-    .dish-card { padding: 13px; }
-    .dish-card h3 { font-size: 0.94rem; }
+  .empty {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 600;
   }
-  @media (max-width: 420px) {
-    .dish-grid { grid-template-columns: 1fr; }
+
+  @media (max-width: 520px) {
+    header h1 { font-size: 1.55rem; }
+    .owner-name { font-size: 0.95rem; padding: 6px 16px; }
+    .timer-display { font-size: 2.7rem; }
+    .nav-btn { min-width: 100px; font-size: 0.82rem; padding: 10px 8px; }
   }
 </style>
 </head>
@@ -520,55 +583,90 @@
 <div class="container">
 
   <!-- Top Bar -->
-  <div class="topbar">
-    <div class="brand">
-      <span class="brand-icon">🍳</span>
-      <h1>Zaiqa <span>| ज़ायका</span></h1>
+  <div class="top-bar">
+    <span style="font-size:0.85rem; color:var(--muted); font-weight:700;">
+      🍳 Smart Kitchen
+    </span>
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">☀️</button>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="owner-wrap">
+      <div class="owner-name">🌹محمد شريف ا لحق🌹</div>
     </div>
-    <button class="theme-btn" id="themeToggle">🌙 Dark</button>
+    <h1>🍳 Zaiqa | ज़ायका</h1>
+    <p>Smart Cooking Assistant · Required + Optional · Hindi &amp; English</p>
+  </header>
+
+  <!-- Main Nav -->
+  <div class="main-nav" id="mainNav">
+    <button class="nav-btn active" data-view="recipes">🍽️ Recipes</button>
+    <button class="nav-btn" data-view="menu">📋 Category Menu</button>
+    <button class="nav-btn" data-view="favorites">❤️ Favourites <span class="badge-count" id="favBadge">0</span></button>
+    <button class="nav-btn" data-view="timer">⏲️ Timer</button>
   </div>
 
-  <p class="subtitle">Cooking Assistant · कुकिंग असिस्टेंट · Kebab, Cakes, Islamic &amp; Gut-Friendly Dishes</p>
-
-  <!-- Main Tabs -->
-  <div class="tabs" id="mainTabs">
-    <button class="tab-btn active" data-tab="recipes">🍽️ Recipes / रेसिपी</button>
-    <button class="tab-btn" data-tab="timer">⏲️ Timer / टाइमर</button>
-  </div>
-
-  <!-- RECIPES VIEW -->
+  <!-- ===== RECIPES VIEW ===== -->
   <section id="recipesView">
-    <div class="tabs" id="categoryTabs"></div>
+    <div class="search-row">
+      <input type="text" id="searchInput"
+             placeholder="Search dish, kebab, cake, ice cream... / डिश खोजें..." />
+      <button class="surprise-btn" id="surpriseBtn" title="Surprise me!">🎲</button>
+    </div>
 
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Search dish, kebab, cake, healthy... / डिश खोजें..." />
+    <div class="category-pills" id="categoryPills"></div>
+
+    <div class="section-info">
+      <span id="sectionTitle">All Dishes</span>
+      <span id="resultCount"></span>
     </div>
 
     <div class="dish-grid" id="dishGrid"></div>
     <div class="empty hidden" id="emptyState">😕 Koi dish nahi mili / कोई डिश नहीं मिली</div>
   </section>
 
-  <!-- TIMER VIEW -->
+  <!-- ===== CATEGORY MENU VIEW ===== -->
+  <section id="menuView" class="hidden">
+    <div class="section-info">
+      <span>📋 Full Category Menu / सभी श्रेणियाँ</span>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <!-- ===== FAVORITES VIEW ===== -->
+  <section id="favoritesView" class="hidden">
+    <div class="section-info">
+      <span>❤️ Aapke Favourite Dishes / आपकी पसंदीदा डिश</span>
+      <span id="favCountText"></span>
+    </div>
+    <div class="dish-grid" id="favGrid"></div>
+    <div class="empty hidden" id="favEmpty">
+      ❤️ Abhi tak koi favourite nahi! Dish card par heart dabao.
+    </div>
+  </section>
+
+  <!-- ===== TIMER VIEW ===== -->
   <section id="timerView" class="hidden">
     <div class="timer-panel">
       <h2>⏲️ Cooking Timer / कुकिंग टाइमर</h2>
-      <div class="timer-display" id="timerDisplay">02:00</div>
+      <div class="timer-display" id="timerDisplay">00:00</div>
       <div class="timer-inputs">
-        <input type="number" id="minInput" min="0" max="240" value="2" placeholder="Min" />
+        <input type="number" id="minInput" min="0" max="180" value="2" placeholder="Min" />
         <button class="btn btn-primary" id="startTimerBtn">▶ Start</button>
         <button class="btn btn-secondary" id="pauseTimerBtn">⏸ Pause</button>
         <button class="btn btn-danger" id="resetTimerBtn">↺ Reset</button>
       </div>
-      <p style="color: var(--muted); font-size: 0.88rem; margin-top: 8px;">
+      <p style="color: var(--muted); font-size: 0.86rem; font-weight: 600;">
         Quick preset:
-        <span id="presets" style="display:inline-flex; gap:6px; margin-left:8px; flex-wrap:wrap;"></span>
+        <span id="presets" style="display:inline-flex; gap:6px; margin-left:6px; flex-wrap:wrap;"></span>
       </p>
     </div>
   </section>
 
 </div>
 
-<!-- MODAL -->
+<!-- ===== DETAIL MODAL ===== -->
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal" id="modalContent"></div>
 </div>
@@ -579,1972 +677,1338 @@
 ============================================================ */
 const themeToggle = document.getElementById("themeToggle");
 const htmlEl = document.documentElement;
-const savedTheme = localStorage.getItem("zaiqa-theme-v2") || "dark";
-htmlEl.setAttribute("data-theme", savedTheme);
-updateThemeBtn(savedTheme);
 
-function updateThemeBtn(theme) {
-  themeToggle.textContent = theme === "dark" ? "🌙 Dark" : "☀️ Light";
-}
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem("zaiqa-theme") || "light"; } catch(e) {}
+htmlEl.setAttribute("data-theme", savedTheme);
+themeToggle.textContent = savedTheme === "dark" ? "🌙" : "☀️";
 
 themeToggle.onclick = () => {
-  const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  const cur = htmlEl.getAttribute("data-theme");
+  const next = cur === "dark" ? "light" : "dark";
   htmlEl.setAttribute("data-theme", next);
-  localStorage.setItem("zaiqa-theme-v2", next);
-  updateThemeBtn(next);
+  themeToggle.textContent = next === "dark" ? "🌙" : "☀️";
+  try { localStorage.setItem("zaiqa-theme", next); } catch(e) {}
 };
 
 /* ============================================================
-   RECIPE DATABASE (36+ recipes, Bilingual + Pet Analysis)
+   FAVORITES (localStorage)
+============================================================ */
+let FAVORITES = [];
+try {
+  FAVORITES = JSON.parse(localStorage.getItem("zaiqa-favs") || "[]");
+} catch(e) { FAVORITES = []; }
+
+function saveFavorites() {
+  try { localStorage.setItem("zaiqa-favs", JSON.stringify(FAVORITES)); } catch(e) {}
+  updateFavBadge();
+}
+
+function isFav(id) { return FAVORITES.includes(id); }
+
+function toggleFav(id, event) {
+  if (event) event.stopPropagation();
+  if (isFav(id)) {
+    FAVORITES = FAVORITES.filter(x => x !== id);
+  } else {
+    FAVORITES.push(id);
+  }
+  saveFavorites();
+  // Refresh current view
+  if (currentView === "recipes") renderDishes(searchInputEl.value);
+  if (currentView === "favorites") renderFavorites();
+  if (currentView === "menu") renderMenuCards();
+}
+
+function updateFavBadge() {
+  document.getElementById("favBadge").textContent = FAVORITES.length;
+}
+
+/* ============================================================
+   CATEGORIES DATA (with icons & bilingual titles)
+============================================================ */
+const CATEGORY_META = {
+  "Breakfast":          { icon: "🌅", hi: "नाश्ता" },
+  "Lunch":              { icon: "🍛", hi: "दोपहर का खाना" },
+  "Dinner":             { icon: "🌙", hi: "रात का खाना" },
+  "Fast Food":          { icon: "🍟", hi: "फास्ट फूड" },
+  "Sweet":              { icon: "🍮", hi: "मिठाई" },
+  "Ice Cream & Unique": { icon: "🍨", hi: "आइसक्रीम व खास" },
+  "Cakes & Bakes":      { icon: "🎂", hi: "केक व बेक" },
+  "Islamic & Festive":  { icon: "🌙", hi: "इस्लामिक व त्योहार" }
+};
+
+/* ============================================================
+   RECIPE DATABASE
 ============================================================ */
 const RECIPES = {
 
-  /* ==================== PET / GUT CARE ==================== */
-  "Pet Care / पेट के लिए": {
-    "moong_khichdi": {
-      emoji: "🥣", name_en: "Moong Dal Khichdi", name_hi: "मूंग दाल खिचड़ी",
-      time_min: 25, servings: 2, gut_score: 10,
-      gut_tag_en: "Uttam / Easy to Digest", gut_tag_hi: "पेट के लिए सर्वोत्तम",
-      required: [
-        { en: "Moong dal - 1/2 cup", hi: "मूंग दाल - 1/2 कप" },
-        { en: "Rice - 1/2 cup", hi: "चावल - 1/2 कप" },
-        { en: "Water - 3 cups", hi: "पानी - 3 कप" },
-        { en: "Salt, turmeric", hi: "नमक, हल्दी" },
-        { en: "Ghee - 1 tsp", hi: "घी - 1 चम्मच" }
-      ],
-      optional: [
-        { en: "Cumin seeds (jeera)", hi: "जीरा" },
-        { en: "Grated ginger", hi: "कद्दूकस अदरक" },
-        { en: "Asafoetida (hing)", hi: "हींग" },
-        { en: "Carrot / peas", hi: "गाजर / मटर" }
-      ],
-      pet_en: [
-        "Very light on stomach; ideal during acidity, gas or recovery.",
-        "Moong dal provides easy plant protein + soluble fiber.",
-        "Ghee + jeera + hing reduces bloating and stimulates Agni (digestion)."
-      ],
-      pet_hi: [
-        "पेट पर बहुत हल्की; गैस, एसिडिटी या कमजोरी में सर्वोत्तम।",
-        "मूंग दाल में आसानी से पचने वाला प्रोटीन और घुलनशील फाइबर है।",
-        "घी + जीरा + हींग गैस कम करके पाचन शक्ति बढ़ाते हैं।"
-      ],
-      steps_en: [
-        "Wash moong dal and rice 2-3 times.",
-        "Heat ghee, add jeera, hing and ginger.",
-        "Add dal, rice, turmeric, salt and water.",
-        "Pressure cook 2-3 whistles or simmer covered 20 min.",
-        "Serve warm with a little ghee."
-      ],
-      steps_hi: [
-        "मूंग दाल और चावल 2-3 बार धोएँ।",
-        "घी गरम करें, जीरा, हींग और अदरक डालें।",
-        "दाल, चावल, हल्दी, नमक और पानी डालें।",
-        "प्रेशर कुकर में 2-3 सीटी या ढककर 20 मिनट पकाएँ।",
-        "थोड़े घी के साथ गरम परोसें।"
-      ]
-    },
-
-    "lauki_soup": {
-      emoji: "🥒", name_en: "Lauki (Bottle Gourd) Soup", name_hi: "लौकी सूप",
-      time_min: 20, servings: 2, gut_score: 10,
-      gut_tag_en: "Cooling & Gut-Soothing", gut_tag_hi: "पेट ठंडा और आराम देने वाला",
-      required: [
-        { en: "Lauki - 2 cups (peeled & cubed)", hi: "लौकी - 2 कप (छिली व कटी)" },
-        { en: "Water - 2 cups", hi: "पानी - 2 कप" },
-        { en: "Salt, black pepper", hi: "नमक, काली मिर्च" },
-        { en: "Cumin powder - 1/2 tsp", hi: "जीरा पाउडर - 1/2 चम्मच" }
-      ],
-      optional: [
-        { en: "Ginger", hi: "अदरक" },
-        { en: "Lemon juice", hi: "नींबू रस" },
-        { en: "Coriander leaves", hi: "धनिया पत्ती" },
-        { en: "1/2 tsp ghee", hi: "1/2 चम्मच घी" }
-      ],
-      pet_en: [
-        "High water + fiber content prevents constipation.",
-        "Alkaline nature cools stomach acidity and gastritis.",
-        "Low calorie; great for fatty liver & weight management."
-      ],
-      pet_hi: [
-        "अधिक पानी और फाइबर कब्ज नहीं होने देता।",
-        "यह पेट की एसिडिटी और जलन को शांत करता है।",
-        "कम कैलोरी; फैटी लिवर और वजन नियंत्रण में उपयोगी।"
-      ],
-      steps_en: [
-        "Boil lauki with water until soft.",
-        "Cool and blend into smooth soup.",
-        "Heat ghee, add jeera, ginger and pour soup.",
-        "Add salt, pepper, simmer 2 min.",
-        "Finish with lemon and coriander."
-      ],
-      steps_hi: [
-        "लौकी को पानी में नरम होने तक उबालें।",
-        "ठंडा करके पतला पीस लें।",
-        "घी में जीरा, अदरक भूनें और सूप डालें।",
-        "नमक, काली मिर्च डालकर 2 मिनट उबालें।",
-        "नींबू और धनिया से सजाकर पिएँ।"
-      ]
-    },
-
-    "curd_raita": {
-      emoji: "🥛", name_en: "Cumin Curd Raita", name_hi: "भुना जीरा दही रायता",
-      time_min: 8, servings: 2, gut_score: 10,
-      gut_tag_en: "Probiotic Rich", gut_tag_hi: "प्रोबायोटिक से भरपूर",
-      required: [
-        { en: "Fresh curd (dahi) - 1 cup", hi: "ताज़ा दही - 1 कप" },
-        { en: "Roasted cumin powder - 1/2 tsp", hi: "भुना जीरा पाउडर - 1/2 चम्मच" },
-        { en: "Salt (black/pink)", hi: "नमक (काला/सेंधा)" }
-      ],
-      optional: [
-        { en: "Mint leaves (pudina)", hi: "पुदीना पत्ती" },
-        { en: "Cucumber (grated)", hi: "खीरा (कद्दूकस)" },
-        { en: "Boondi", hi: "बूंदी" },
-        { en: "Black pepper", hi: "काली मिर्च" }
-      ],
-      pet_en: [
-        "Natural probiotics improve healthy gut bacteria.",
-        "Cools down burning sensation and acidity.",
-        "Roasted jeera aids digestion and prevents gas."
-      ],
-      pet_hi: [
-        "प्राकृतिक प्रोबायोटिक्स आंतों के अच्छे बैक्टीरिया बढ़ाते हैं।",
-        "पेट की जलन और एसिडिटी शांत करता है।",
-        "भुना जीरा पाचन सुधारता और गैस रोकता है।"
-      ],
-      steps_en: [
-        "Whisk curd smooth with a little water.",
-        "Add roasted jeera powder and salt.",
-        "Mix grated cucumber and mint if using.",
-        "Chill 5 min and serve with meals."
-      ],
-      steps_hi: [
-        "दही को थोड़े पानी के साथ फेंट लें।",
-        "भुना जीरा पाउडर और नमक मिलाएँ।",
-        "चाहें तो खीरा और पुदीना मिलाएँ।",
-        "5 मिनट ठंडा करके भोजन के साथ परोसें।"
-      ]
-    },
-
-    "veg_dalia": {
-      emoji: "🌾", name_en: "Vegetable Dalia (Broken Wheat)", name_hi: "सब्ज़ी दलिया",
-      time_min: 20, servings: 2, gut_score: 9,
-      gut_tag_en: "High Fiber · Low GI", gut_tag_hi: "उच्च फाइबर · आसान पाचन",
-      required: [
-        { en: "Dalia (broken wheat) - 1/2 cup", hi: "दलिया - 1/2 कप" },
-        { en: "Mixed veggies (carrot, peas, beans)", hi: "मिक्स सब्ज़ियाँ (गाजर, मटर, बीन्स)" },
-        { en: "Water - 2 cups", hi: "पानी - 2 कप" },
-        { en: "Salt, turmeric", hi: "नमक, हल्दी" },
-        { en: "Oil/Ghee - 1 tsp", hi: "तेल/घी - 1 चम्मच" }
-      ],
-      optional: [
-        { en: "Mustard seeds", hi: "राई" },
-        { en: "Curry leaves", hi: "कड़ी पत्ता" },
-        { en: "Lemon", hi: "नींबू" },
-        { en: "Roasted peanuts", hi: "भुनी मूंगफली" }
-      ],
-      pet_en: [
-        "Insoluble fiber keeps bowel movements regular.",
-        "Slow-release carbs prevent sugar spikes and bloating.",
-        "Ideal breakfast for constipation & diabetes care."
-      ],
-      pet_hi: [
-        "फाइबर मल त्याग को नियमित रखता है।",
-        "धीमे पचने वाले कार्ब्स शुगर स्पाइक और भारीपन रोकते हैं।",
-        "कब्ज और डायबिटीज़ में नाश्ते के लिए उत्तम।"
-      ],
-      steps_en: [
-        "Dry roast dalia 2 min till fragrant.",
-        "Heat oil, crackle mustard seeds, add veggies.",
-        "Add dalia, water, salt and turmeric.",
-        "Cover and cook till soft (12-15 min).",
-        "Squeeze lemon and serve warm."
-      ],
-      steps_hi: [
-        "दलिया को 2 मिनट सूखा भूनें।",
-        "तेल में राई चटकाएँ, सब्ज़ियाँ भूनें।",
-        "दलिया, पानी, नमक, हल्दी डालें।",
-        "ढककर नरम होने तक पकाएँ (12-15 मिनट)।",
-        "नींबू निचोड़कर गरम परोसें।"
-      ]
-    },
-
-    "grilled_fish": {
-      emoji: "🐟", name_en: "Grilled / Steamed Fish", name_hi: "ग्रिल्ड / स्टीम्ड फिश",
-      time_min: 20, servings: 2, gut_score: 9,
-      gut_tag_en: "Light Protein · Omega-3", gut_tag_hi: "हल्का प्रोटीन · ओमेगा-3",
-      required: [
-        { en: "Fish fillets - 2 (Rohu/Surmai/Basa)", hi: "फिश फिले - 2 (रोहू/सुरमई/बासा)" },
-        { en: "Lemon juice - 1 tbsp", hi: "नींबू रस - 1 चम्मच" },
-        { en: "Turmeric, salt, black pepper", hi: "हल्दी, नमक, काली मिर्च" },
-        { en: "Olive oil / mustard oil - 1 tsp", hi: "जैतून/सरसों तेल - 1 चम्मच" }
-      ],
-      optional: [
-        { en: "Garlic paste", hi: "लहसुन पेस्ट" },
-        { en: "Ginger", hi: "अदरक" },
-        { en: "Coriander leaves", hi: "धनिया पत्ती" }
-      ],
-      pet_en: [
-        "No deep-frying = zero heavy oil burden on liver/gallbladder.",
-        "Omega-3 fatty acids reduce gut inflammation.",
-        "Easily digestible lean protein repairs gut lining."
-      ],
-      pet_hi: [
-        "तलने की जगह ग्रिल = लिवर और पित्त पर तेल का बोझ नहीं।",
-        "ओमेगा-3 आंतों की सूजन कम करता है।",
-        "आसानी से पचने वाला प्रोटीन आंतों की मरम्मत करता है।"
-      ],
-      steps_en: [
-        "Marinate fish with lemon, turmeric, salt, pepper, ginger-garlic.",
-        "Rest 10 min.",
-        "Brush lightly with oil.",
-        "Grill/pan-sear 4-5 min each side or steam 10 min.",
-        "Serve with lemon and salad."
-      ],
-      steps_hi: [
-        "मछली को नींबू, हल्दी, नमक, मिर्च, अदरक-लहसुन में मैरिनेट करें।",
-        "10 मिनट रखें।",
-        "हल्का तेल लगाएँ।",
-        "ग्रिल/पैन में हर तरफ 4-5 मिनट या 10 मिनट स्टीम करें।",
-        "नींबू और सलाद के साथ परोसें।"
-      ]
-    },
-
-    "papaya_bowl": {
-      emoji: "🥗", name_en: "Papaya & Curd Bowl", name_hi: "पपीता और दही बाउल",
-      time_min: 5, servings: 1, gut_score: 10,
-      gut_tag_en: "Constipation Relief", gut_tag_hi: "कब्ज में तुरंत राहत",
-      required: [
-        { en: "Ripe papaya - 1 cup (cubed)", hi: "पका पपीता - 1 कप (टुकड़े)" },
-        { en: "Curd - 1/2 cup", hi: "दही - 1/2 कप" }
-      ],
-      optional: [
-        { en: "Roasted pumpkin seeds", hi: "भुने कद्दू बीज" },
-        { en: "Chia seeds - 1 tsp", hi: "चिया सीड्स - 1 चम्मच" },
-        { en: "Honey - 1/2 tsp", hi: "शहद - 1/2 चम्मच" },
-        { en: "Crushed almonds", hi: "कुटे बादाम" }
-      ],
-      pet_en: [
-        "Papain enzyme helps break down protein and relieves bloating.",
-        "Natural fiber softens stool; best natural laxative.",
-        "Curd adds probiotics for overnight gut repair."
-      ],
-      pet_hi: [
-        "पपेन एंजाइम प्रोटीन पचाता है और गैस से राहत देता है।",
-        "प्राकृतिक फाइबर मल को नरम करता; कब्ज में रामबाण।",
-        "दही रातभर आंतों की मरम्मत करता है।"
-      ],
-      steps_en: [
-        "Cut ripe papaya into small cubes.",
-        "Whisk curd slightly.",
-        "Combine papaya and curd in a bowl.",
-        "Top with seeds/nuts.",
-        "Eat fresh in morning or evening."
-      ],
-      steps_hi: [
-        "पके पपीते के छोटे टुकड़े करें।",
-        "दही हल्का फेंटें।",
-        "बाउल में पपीता और दही मिलाएँ।",
-        "ऊपर से बीज/मेवे डालें।",
-        "सुबह या शाम ताज़ा खाएँ।"
-      ]
-    }
-  },
-
-  /* ==================== KEBAB & TANDOOR ==================== */
-  "Kebab & Tandoor / कबाब": {
-    "chicken_tikka": {
-      emoji: "🍢", name_en: "Chicken Tikka", name_hi: "चिकन टिक्का",
-      time_min: 30, servings: 3, gut_score: 7,
-      gut_tag_en: "High Protein · Moderate Spice", gut_tag_hi: "उच्च प्रोटीन · मध्यम मसाला",
-      required: [
-        { en: "Boneless chicken - 400g", hi: "बोनलेस चिकन - 400 ग्राम" },
-        { en: "Curd - 3 tbsp", hi: "दही - 3 चम्मच" },
-        { en: "Ginger-garlic paste - 1 tbsp", hi: "अदरक-लहसुन पेस्ट - 1 चम्मच" },
-        { en: "Red chilli, turmeric, garam masala", hi: "लाल मिर्च, हल्दी, गरम मसाला" },
-        { en: "Salt, lemon juice, oil - 1 tbsp", hi: "नमक, नींबू रस, तेल - 1 चम्मच" }
-      ],
-      optional: [
-        { en: "Kasuri methi", hi: "कसूरी मेथी" },
-        { en: "Besan - 1 tbsp (for crispness)", hi: "बेसन - 1 चम्मच" },
-        { en: "Chat masala", hi: "चाट मसाला" },
-        { en: "Capsicum & onion cubes", hi: "शिमला मिर्च और प्याज के टुकड़े" }
-      ],
-      pet_en: [
-        "Curd marinade makes chicken tender & easier to digest.",
-        "Grilled/tandoori = much less oil than fried.",
-        "High protein supports muscle repair; avoid excess chilli if acidity-prone."
-      ],
-      pet_hi: [
-        "दही मैरिनेशन चिकन को नरम और पचाने में आसान बनाता है।",
-        "तंदूरी/ग्रिल = तलने की तुलना में बहुत कम तेल।",
-        "उच्च प्रोटीन मांसपेशियों के लिए; एसिडिटी हो तो मिर्च कम रखें।"
-      ],
-      steps_en: [
-        "Mix curd, spices, ginger-garlic, lemon, salt.",
-        "Coat chicken well, marinate 20 min (or overnight).",
-        "Thread onto skewers with veggies (optional).",
-        "Grill / bake at 200°C for 15-18 min or pan-roast.",
-        "Brush oil lightly, serve with mint chutney."
-      ],
-      steps_hi: [
-        "दही, मसाले, अदरक-लहसुन, नींबू, नमक मिलाएँ।",
-        "चिकन लपेटकर 20 मिनट (या रातभर) मैरिनेट करें।",
-        "चाहें तो सब्ज़ियों के साथ सीख में पिरोएँ।",
-        "ग्रिल/ओवन 200°C पर 15-18 मिनट या पैन में भूनें।",
-        "हल्का तेल लगाएँ, पुदीना चटनी के साथ परोसें।"
-      ]
-    },
-
-    "seekh_kebab": {
-      emoji: "🥩", name_en: "Mutton / Chicken Seekh Kebab", name_hi: "सीख कबाब",
-      time_min: 35, servings: 3, gut_score: 7,
-      gut_tag_en: "Protein Rich · Roasted", gut_tag_hi: "प्रोटीन युक्त · भुना हुआ",
-      required: [
-        { en: "Minced meat (keema) - 400g", hi: "कीमा - 400 ग्राम" },
-        { en: "Onion - 1 (finely chopped)", hi: "प्याज - 1 (बारीक कटा)" },
-        { en: "Ginger-garlic paste - 1 tbsp", hi: "अदरक-लहसुन पेस्ट - 1 चम्मच" },
-        { en: "Garam masala - 1 tsp", hi: "गरम मसाला - 1 चम्मच" },
-        { en: "Salt, red chilli, coriander leaves", hi: "नमक, लाल मिर्च, धनिया पत्ती" }
-      ],
-      optional: [
-        { en: "Green chilli", hi: "हरी मिर्च" },
-        { en: "Besan - 1 tbsp (binding)", hi: "बेसन - 1 चम्मच (बांधने के लिए)" },
-        { en: "Mint leaves", hi: "पुदीना पत्ती" },
-        { en: "Dahi - 1 tbsp", hi: "दही - 1 चम्मच" }
-      ],
-      pet_en: [
-        "Fat + protein combo keeps you full longer.",
-        "Roasting avoids deep-fry oil; pair with salad/raita for easy digestion.",
-        "Not recommended for heavy gastritis or gout."
-      ],
-      pet_hi: [
-        "फैट + प्रोटीन लंबे समय तक भूख नहीं लगने देता।",
-        "भूनने से तेल कम; सलाद/रायता के साथ खाने से पचाने में आसान।",
-        "गंभीर एसिडिटी या यूरिक एसिड में सीमित करें।"
-      ],
-      steps_en: [
-        "Mix keema with onion, ginger-garlic, spices, herbs.",
-        "Knead well for 2-3 min till sticky.",
-        "Wrap around skewers or shape into cylinders.",
-        "Grill / pan-roast on medium heat till cooked & charred.",
-        "Serve hot with onion rings and lemon."
-      ],
-      steps_hi: [
-        "कीमा में प्याज, अदरक-लहसुन, मसाले, धनिया मिलाएँ।",
-        "2-3 मिनट अच्छे से गूँधें।",
-        "सीख पर लपेटें या बेलनाकार बनाएँ।",
-        "मध्यम आँच पर ग्रिल/पैन में पकाएँ।",
-        "प्याज रिंग्स और नींबू के साथ गरम परोसें।"
-      ]
-    },
-
-    "shami_kebab": {
-      emoji: "🟤", name_en: "Shami Kebab", name_hi: "शमी कबाब",
-      time_min: 40, servings: 4, gut_score: 6,
-      gut_tag_en: "Traditional · Fiber + Protein", gut_tag_hi: "पारंपरिक · फाइबर + प्रोटीन",
-      required: [
-        { en: "Chana dal - 1/2 cup", hi: "चना दाल - 1/2 कप" },
-        { en: "Minced chicken/mutton - 300g", hi: "कीमा - 300 ग्राम" },
-        { en: "Onion - 1, Ginger-garlic", hi: "प्याज - 1, अदरक-लहसुन" },
-        { en: "Whole spices (jeera, elaichi, dalchini)", hi: "साबुत मसाले (जीरा, इलायची, दालचीनी)" },
-        { en: "Salt, oil for shallow fry", hi: "नमक, तेल शैलो फ्राई के लिए" }
-      ],
-      optional: [
-        { en: "Egg - 1 (for binding)", hi: "अंडा - 1 (बांधने के लिए)" },
-        { en: "Green chilli", hi: "हरी मिर्च" },
-        { en: "Coriander / mint leaves", hi: "धनिया / पुदीना पत्ती" }
-      ],
-      pet_en: [
-        "Chana dal adds fiber and cuts cholesterol from meat.",
-        "Shallow fry is lighter than deep fry.",
-        "Pair with lemon; avoid too much oil."
-      ],
-      pet_hi: [
-        "चना दाल फाइबर देती है और मांस के कोलेस्ट्रॉल को संतुलित करती है।",
-        "शैलो फ्राई डीप फ्राई से हल्का होता है।",
-        "नींबू के साथ खाएँ; तेल अधिक न लें।"
-      ],
-      steps_en: [
-        "Pressure cook chana dal + keema + spices + salt till soft.",
-        "Cool, grind coarsely (keep fiber texture).",
-        "Mix egg/herbs, shape into flat patties.",
-        "Shallow fry 2-3 min each side till golden.",
-        "Serve with lemon and chutney."
-      ],
-      steps_hi: [
-        "चना दाल + कीमा + मसाले + नमक प्रेशर कुकर में नरम पकाएँ।",
-        "ठंडा करके मोटा पीस लें।",
-        "अंडा/पत्ती मिलाकर चपटी टिक्की बनाएँ।",
-        "हर तरफ 2-3 मिनट शैलो फ्राई करें।",
-        "नींबू और चटनी के साथ परोसें।"
-      ]
-    },
-
-    "tangdi_kebab": {
-      emoji: "🍗", name_en: "Chicken Tangdi Kebab", name_hi: "तंदड़ी कबाब",
-      time_min: 40, servings: 2, gut_score: 7,
-      gut_tag_en: "Juicy · High Protein", gut_tag_hi: "रसीला · उच्च प्रोटीन",
-      required: [
-        { en: "Chicken drumsticks - 4", hi: "चिकन ड्रमस्टिक - 4" },
-        { en: "Curd - 3 tbsp", hi: "दही - 3 चम्मच" },
-        { en: "Tandoori masala - 2 tbsp", hi: "तंदूरी मसाला - 2 चम्मच" },
-        { en: "Ginger-garlic paste, lemon, salt", hi: "अदरक-लहसुन पेस्ट, नींबू, नमक" },
-        { en: "Oil - 1 tbsp", hi: "तेल - 1 चम्मच" }
-      ],
-      optional: [
-        { en: "Red food colour (skip for natural)", hi: "लाल रंग (प्राकृतिक रखें)" },
-        { en: "Kasuri methi", hi: "कसूरी मेथी" },
-        { en: "Chat masala", hi: "चाट मसाला" }
-      ],
-      pet_en: [
-        "Rich in protein & collagen; good for post-workout recovery.",
-        "Curd helps tenderise; roasting reduces excess fat.",
-        "Remove skin if you want lower fat & easier digestion."
-      ],
-      pet_hi: [
-        "प्रोटीन और कोलेजन से भरपूर; कसरत के बाद रिकवरी में अच्छा।",
-        "दही नरम करती है; भूनने से अतिरिक्त फैट कम।",
-        "पचाने में हल्का चाहिए तो चमड़ी हटा दें।"
-      ],
-      steps_en: [
-        "Slit drumsticks slightly.",
-        "Mix curd, masala, ginger-garlic, lemon, salt and coat.",
-        "Marinate 30 min.",
-        "Grill/bake 200°C 25 min or pan-cook covered.",
-        "Finish with chat masala and lemon."
-      ],
-      steps_hi: [
-        "ड्रमस्टिक पर हल्के चीरे लगाएँ।",
-        "दही, मसाला, अदरक-लहसुन, नींबू, नमक मिलाकर लगाएँ।",
-        "30 मिनट मैरिनेट करें।",
-        "ओवन 200°C पर 25 मिनट या ढककर पैन में पकाएँ।",
-        "चाट मसाला और नींबू डालकर परोसें।"
-      ]
-    },
-
-    "paneer_tikka": {
-      emoji: "🧀", name_en: "Paneer Tikka", name_hi: "पनीर टिक्का",
-      time_min: 25, servings: 2, gut_score: 8,
-      gut_tag_en: "Vegetarian Protein · Grilled", gut_tag_hi: "शाकाहारी प्रोटीन · ग्रिल्ड",
-      required: [
-        { en: "Paneer - 250g cubes", hi: "पनीर - 250 ग्राम टुकड़े" },
-        { en: "Curd - 3 tbsp", hi: "दही - 3 चम्मच" },
-        { en: "Besan - 1 tbsp", hi: "बेसन - 1 चम्मच" },
-        { en: "Red chilli, garam masala, salt", hi: "लाल मिर्च, गरम मसाला, नमक" }
-      ],
-      optional: [
-        { en: "Capsicum & onion cubes", hi: "शिमला मिर्च और प्याज टुकड़े" },
-        { en: "Kasuri methi", hi: "कसूरी मेथी" },
-        { en: "Mustard oil - 1 tsp", hi: "सरसों तेल - 1 चम्मच" }
-      ],
-      pet_en: [
-        "Paneer gives slow-digesting casein protein.",
-        "Grilled, not fried -> light on stomach.",
-        "Lactose intolerant? Use tofu instead of paneer."
-      ],
-      pet_hi: [
-        "पनीर धीरे पचने वाला प्रोटीन देता है।",
-        "तला नहीं, ग्रिल किया -> पेट पर हल्का।",
-        "दूध न पचे तो पनीर की जगह टोफू लें।"
-      ],
-      steps_en: [
-        "Whisk curd + besan + spices + salt.",
-        "Coat paneer & veggies, rest 10 min.",
-        "Thread on skewers.",
-        "Grill / pan-roast till char marks.",
-        "Serve with mint chutney & lemon."
-      ],
-      steps_hi: [
-        "दही + बेसन + मसाले + नमक फेंटें।",
-        "पनीर और सब्ज़ियाँ लपेटकर 10 मिनट रखें।",
-        "सीख में पिरोएँ।",
-        "ग्रिल/पैन में हल्के जले निशान तक भूनें।",
-        "पुदीना चटनी और नींबू के साथ परोसें।"
-      ]
-    },
-
-    "fish_tikka": {
-      emoji: "🐠", name_en: "Fish Tikka", name_hi: "फिश टिक्का",
-      time_min: 25, servings: 2, gut_score: 9,
-      gut_tag_en: "Omega-3 · Very Light", gut_tag_hi: "ओमेगा-3 · बहुत हल्का",
-      required: [
-        { en: "Fish cubes - 300g (boneless)", hi: "बोनलेस मछली टुकड़े - 300g" },
-        { en: "Curd - 2 tbsp", hi: "दही - 2 चम्मच" },
-        { en: "Turmeric, red chilli, salt, lemon", hi: "हल्दी, लाल मिर्च, नमक, नींबू" },
-        { en: "Ginger-garlic paste - 1 tsp", hi: "अदरक-लहसुन पेस्ट - 1 चम्मच" }
-      ],
-      optional: [
-        { en: "Ajwain - 1/4 tsp", hi: "अजवाइन - 1/4 चम्मच" },
-        { en: "Mustard oil - 1 tsp", hi: "सरसों तेल - 1 चम्मच" },
-        { en: "Coriander leaves", hi: "धनिया पत्ती" }
-      ],
-      pet_en: [
-        "Lightest kebab — easy on digestion.",
-        "Anti-inflammatory omega-3 benefits heart & gut.",
-        "Avoid excess spice if you have ulcer/gastritis."
-      ],
-      pet_hi: [
-        "सबसे हल्का कबाब — पचाने में आसान।",
-        "ओमेगा-3 दिल और पेट की सूजन कम करता है।",
-        "अल्सर/एसिडिटी में मिर्च कम रखें।"
-      ],
-      steps_en: [
-        "Marinate fish with curd, spices, lemon 15 min.",
-        "Thread on skewers.",
-        "Grill/bake 12-15 min or pan-sear 3 min each side.",
-        "Brush oil lightly.",
-        "Serve hot with salad."
-      ],
-      steps_hi: [
-        "मछली को दही, मसाले, नींबू में 15 मिनट मैरिनेट करें।",
-        "सीख में पिरोएँ।",
-        "12-15 मिनट ग्रिल/बेक करें या हर तरफ 3 मिनट सेंकें।",
-        "हल्का तेल लगाएँ।",
-        "सलाद के साथ गरम परोसें।"
-      ]
-    }
-  },
-
-  /* ==================== ISLAMIC & FESTIVE ==================== */
-  "Islamic & Festive / इस्लामिक": {
-    "chicken_haleem": {
-      emoji: "🍲", name_en: "Chicken Haleem", name_hi: "चिकन हलीम",
-      time_min: 60, servings: 4, gut_score: 8,
-      gut_tag_en: "Nourishing · High Protein + Fiber", gut_tag_hi: "पौष्टिक · प्रोटीन + फाइबर",
-      required: [
-        { en: "Chicken - 400g (boneless)", hi: "चिकन - 400 ग्राम (बोनलेस)" },
-        { en: "Wheat / Dalia - 1/2 cup (soaked)", hi: "गेहूँ / दलिया - 1/2 कप (भिगोया)" },
-        { en: "Chana dal + Masoor dal - 1/2 cup", hi: "चना दाल + मसूर दाल - 1/2 कप" },
-        { en: "Onion - 2 (fried brown)", hi: "प्याज - 2 (भूरा तला)" },
-        { en: "Haleem masala / garam masala", hi: "हलीम मसाला / गरम मसाला" },
-        { en: "Ghee/Oil - 3 tbsp, salt", hi: "घी/तेल - 3 चम्मच, नमक" }
-      ],
-      optional: [
-        { en: "Ginger-garlic paste", hi: "अदरक-लहसुन पेस्ट" },
-        { en: "Coriander & mint leaves", hi: "धनिया और पुदीना पत्ती" },
-        { en: "Lemon", hi: "नींबू" },
-        { en: "Fried cashews", hi: "तले काजू" }
-      ],
-      pet_en: [
-        "Slow-cooked wheat + lentils = gentle fiber + protein.",
-        "Warm spices (jeera, dalchini, elaichi) stimulate digestion.",
-        "Easily absorbed during Ramadan / weakness; balance with lemon & mint."
-      ],
-      pet_hi: [
-        "धीमी आँच पर पका गेहूँ + दाल = हल्का फाइबर और प्रोटीन।",
-        "गरम मसाले (जीरा, दालचीनी, इलायची) पाचन बढ़ाते हैं।",
-        "रमज़ान/कमजोरी में आसानी से पचता है; नींबू-पुदीना संतुलन बनाएँ।"
-      ],
-      steps_en: [
-        "Boil wheat, dals and chicken with salt & turmeric till soft.",
-        "Shred chicken; mash dal/wheat coarsely.",
-        "Heat ghee, fry onion till brown, add ginger-garlic & spices.",
-        "Add mashed mixture + water, simmer 20 min stirring.",
-        "Garnish with fried onion, mint, coriander, lemon."
-      ],
-      steps_hi: [
-        "गेहूँ, दालें और चिकन नमक-हल्दी के साथ नरम उबालें।",
-        "चिकन फाड़ें; दाल/गेहूँ मोटा मैश करें।",
-        "घी में प्याज भूरा करें, अदरक-लहसुन और मसाले डालें।",
-        "मैश मिश्रण + पानी डालकर 20 मिनट चलाते हुए पकाएँ।",
-        "तला प्याज, पुदीना, धनिया, नींबू से सजाएँ।"
-      ]
-    },
-
-    "chicken_biryani": {
-      emoji: "🍛", name_en: "Chicken Biryani", name_hi: "चिकन बिरयानी",
-      time_min: 50, servings: 4, gut_score: 7,
-      gut_tag_en: "Festive · Aromatic Rice", gut_tag_hi: "त्योहारी · सुगंधित चावल",
-      required: [
-        { en: "Basmati rice - 2 cups", hi: "बासमती चावल - 2 कप" },
-        { en: "Chicken - 500g", hi: "चिकन - 500 ग्राम" },
-        { en: "Onion - 2 (fried)", hi: "प्याज - 2 (तला हुआ)" },
-        { en: "Curd - 1/2 cup", hi: "दही - 1/2 कप" },
-        { en: "Biryani masala + whole spices", hi: "बिरयानी मसाला + साबुत मसाले" },
-        { en: "Ghee - 2 tbsp, salt, mint", hi: "घी - 2 चम्मच, नमक, पुदीना" }
-      ],
-      optional: [
-        { en: "Saffron milk", hi: "केसर दूध" },
-        { en: "Fried cashews/raisins", hi: "तले काजू/किशमिश" },
-        { en: "Boiled egg", hi: "उबला अंडा" }
-      ],
-      pet_en: [
-        "Basmati rice is lower GI than regular rice.",
-        "Curd + mint + whole spices ease digestion of meat.",
-        "Keep oil moderate; pair with raita to avoid heaviness."
-      ],
-      pet_hi: [
-        "बासमती चावल सामान्य चावल से कम GI वाला है।",
-        "दही + पुदीना + साबुत मसाले मांस को पचाने में मदद करते हैं।",
-        "तेल संयमित रखें; रायते के साथ खाएँ ताकि भारी न लगे।"
-      ],
-      steps_en: [
-        "Marinate chicken with curd, biryani masala, salt, ginger-garlic.",
-        "Parboil rice with whole spices & salt (70%).",
-        "Cook chicken masala in pan till tender.",
-        "Layer rice over chicken, add mint, fried onion, ghee.",
-        "Cover tightly (dum) on low heat 15 min. Serve with raita."
-      ],
-      steps_hi: [
-        "चिकन को दही, बिरयानी मसाला, नमक, अदरक-लहसुन में मैरिनेट करें।",
-        "चावल को साबुत मसाले-नमक के साथ 70% उबालें।",
-        "पैन में चिकन मसाला नरम होने तक पकाएँ।",
-        "ऊपर चावल की परत, पुदीना, तला प्याज, घी डालें।",
-        "धीमी आँच पर 15 मिनट दम दें। रायते के साथ परोसें।"
-      ]
-    },
-
-    "nihari": {
-      emoji: "🥘", name_en: "Chicken / Mutton Nihari", name_hi: "निहारी",
-      time_min: 60, servings: 4, gut_score: 7,
-      gut_tag_en: "Slow-Cooked · Warming", gut_tag_hi: "धीमी आँच · गर्म तासीर",
-      required: [
-        { en: "Chicken/Mutton - 500g", hi: "चिकन/मटन - 500 ग्राम" },
-        { en: "Onion - 2 (sliced)", hi: "प्याज - 2 (कटा)" },
-        { en: "Nihari masala - 2 tbsp", hi: "निहारी मसाला - 2 चम्मच" },
-        { en: "Wheat flour - 2 tbsp (slurry)", hi: "गेहूँ का आटा - 2 चम्मच (घोल)" },
-        { en: "Ghee - 3 tbsp, salt, ginger juliennes", hi: "घी - 3 चम्मच, नमक, अदरक" }
-      ],
-      optional: [
-        { en: "Bone marrow (traditional)", hi: "हड्डी का मज्जा (पारंपरिक)" },
-        { en: "Lemon, green chilli", hi: "नींबू, हरी मिर्च" },
-        { en: "Coriander leaves", hi: "धनिया पत्ती" }
-      ],
-      pet_en: [
-        "Slow cooking breaks down tough meat proteins — easier digestion.",
-        "Ginger + lemon + coriander help cut heaviness.",
-        "Rich & heavy: best enjoyed occasionally, not daily."
-      ],
-      pet_hi: [
-        "धीमी पकाई से प्रोटीन टूटते हैं — पचाना आसान।",
-        "अदरक + नींबू + धनिया भारीपन कम करते हैं।",
-        "भारी व्यंजन: रोज़ नहीं, कभी-कभी आनंद लें।"
-      ],
-      steps_en: [
-        "Fry onion in ghee till golden.",
-        "Add meat, ginger-garlic, nihari masala, salt; sear 5 min.",
-        "Add water, cover and simmer till meat is very tender.",
-        "Whisk flour in water, stir in to thicken gravy; simmer 10 min.",
-        "Garnish with ginger, coriander, lemon."
-      ],
-      steps_hi: [
-        "घी में प्याज सुनहरा करें।",
-        "मांस, अदरक-लहसुन, निहारी मसाला, नमक डालकर 5 मिनट भूनें।",
-        "पानी डालकर ढकें और मांस नरम होने तक पकाएँ।",
-        "आटे का घोल डालकर ग्रेवी गाढ़ी करें; 10 मिनट उबालें।",
-        "अदरक, धनिया, नींबू से सजाएँ।"
-      ]
-    },
-
-    "chicken_mandi": {
-      emoji: "🍗", name_en: "Chicken Mandi (Arab Rice)", name_hi: "चिकन मंडी",
-      time_min: 45, servings: 3, gut_score: 8,
-      gut_tag_en: "Roasted · Light Spice", gut_tag_hi: "भुना हुआ · हल्के मसाले",
-      required: [
-        { en: "Chicken - 500g", hi: "चिकन - 500 ग्राम" },
-        { en: "Basmati rice - 1.5 cups", hi: "बासमती चावल - 1.5 कप" },
-        { en: "Mandi masala (jeera, elaichi, dalchini, black pepper)", hi: "मंडी मसाला (जीरा, इलायची, दालचीनी, काली मिर्च)" },
-        { en: "Oil - 2 tbsp, salt", hi: "तेल - 2 चम्मच, नमक" }
-      ],
-      optional: [
-        { en: "Curd - 2 tbsp", hi: "दही - 2 चम्मच" },
-        { en: "Saffron / turmeric colour", hi: "केसर / हल्दी रंग" },
-        { en: "Roasted almonds", hi: "भुने बादाम" }
-      ],
-      pet_en: [
-        "Milder spices than biryani — gentle for sensitive stomachs.",
-        "Roasted chicken + rice gives balanced carb-protein meal.",
-        "Add cucumber salad for extra fiber."
-      ],
-      pet_hi: [
-        "बिरयानी से हल्के मसाले — संवेदनशील पेट के लिए सौम्य।",
-        "भुना चिकन + चावल संतुलित कार्ब-प्रोटीन भोजन।",
-        "अतिरिक्त फाइबर के लिए खीरा सलाद लें।"
-      ],
-      steps_en: [
-        "Marinate chicken with mandi spices, salt, curd 15 min.",
-        "Roast/grill chicken till cooked, keep juices.",
-        "Cook soaked rice in chicken broth + spices.",
-        "Rest rice 5 min, fluff and place chicken on top.",
-        "Serve with salad and chutney."
-      ],
-      steps_hi: [
-        "चिकन को मंडी मसाले, नमक, दही में 15 मिनट मैरिनेट करें।",
-        "चिकन को भूनें/ग्रिल करें।",
-        "चावल को चिकन के शोरबे और मसालों में पकाएँ।",
-        "5 मिनट रखकर चावल ढीले करें, ऊपर चिकन रखें।",
-        "सलाद और चटनी के साथ परोसें।"
-      ]
-    },
-
-    "shawarma": {
-      emoji: "🌯", name_en: "Chicken Shawarma Wrap", name_hi: "चिकन शवरमा रैप",
-      time_min: 25, servings: 2, gut_score: 7,
-      gut_tag_en: "Protein + Veggies", gut_tag_hi: "प्रोटीन + सब्ज़ियाँ",
-      required: [
-        { en: "Chicken strips - 300g", hi: "चिकन स्ट्रिप्स - 300 ग्राम" },
-        { en: "Pita / Roti - 2", hi: "पीता / रोटी - 2" },
-        { en: "Curd / Mayo - 2 tbsp", hi: "दही / मेयो - 2 चम्मच" },
-        { en: "Shawarma spices (cumin, paprika, coriander, garlic)", hi: "शवरमा मसाले (जीरा, मिर्च, धनिया, लहसुन)" },
-        { en: "Salt, oil - 1 tbsp", hi: "नमक, तेल - 1 चम्मच" }
-      ],
-      optional: [
-        { en: "Cabbage, cucumber, tomato", hi: "पत्तागोभी, खीरा, टमाटर" },
-        { en: "Pickled cucumber", hi: "अचारी खीरा" },
-        { en: "French fries inside (optional)", hi: "अंदर फ्रेंच फ्राइज़ (ऑप्शनल)" }
-      ],
-      pet_en: [
-        "Grilled chicken + fresh veggies = balanced meal.",
-        "Use curd sauce instead of heavy mayo for lighter digestion.",
-        "Whole-wheat roti adds fiber."
-      ],
-      pet_hi: [
-        "ग्रिल्ड चिकन + ताज़ी सब्ज़ियाँ = संतुलित भोजन।",
-        "भारी मेयो की जगह दही सॉस पचाने में हल्का।",
-        "गेहूँ की रोटी फाइबर बढ़ाती है।"
-      ],
-      steps_en: [
-        "Toss chicken with spices, garlic, salt, oil.",
-        "Pan-grill 8-10 min till cooked.",
-        "Warm roti/pita, spread curd sauce.",
-        "Add chicken, veggies, roll tightly.",
-        "Toast roll 1 min and serve."
-      ],
-      steps_hi: [
-        "चिकन को मसाले, लहसुन, नमक, तेल में मिलाएँ।",
-        "पैन में 8-10 मिनट पकाएँ।",
-        "रोटी/पीता गरम करें, दही सॉस लगाएँ।",
-        "चिकन, सब्ज़ियाँ डालकर कसकर रोल करें।",
-        "1 मिनट सेककर परोसें।"
-      ]
-    },
-
-    "falafel_hummus": {
-      emoji: "🧆", name_en: "Falafel with Hummus", name_hi: "फलाफेल और हम्मस",
-      time_min: 30, servings: 2, gut_score: 9,
-      gut_tag_en: "Plant Protein + Fiber", gut_tag_hi: "प्लांट प्रोटीन + फाइबर",
-      required: [
-        { en: "Soaked chickpeas - 1 cup (raw soaked 8h)", hi: "भिगोए छोले - 1 कप (8 घंटे)" },
-        { en: "Boiled chickpeas - 1 cup (for hummus)", hi: "उबले छोले - 1 कप (हम्मस के लिए)" },
-        { en: "Tahini / Sesame paste - 2 tbsp", hi: "ताहिनी / तिल पेस्ट - 2 चम्मच" },
-        { en: "Garlic, lemon, cumin, salt, olive oil", hi: "लहसुन, नींबू, जीरा, नमक, जैतून तेल" }
-      ],
-      optional: [
-        { en: "Coriander / parsley", hi: "धनिया / अजमोद" },
-        { en: "Baking soda pinch (for falafel)", hi: "चुटकी बेकिंग सोडा" },
-        { en: "Paprika", hi: "पप्रीका" }
-      ],
-      pet_en: [
-        "Chickpeas = prebiotic fiber feeding good gut bacteria.",
-        "Tahini adds healthy fats & calcium.",
-        "Bake or air-fry falafel instead of deep fry for lighter stomach."
-      ],
-      pet_hi: [
-        "छोले = प्रीबायोटिक फाइबर जो अच्छे बैक्टीरिया बढ़ाता है।",
-        "ताहिनी स्वस्थ फैट और कैल्शियम देती है।",
-        "फलाफेल बेक/एयर-फ्राई करें तो पेट पर हल्का।"
-      ],
-      steps_en: [
-        "Blend soaked chickpeas with herbs, garlic, cumin, salt coarsely.",
-        "Shape small patties; bake/air-fry/pan-fry lightly.",
-        "Blend boiled chickpeas + tahini + lemon + garlic + ice water into smooth hummus.",
-        "Drizzle olive oil, paprika.",
-        "Serve falafel on hummus with salad."
-      ],
-      steps_hi: [
-        "भिगोए छोलों को पत्ती, लहसुन, जीरा, नमक के साथ मोटा पीसें।",
-        "छोटी टिक्की बनाकर बेक/एयर-फ्राई/हल्का तलें।",
-        "उबले छोले + ताहिनी + नींबू + लहसुन + बर्फ पानी पीसकर हम्मस बनाएँ।",
-        "जैतून तेल और पप्रीका डालें।",
-        "हम्मस पर फलाफेल और सलाद के साथ परोसें।"
-      ]
-    },
-
-    "shakshuka": {
-      emoji: "🍳", name_en: "Shakshuka (Middle-East Eggs)", name_hi: "शक्शुका",
-      time_min: 20, servings: 2, gut_score: 9,
-      gut_tag_en: "Tomato + Egg · Low Carb", gut_tag_hi: "टमाटर + अंडा · लो कार्ब",
-      required: [
-        { en: "Eggs - 3", hi: "अंडे - 3" },
-        { en: "Tomato - 3 (chopped/puree)", hi: "टमाटर - 3 (कटे/प्यूरी)" },
-        { en: "Onion - 1", hi: "प्याज - 1" },
-        { en: "Olive oil - 1 tbsp, salt, cumin, paprika", hi: "जैतून तेल - 1 चम्मच, नमक, जीरा, पप्रीका" }
-      ],
-      optional: [
-        { en: "Garlic cloves", hi: "लहसुन कलियाँ" },
-        { en: "Bell pepper", hi: "शिमला मिर्च" },
-        { en: "Feta / paneer crumble", hi: "फेटा / पनीर" },
-        { en: "Coriander leaves", hi: "धनिया पत्ती" }
-      ],
-      pet_en: [
-        "Cooked tomato is rich in lycopene — gut-friendly antioxidant.",
-        "Eggs give complete protein & choline.",
-        "Low-carb, high-satiety; great dinner for weight loss."
-      ],
-      pet_hi: [
-        "पका टमाटर लाइकोपीन से भरपूर — पेट के लिए एंटीऑक्सीडेंट।",
-        "अंडे संपूर्ण प्रोटीन और कोलीन देते हैं।",
-        "लो कार्ब, जल्दी पेट भरने वाला; वजन घटाने में अच्छा डिनर।"
-      ],
-      steps_en: [
-        "Heat oil, sauté onion & garlic till soft.",
-        "Add tomato, cumin, paprika, salt; cook 6-8 min till thick.",
-        "Make wells and crack eggs into them.",
-        "Cover and cook till whites set (3-5 min).",
-        "Garnish with coriander and serve."
-      ],
-      steps_hi: [
-        "तेल में प्याज-लहसुन नरम होने तक भूनें।",
-        "टमाटर, जीरा, पप्रीका, नमक डालकर 6-8 मिनट गाढ़ा पकाएँ।",
-        "गड्ढे बनाकर अंडे फोड़ें।",
-        "ढककर सफेद भाग जमने तक पकाएँ (3-5 मिनट)।",
-        "धनिया से सजाकर परोसें।"
-      ]
-    },
-
-    "sheer_khurma": {
-      emoji: "🍮", name_en: "Sheer Khurma (Eid Special)", name_hi: "शीर खुरमा",
-      time_min: 35, servings: 4, gut_score: 7,
-      gut_tag_en: "Eid Special · Nourishing", gut_tag_hi: "ईद स्पेशल · पौष्टिक",
-      required: [
-        { en: "Milk - 1 litre", hi: "दूध - 1 लीटर" },
-        { en: "Vermicelli (sevaiyan) - 1/2 cup", hi: "सेवई - 1/2 कप" },
-        { en: "Dates (khajoor) - 5 (chopped)", hi: "खजूर - 5 (कटी)" },
-        { en: "Sugar - 1/3 cup", hi: "चीनी - 1/3 कप" },
-        { en: "Ghee - 1 tbsp", hi: "घी - 1 चम्मच" }
-      ],
-      optional: [
-        { en: "Almonds, pistachios, cashews", hi: "बादाम, पिस्ता, काजू" },
-        { en: "Cardamom powder", hi: "इलायची पाउडर" },
-        { en: "Saffron", hi: "केसर" },
-        { en: "Raisins", hi: "किशमिश" }
-      ],
-      pet_en: [
-        "Dates add natural fiber + iron (better than refined sugar alone).",
-        "Warm milk + ghee soothes stomach.",
-        "Use less sugar & more dates for gut-friendly sweetness."
-      ],
-      pet_hi: [
-        "खजूर प्राकृतिक फाइबर + आयरन देती है।",
-        "गरम दूध + घी पेट को आराम देता है।",
-        "चीनी कम और खजूर ज्यादा रखें तो सेहतमंद।"
-      ],
-      steps_en: [
-        "Roast vermicelli in ghee till light golden.",
-        "Boil milk; add roasted sevaiyan and dates.",
-        "Simmer 15 min, add sugar & cardamom.",
-        "Add nuts and saffron.",
-        "Serve warm."
-      ],
-      steps_hi: [
-        "घी में सेवई हल्की सुनहरी भूनें।",
-        "दूध उबालें; सेवई और खजूर डालें।",
-        "15 मिनट पकाएँ, चीनी और इलायची डालें।",
-        "मेवे और केसर डालें।",
-        "गरम परोसें।"
-      ]
-    },
-
-    "kunafa": {
-      emoji: "🧁", name_en: "Kunafa (Middle-Eastern Dessert)", name_hi: "कुनाफा",
-      time_min: 35, servings: 4, gut_score: 5,
-      gut_tag_en: "Occasional Treat", gut_tag_hi: "कभी-कभार का मीठा",
-      required: [
-        { en: "Kunafa / Sewaiyan - 150g (crushed)", hi: "कुनाफा / महीन सेवई - 150 ग्राम" },
-        { en: "Melted butter/ghee - 4 tbsp", hi: "पिघला मक्खन/घी - 4 चम्मच" },
-        { en: "Cheese / Khoya - 150g", hi: "चीज़ / खोया - 150 ग्राम" },
-        { en: "Sugar syrup (1 cup sugar + 1/2 cup water)", hi: "चाशनी (1 कप चीनी + 1/2 कप पानी)" }
-      ],
-      optional: [
-        { en: "Pistachios", hi: "पिस्ता" },
-        { en: "Rose water", hi: "गुलाब जल" },
-        { en: "Cardamom", hi: "इलायची" }
-      ],
-      pet_en: [
-        "Rich in fat & sugar — enjoy small portion after a light meal.",
-        "Pair with cardamom tea (no sugar) to avoid bloating.",
-        "Skip if diabetic or fatty liver."
-      ],
-      pet_hi: [
-        "फैट और चीनी ज्यादा — हल्के भोजन के बाद थोड़ी मात्रा लें।",
-        "बिना चीनी की इलायची चाय के साथ लें तो भारीपन कम।",
-        "डायबिटीज़ या फैटी लिवर में न लें।"
-      ],
-      steps_en: [
-        "Mix crushed kunafa with melted butter.",
-        "Press half into baking dish.",
-        "Spread cheese/khoya layer, top with remaining kunafa.",
-        "Bake 180°C for 20 min till golden.",
-        "Pour warm sugar syrup, garnish with pistachio."
-      ],
-      steps_hi: [
-        "कुटी कुनाफा को पिघले मक्खन में मिलाएँ।",
-        "आधा बेकिंग डिश में दबाएँ।",
-        "चीज़/खोया परत डालें, ऊपर बाकी कुनाफा।",
-        "180°C पर 20 मिनट सुनहरा होने तक बेक करें।",
-        "गरम चाशनी डालें, पिस्ते से सजाएँ।"
-      ]
-    },
-
-    "baklava": {
-      emoji: "🥮", name_en: "Baklava", name_hi: "बाकलावा",
-      time_min: 45, servings: 8, gut_score: 5,
-      gut_tag_en: "Nutty Sweet · Occasional", gut_tag_hi: "मेवा मिठाई · कभी-कभार",
-      required: [
-        { en: "Pastry sheets / thin roti layers - 10", hi: "पेस्ट्री शीट / पतली परतें - 10" },
-        { en: "Chopped walnuts/almonds - 1 cup", hi: "कटे अखरोट/बादाम - 1 कप" },
-        { en: "Melted butter - 1/2 cup", hi: "पिघला मक्खन - 1/2 कप" },
-        { en: "Sugar syrup + honey", hi: "चीनी की चाशनी + शहद" }
-      ],
-      optional: [
-        { en: "Cinnamon powder", hi: "दालचीनी पाउडर" },
-        { en: "Pistachios topping", hi: "पिस्ता टॉपिंग" },
-        { en: "Lemon slice in syrup", hi: "चाशनी में नींबू" }
-      ],
-      pet_en: [
-        "Nuts give healthy fats + vitamin E.",
-        "High calorie: 1-2 small pieces are enough.",
-        "Best after protein-rich meal to slow sugar absorption."
-      ],
-      pet_hi: [
-        "मेवे स्वस्थ फैट + विटामिन E देते हैं।",
-        "हाई कैलोरी: 1-2 छोटे टुकड़े पर्याप्त।",
-        "प्रोटीन भोजन के बाद खाएँ तो शुगर धीरे बढ़े।"
-      ],
-      steps_en: [
-        "Layer pastry sheets brushing butter between each.",
-        "Sprinkle nut mixture on middle layer.",
-        "Top with remaining sheets, cut into diamonds.",
-        "Bake 180°C 30 min till crisp golden.",
-        "Pour cooled syrup over hot baklava; rest 2 hours."
-      ],
-      steps_hi: [
-        "परतों के बीच मक्खन लगाकर परतें जमाएँ।",
-        "बीच की परत पर मेवा मिश्रण छिड़कें।",
-        "ऊपर बाकी परतें रखें, हीरे के आकार में काटें।",
-        "180°C पर 30 मिनट कुरकुरा सुनहरा बेक करें।",
-        "गरम बाकलावा पर ठंडी चाशनी डालें; 2 घंटे रखें।"
-      ]
-    },
-
-    "dates_shake": {
-      emoji: "🥤", name_en: "Date & Dry Fruit Shake", name_hi: "खजूर मेवा शेक",
-      time_min: 8, servings: 2, gut_score: 9,
-      gut_tag_en: "Energy + Fiber · Sunnah Superfood", gut_tag_hi: "ऊर्जा + फाइबर · सुन्नत सुपरफूड",
-      required: [
-        { en: "Dates - 6 (pitted)", hi: "खजूर - 6 (बिना गुठली)" },
-        { en: "Milk - 2 cups (warm/cold)", hi: "दूध - 2 कप" },
-        { en: "Almonds - 6 + Walnut - 2", hi: "बादाम - 6 + अखरोट - 2" }
-      ],
-      optional: [
-        { en: "Banana - 1", hi: "केला - 1" },
-        { en: "Cinnamon pinch", hi: "चुटकी दालचीनी" },
-        { en: "Cardamom", hi: "इलायची" },
-        { en: "Honey (only if needed)", hi: "शहद (ज़रूरत पर)" }
-      ],
-      pet_en: [
-        "Natural sugars + fiber from dates give steady energy.",
-        "Soaked almonds are easier to digest.",
-        "Great for Ramadan Sehri/Iftar and weak digestion."
-      ],
-      pet_hi: [
-        "खजूर की प्राकृतिक शुगर + फाइबर स्थिर ऊर्जा देती है।",
-        "भिगोए बादाम पचाने में आसान।",
-        "रमज़ान सेहरी/इफ्तार और कमजोर पाचन के लिए बढ़िया।"
-      ],
-      steps_en: [
-        "Soak almonds/walnuts 10 min (optional).",
-        "Blend dates, nuts, milk till smooth.",
-        "Add banana/cinnamon if using.",
-        "Pour into glasses.",
-        "Serve fresh."
-      ],
-      steps_hi: [
-        "बादाम/अखरोट 10 मिनट भिगोएँ (ऑप्शनल)।",
-        "खजूर, मेवे, दूध को स्मूद पीसें।",
-        "चाहें तो केला/दालचीनी मिलाएँ।",
-        "गिलास में डालें।",
-        "ताज़ा परोसें।"
-      ]
-    }
-  },
-
-  /* ==================== CAKES & BAKES ==================== */
-  "Cakes & Bakes / केक": {
-    "chocolate_cake": {
-      emoji: "🍫", name_en: "Eggless Chocolate Cake", name_hi: "एगलेस चॉकलेट केक",
-      time_min: 45, servings: 8, gut_score: 5,
-      gut_tag_en: "Occasional Dessert", gut_tag_hi: "कभी-कभार मिठाई",
-      required: [
-        { en: "Maida - 1.5 cups", hi: "मैदा - 1.5 कप" },
-        { en: "Cocoa powder - 1/4 cup", hi: "कोको पाउडर - 1/4 कप" },
-        { en: "Sugar - 1 cup", hi: "चीनी - 1 कप" },
-        { en: "Curd - 1 cup", hi: "दही - 1 कप" },
-        { en: "Oil - 1/2 cup", hi: "तेल - 1/2 कप" },
-        { en: "Baking powder - 1 tsp, baking soda - 1/2 tsp", hi: "बेकिंग पाउडर - 1 चम्मच, सोडा - 1/2 चम्मच" },
-        { en: "Milk - 1/4 cup, vanilla", hi: "दूध - 1/4 कप, वनीला" }
-      ],
-      optional: [
-        { en: "Chocolate chips", hi: "चॉकलेट चिप्स" },
-        { en: "Coffee powder - 1 tsp", hi: "कॉफी पाउडर - 1 चम्मच" },
-        { en: "Chopped walnuts", hi: "कटे अखरोट" }
-      ],
-      pet_en: [
-        "Curd makes cake moist & adds mild probiotics.",
-        "High sugar/fat: enjoy 1 slice, pair with black coffee (no sugar).",
-        "Whole-wheat maida mix can add fiber if you want."
-      ],
-      pet_hi: [
-        "दही केक नरम बनाती है और हल्का प्रोबायोटिक देती है।",
-        "चीनी/फैट ज्यादा: 1 स्लाइस खाएँ, बिना चीनी कॉफी साथ लें।",
-        "चाहें तो आधा मैदा आधा गेहूँ का आटा फाइबर बढ़ाएगा।"
-      ],
-      steps_en: [
-        "Preheat oven 180°C; grease cake tin.",
-        "Whisk curd + sugar + oil + milk + vanilla.",
-        "Sift maida, cocoa, baking powder, soda; fold gently.",
-        "Pour into tin, bake 30-35 min (toothpick clean).",
-        "Cool, slice and serve."
-      ],
-      steps_hi: [
-        "ओवन 180°C प्रीहीट करें; टिन चिकना करें।",
-        "दही + चीनी + तेल + दूध + वनीला फेंटें।",
-        "मैदा, कोको, बेकिंग पाउडर, सोडा छानकर धीरे मिलाएँ।",
-        "टिन में डालकर 30-35 मिनट बेक करें।",
-        "ठंडा करके काटें और परोसें।"
-      ]
-    },
-
-    "red_velvet": {
-      emoji: "❤️", name_en: "Red Velvet Cake", name_hi: "रेड वेलवेट केक",
-      time_min: 50, servings: 8, gut_score: 5,
-      gut_tag_en: "Festive Cake", gut_tag_hi: "त्योहारी केक",
-      required: [
-        { en: "Maida - 1.5 cups", hi: "मैदा - 1.5 कप" },
-        { en: "Curd/Buttermilk - 1 cup", hi: "दही/छाछ - 1 कप" },
-        { en: "Sugar - 1 cup, Oil - 1/2 cup", hi: "चीनी - 1 कप, तेल - 1/2 कप" },
-        { en: "Cocoa powder - 2 tbsp", hi: "कोको पाउडर - 2 चम्मच" },
-        { en: "Red colour, vanilla, baking powder/soda", hi: "लाल रंग, वनीला, बेकिंग पाउडर/सोडा" }
-      ],
-      optional: [
-        { en: "Cream cheese frosting (cream cheese + butter + sugar)", hi: "क्रीम चीज़ फ्रॉस्टिंग" },
-        { en: "White chocolate shavings", hi: "सफेद चॉकलेट" }
-      ],
-      pet_en: [
-        "Buttermilk reacts with soda -> soft crumb.",
-        "Limit frosting if watching sugar.",
-        "Occasional treat only; not for daily diet."
-      ],
-      pet_hi: [
-        "छाछ + सोडा प्रतिक्रिया से केक नरम बनता है।",
-        "फ्रॉस्टिंग कम लें अगर शुगर पर ध्यान है।",
-        "कभी-कभार का मीठा; रोज़ के आहार में नहीं।"
-      ],
-      steps_en: [
-        "Whisk curd, sugar, oil, colour, vanilla.",
-        "Sift dry ingredients and fold in alternating with buttermilk.",
-        "Bake 180°C 30 min.",
-        "Cool and frost with cream cheese frosting.",
-        "Slice and serve."
-      ],
-      steps_hi: [
-        "दही, चीनी, तेल, रंग, वनीला फेंटें।",
-        "सूखी सामग्री छानकर छाछ के साथ मिलाएँ।",
-        "180°C पर 30 मिनट बेक करें।",
-        "ठंडा करके क्रीम फ्रॉस्टिंग लगाएँ।",
-        "काटकर परोसें।"
-      ]
-    },
-
-    "banana_oat_cake": {
-      emoji: "🍌", name_en: "Banana Oat Cake (Low Sugar)", name_hi: "बनाना ओट केक (कम चीनी)",
-      time_min: 40, servings: 6, gut_score: 9,
-      gut_tag_en: "Gut-Friendly · High Fiber", gut_tag_hi: "पेट के लिए अच्छा · हाई फाइबर",
-      required: [
-        { en: "Ripe bananas - 3 (mashed)", hi: "पके केले - 3 (मैश)" },
-        { en: "Oats flour - 1 cup", hi: "ओट्स आटा - 1 कप" },
-        { en: "Curd - 1/2 cup", hi: "दही - 1/2 कप" },
-        { en: "Jaggery/honey - 1/4 cup", hi: "गुड़/शहद - 1/4 कप" },
-        { en: "Oil - 2 tbsp, baking soda - 1/2 tsp, cinnamon", hi: "तेल - 2 चम्मच, सोडा - 1/2 चम्मच, दालचीनी" }
-      ],
-      optional: [
-        { en: "Walnuts", hi: "अखरोट" },
-        { en: "Dark chocolate chips", hi: "डार्क चॉकलेट चिप्स" },
-        { en: "Chia seeds", hi: "चिया सीड्स" }
-      ],
-      pet_en: [
-        "Oats beta-glucan improves gut bacteria & cholesterol.",
-        "Banana pectin relieves constipation.",
-        "Low refined sugar — good for kids & elderly."
-      ],
-      pet_hi: [
-        "ओट्स बीटा-ग्लूकन आंतों के बैक्टीरिया और कोलेस्ट्रॉल सुधारता है।",
-        "केले का पेक्टिन कब्ज में राहत देता है।",
-        "कम मैदा-चीनी — बच्चों और बुज़ुर्गों के लिए अच्छा।"
-      ],
-      steps_en: [
-        "Mash bananas; mix curd, jaggery, oil, cinnamon.",
-        "Fold in oats flour and baking soda.",
-        "Pour in greased tin.",
-        "Bake 180°C 25-30 min.",
-        "Cool and slice."
-      ],
-      steps_hi: [
-        "केले मैश करें; दही, गुड़, तेल, दालचीनी मिलाएँ।",
-        "ओट्स आटा और सोडा मिलाएँ।",
-        "चिकने टिन में डालें।",
-        "180°C पर 25-30 मिनट बेक करें।",
-        "ठंडा करके काटें।"
-      ]
-    },
-
-    "date_walnut_cake": {
-      emoji: "🌰", name_en: "Date & Walnut Cake", name_hi: "खजूर अखरोट केक",
-      time_min: 45, servings: 6, gut_score: 8,
-      gut_tag_en: "Natural Sweetener · Omega-3", gut_tag_hi: "प्राकृतिक मिठास · ओमेगा-3",
-      required: [
-        { en: "Dates - 12 (blended with warm water)", hi: "खजूर - 12 (गरम पानी में पीसें)" },
-        { en: "Whole wheat flour - 1 cup", hi: "गेहूँ का आटा - 1 कप" },
-        { en: "Walnuts - 1/2 cup chopped", hi: "अखरोट - 1/2 कप कटे" },
-        { en: "Curd - 1/2 cup, oil - 1/4 cup", hi: "दही - 1/2 कप, तेल - 1/4 कप" },
-        { en: "Baking soda - 1/2 tsp, cinnamon", hi: "बेकिंग सोडा - 1/2 चम्मच, दालचीनी" }
-      ],
-      optional: [
-        { en: "Honey - 1 tbsp", hi: "शहद - 1 चम्मच" },
-        { en: "Raisins", hi: "किशमिश" },
-        { en: "Orange zest", hi: "संतरे का छिलका" }
-      ],
-      pet_en: [
-        "Dates replace white sugar with fiber + minerals.",
-        "Walnuts provide plant omega-3 (ALA).",
-        "Whole wheat gives slow carbs."
-      ],
-      pet_hi: [
-        "खजूर सफेद चीनी की जगह फाइबर + खनिज देती है।",
-        "अखरोट प्लांट ओमेगा-3 (ALA) देता है।",
-        "गेहूँ का आटा धीमे कार्ब्स देता है।"
-      ],
-      steps_en: [
-        "Blend dates with warm water into paste.",
-        "Mix curd, oil, date paste, cinnamon.",
-        "Fold flour, soda, walnuts.",
-        "Bake 180°C 30-35 min.",
-        "Cool and serve."
-      ],
-      steps_hi: [
-        "खजूर गरम पानी के साथ पीसें।",
-        "दही, तेल, खजूर पेस्ट, दालचीनी मिलाएँ।",
-        "आटा, सोडा, अखरोट मिलाएँ।",
-        "180°C पर 30-35 मिनट बेक करें।",
-        "ठंडा करके परोसें।"
-      ]
-    }
-  },
-
-  /* ==================== BREAKFAST ==================== */
-  "Breakfast / नाश्ता": {
+  /* ================= BREAKFAST ================= */
+  "Breakfast": {
     "poha": {
-      emoji: "🥘", name_en: "Poha", name_hi: "पोहा",
-      time_min: 15, servings: 2, gut_score: 8,
-      gut_tag_en: "Light · Gluten-Free Rice Flakes", gut_tag_hi: "हल्का · ग्लूटेन-फ्री",
+      emoji: "🥣", name_en: "Poha", name_hi: "पोहा",
+      time_min: 15, servings: 2, health: 7,
       required: [
-        { en: "Poha - 2 cups", hi: "पोहा - 2 कप" },
-        { en: "Onion - 1", hi: "प्याज - 1" },
-        { en: "Oil - 2 tbsp, salt, turmeric", hi: "तेल - 2 चम्मच, नमक, हल्दी" }
+        { en: "Poha (flattened rice) - 2 cups", hi: "पोहा - 2 कप" },
+        { en: "Onion - 1 (chopped)", hi: "प्याज - 1 (कटी हुई)" },
+        { en: "Oil - 2 tbsp", hi: "तेल - 2 चम्मच" },
+        { en: "Salt", hi: "नमक" },
+        { en: "Turmeric - 1/2 tsp", hi: "हल्दी - 1/2 चम्मच" }
       ],
       optional: [
         { en: "Peanuts", hi: "मूंगफली" },
-        { en: "Green chilli, curry leaves", hi: "हरी मिर्च, कड़ी पत्ता" },
-        { en: "Lemon, sev", hi: "नींबू, सेव" }
-      ],
-      pet_en: [
-        "Flattened rice digests fast — good breakfast.",
-        "Lemon juice helps iron absorption & reduces gas.",
-        "Add peanuts for protein + healthy fat."
-      ],
-      pet_hi: [
-        "पोहा जल्दी पचता है — नाश्ते के लिए अच्छा।",
-        "नींबू आयरन सोखने में मदद करता और गैस कम करता है।",
-        "मूंगफली प्रोटीन + स्वस्थ फैट देती है।"
+        { en: "Green chilli", hi: "हरी मिर्च" },
+        { en: "Curry leaves", hi: "कड़ी पत्ता" },
+        { en: "Lemon", hi: "नींबू" },
+        { en: "Sev", hi: "सेव" }
       ],
       steps_en: [
-        "Rinse poha and drain.",
-        "Heat oil, fry peanuts, onion, chilli, curry leaves.",
-        "Add turmeric, salt, poha; toss gently 3 min.",
-        "Finish with lemon & sev."
+        "Wash poha and drain water.",
+        "Heat oil, add onion and fry till golden.",
+        "Add turmeric, salt and mix.",
+        "Add poha and mix gently. Cook 3-4 min.",
+        "Garnish with lemon and sev, serve hot."
       ],
       steps_hi: [
-        "पोहा धोकर पानी निकालें।",
-        "तेल में मूंगफली, प्याज, मिर्च, कड़ी पत्ता भूनें।",
-        "हल्दी, नमक, पोहा डालकर 3 मिनट हल्का मिलाएँ।",
-        "नींबू और सेव डालकर परोसें।"
+        "पोहा धोकर पानी निकाल लें।",
+        "तेल गरम करें, प्याज डालकर सुनहरा होने तक भूनें।",
+        "हल्दी और नमक डालकर मिलाएँ।",
+        "पोहा डालें और धीरे से मिलाएँ। 3-4 मिनट पकाएँ।",
+        "नींबू और सेव से सजाकर गरम परोसें।"
       ]
     },
-
     "omelette": {
-      emoji: "🍳", name_en: "Masala Omelette", name_hi: "मसाला ऑमलेट",
-      time_min: 10, servings: 1, gut_score: 9,
-      gut_tag_en: "High Protein · Low Carb", gut_tag_hi: "उच्च प्रोटीन · लो कार्ब",
+      emoji: "🍳", name_en: "Egg Omelette", name_hi: "अंडा ऑमलेट",
+      time_min: 10, servings: 1, health: 8,
       required: [
         { en: "Eggs - 2", hi: "अंडे - 2" },
-        { en: "Oil/Butter - 1 tsp, salt", hi: "तेल/मक्खन - 1 चम्मच, नमक" }
+        { en: "Oil/Butter - 1 tsp", hi: "तेल/मक्खन - 1 चम्मच" },
+        { en: "Salt", hi: "नमक" }
       ],
       optional: [
-        { en: "Onion, green chilli", hi: "प्याज, हरी मिर्च" },
+        { en: "Onion (chopped)", hi: "प्याज (कटी हुई)" },
+        { en: "Green chilli", hi: "हरी मिर्च" },
         { en: "Coriander leaves", hi: "धनिया पत्ती" },
-        { en: "Cheese, black pepper", hi: "चीज़, काली मिर्च" }
-      ],
-      pet_en: [
-        "Eggs are complete protein; keep you full for hours.",
-        "Avoid excess butter to keep it light.",
-        "Pair with multigrain toast for fiber."
-      ],
-      pet_hi: [
-        "अंडे संपूर्ण प्रोटीन; लंबे समय भूख नहीं लगती।",
-        "हल्का रखने के लिए मक्खन ज्यादा न डालें।",
-        "फाइबर के लिए मल्टीग्रेन टोस्ट साथ लें।"
+        { en: "Cheese", hi: "चीज़" },
+        { en: "Black pepper", hi: "काली मिर्च" }
       ],
       steps_en: [
-        "Beat eggs with salt and optional veggies.",
-        "Heat pan, pour mixture, spread.",
-        "Cook 2 min, flip 1 min.",
+        "Beat eggs with salt.",
+        "Add optional veggies.",
+        "Heat oil in pan, pour mixture.",
+        "Cook 2 min, flip and cook 1 min.",
         "Serve hot."
       ],
       steps_hi: [
-        "अंडे नमक और सब्ज़ियों के साथ फेंटें।",
-        "पैन गरम कर मिश्रण फैलाएँ।",
-        "2 मिनट पकाएँ, पलटकर 1 मिनट पकाएँ।",
+        "अंडों को नमक के साथ फेंटें।",
+        "ऑप्शनल सब्जियाँ डालें।",
+        "पैन में तेल गरम करें, मिश्रण डालें।",
+        "2 मिनट पकाएँ, पलटें और 1 मिनट पकाएँ।",
         "गरम परोसें।"
       ]
     },
-
     "aloo_paratha": {
       emoji: "🫓", name_en: "Aloo Paratha", name_hi: "आलू पराठा",
-      time_min: 25, servings: 2, gut_score: 7,
-      gut_tag_en: "Filling · Moderate Oil", gut_tag_hi: "भरपूर · संयमित तेल",
+      time_min: 25, servings: 2, health: 6,
       required: [
         { en: "Wheat flour - 2 cups", hi: "गेहूँ का आटा - 2 कप" },
         { en: "Boiled potatoes - 3", hi: "उबले आलू - 3" },
-        { en: "Salt, ghee/oil", hi: "नमक, घी/तेल" }
+        { en: "Salt", hi: "नमक" },
+        { en: "Ghee/Oil for frying", hi: "घी/तेल तलने के लिए" }
       ],
       optional: [
-        { en: "Green chilli, coriander", hi: "हरी मिर्च, धनिया" },
-        { en: "Onion, garam masala", hi: "प्याज, गरम मसाला" },
+        { en: "Green chilli", hi: "हरी मिर्च" },
+        { en: "Coriander leaves", hi: "धनिया पत्ती" },
+        { en: "Onion (finely chopped)", hi: "प्याज (बारीक कटी)" },
+        { en: "Garam masala", hi: "गरम मसाला" },
         { en: "Butter", hi: "मक्खन" }
       ],
-      pet_en: [
-        "Heavier breakfast — add curd for easy digestion.",
-        "Use less ghee while frying.",
-        "Potato is low-fiber; add mint/coriander for gentle digestion."
-      ],
-      pet_hi: [
-        "भारी नाश्ता — आसान पाचन के लिए दही साथ लें।",
-        "तलते समय घी कम रखें।",
-        "आलू में फाइबर कम; पुदीना/धनिया पाचन में मदद करते हैं।"
-      ],
       steps_en: [
-        "Knead soft dough with flour, water, salt.",
-        "Mash potatoes with salt & spices.",
-        "Stuff, roll into paratha.",
-        "Cook on tawa with little ghee both sides.",
-        "Serve with curd."
+        "Knead flour + water + salt into soft dough.",
+        "Mash potatoes, mix salt and optional spices.",
+        "Stuff potato mixture into dough ball.",
+        "Roll out flat.",
+        "Fry on tawa with ghee till golden both sides.",
+        "Serve hot with curd or butter."
       ],
       steps_hi: [
-        "आटा, पानी, नमक से नरम आटा गूँधें।",
-        "आलू में नमक-मसाले मिलाकर मैश करें।",
-        "भरकर पराठा बेलें।",
-        "तवे पर दोनों तरफ थोड़े घी से सेंकें।",
-        "दही के साथ परोसें।"
+        "आटा + पानी + नमक से नरम आटा गूँधें।",
+        "आलू मैश करें, नमक और मसाले मिलाएँ।",
+        "आटे की लोई में आलू भरें।",
+        "बेलकर गोल पराठा बनाएँ।",
+        "तवे पर घी के साथ दोनों तरफ सुनहरा करें।",
+        "गरम-गरम दही या मक्खन के साथ परोसें।"
       ]
     }
   },
 
-  /* ==================== LUNCH ==================== */
-  "Lunch / दोपहर": {
+  /* ================= LUNCH ================= */
+  "Lunch": {
     "dal_rice": {
       emoji: "🍛", name_en: "Dal Rice", name_hi: "दाल चावल",
-      time_min: 30, servings: 2, gut_score: 9,
-      gut_tag_en: "Protein + Carb Balance", gut_tag_hi: "प्रोटीन + कार्ब संतुलन",
+      time_min: 30, servings: 2, health: 8,
       required: [
         { en: "Toor/Arhar dal - 1 cup", hi: "तूर/अरहर दाल - 1 कप" },
         { en: "Rice - 1 cup", hi: "चावल - 1 कप" },
-        { en: "Water, salt, turmeric", hi: "पानी, नमक, हल्दी" }
+        { en: "Water", hi: "पानी" },
+        { en: "Salt", hi: "नमक" },
+        { en: "Turmeric", hi: "हल्दी" }
       ],
       optional: [
-        { en: "Tomato, garlic", hi: "टमाटर, लहसुन" },
-        { en: "Cumin seeds, ghee", hi: "जीरा, घी" },
+        { en: "Tomato", hi: "टमाटर" },
+        { en: "Garlic", hi: "लहसुन" },
+        { en: "Cumin seeds", hi: "जीरा" },
+        { en: "Ghee", hi: "घी" },
         { en: "Green chilli", hi: "हरी मिर्च" }
       ],
-      pet_en: [
-        "Dal-rice is a complete amino acid meal.",
-        "Tadka with jeera + hing reduces gas.",
-        "Don't overcook rice if diabetic; add salad."
-      ],
-      pet_hi: [
-        "दाल-चावल संपूर्ण अमीनो एसिड भोजन है।",
-        "जीरा + हींग का तड़का गैस कम करता है।",
-        "डायबिटीज़ में चावल ज्यादा न पकाएँ; सलाद लें।"
-      ],
       steps_en: [
-        "Pressure cook dal with turmeric, salt, water.",
-        "Cook rice separately.",
-        "Prepare tadka with ghee, jeera, garlic.",
-        "Pour tadka into dal, serve with rice."
+        "Wash dal and rice separately.",
+        "Pressure cook dal with turmeric, salt and water (3 whistles).",
+        "Cook rice with water (2 whistles).",
+        "Optional: prepare tadka with ghee, cumin, garlic.",
+        "Mix tadka into dal. Serve with rice."
       ],
       steps_hi: [
-        "दाल को हल्दी, नमक, पानी के साथ पकाएँ।",
-        "चावल अलग पकाएँ।",
-        "घी, जीरा, लहसुन का तड़का बनाएँ।",
-        "दाल में तड़का डालकर चावल के साथ परोसें।"
+        "दाल और चावल अलग-अलग धोएँ।",
+        "दाल को हल्दी, नमक और पानी के साथ प्रेशर कुकर में 3 सीटी तक पकाएँ।",
+        "चावल को पानी के साथ 2 सीटी तक पकाएँ।",
+        "ऑप्शनल: घी, जीरा, लहसुन का तड़का बनाएँ।",
+        "तड़का दाल में मिलाएँ। चावल के साथ परोसें।"
       ]
     },
-
     "rajma_chawal": {
       emoji: "🫘", name_en: "Rajma Chawal", name_hi: "राजमा चावल",
-      time_min: 45, servings: 3, gut_score: 8,
-      gut_tag_en: "Fiber Rich · Plant Protein", gut_tag_hi: "फाइबर युक्त · प्लांट प्रोटीन",
+      time_min: 45, servings: 3, health: 8,
       required: [
-        { en: "Rajma - 1 cup soaked overnight", hi: "राजमा - 1 कप रातभर भिगोया" },
-        { en: "Onion - 2, Tomato - 2", hi: "प्याज - 2, टमाटर - 2" },
-        { en: "Oil - 2 tbsp, salt, turmeric, chilli", hi: "तेल - 2 चम्मच, नमक, हल्दी, मिर्च" }
+        { en: "Rajma (kidney beans) - 1 cup (soaked overnight)", hi: "राजमा - 1 कप (रातभर भिगोएँ)" },
+        { en: "Onion - 2", hi: "प्याज - 2" },
+        { en: "Tomato - 2", hi: "टमाटर - 2" },
+        { en: "Oil - 2 tbsp", hi: "तेल - 2 चम्मच" },
+        { en: "Salt, turmeric, red chilli", hi: "नमक, हल्दी, लाल मिर्च" }
       ],
       optional: [
         { en: "Ginger-garlic paste", hi: "अदरक-लहसुन पेस्ट" },
-        { en: "Garam masala, coriander", hi: "गरम मसाला, धनिया" },
+        { en: "Garam masala", hi: "गरम मसाला" },
+        { en: "Coriander leaves", hi: "धनिया पत्ती" },
         { en: "Butter", hi: "मक्खन" }
       ],
-      pet_en: [
-        "Rajma fiber feeds good bacteria & controls blood sugar.",
-        "Soaking + discarding water reduces gas-producing compounds.",
-        "Add hing/jeera while cooking to reduce bloating."
-      ],
-      pet_hi: [
-        "राजमा फाइबर अच्छे बैक्टीरिया बढ़ाता और शुगर नियंत्रित करता है।",
-        "भिगोकर पानी फेंकने से गैस बनाने वाले तत्व कम होते हैं।",
-        "पकाते समय हींग/जीरा डालें तो भारीपन कम।"
-      ],
       steps_en: [
-        "Pressure cook soaked rajma with salt.",
-        "Fry onion-tomato masala.",
-        "Add cooked rajma, simmer 15 min.",
+        "Pressure cook soaked rajma with salt (5-6 whistles).",
+        "Heat oil, fry onion till golden.",
+        "Add tomato and spices, cook till soft.",
+        "Add cooked rajma with water, simmer 15 min.",
         "Serve with rice."
       ],
       steps_hi: [
-        "भिगोया राजमा नमक के साथ प्रेशर कुक करें।",
-        "प्याज-टमाटर मसाला भूनें।",
-        "राजमा डालकर 15 मिनट उबालें।",
+        "भिगोए राजमा को नमक के साथ प्रेशर कुकर में 5-6 सीटी तक पकाएँ।",
+        "तेल गरम करें, प्याज सुनहरा होने तक भूनें।",
+        "टमाटर और मसाले डालें, नरम होने तक पकाएँ।",
+        "पका राजमा पानी के साथ डालें, 15 मिनट उबालें।",
         "चावल के साथ परोसें।"
       ]
     },
-
     "chole_bhature": {
-      emoji: "🥙", name_en: "Chole Bhature", name_hi: "छोले भटूरे",
-      time_min: 50, servings: 3, gut_score: 6,
-      gut_tag_en: "Heavy Fried · Occasional", gut_tag_hi: "भारी तला · कभी-कभार",
+      emoji: "🍽️", name_en: "Chole Bhature", name_hi: "छोले भटूरे",
+      time_min: 50, servings: 3, health: 5,
       required: [
-        { en: "Chickpeas - 1 cup soaked", hi: "छोले - 1 कप भिगोए" },
+        { en: "Chickpeas (chole) - 1 cup soaked", hi: "छोले - 1 कप भिगोए" },
         { en: "Onion - 2, Tomato - 2", hi: "प्याज - 2, टमाटर - 2" },
         { en: "Chole masala - 2 tbsp", hi: "छोले मसाला - 2 चम्मच" },
-        { en: "Maida - 2 cups, oil for frying, salt", hi: "मैदा - 2 कप, तेल, नमक" }
+        { en: "Maida - 2 cups", hi: "मैदा - 2 कप" },
+        { en: "Oil for frying", hi: "तेल तलने के लिए" },
+        { en: "Salt", hi: "नमक" }
       ],
       optional: [
-        { en: "Curd - 2 tbsp (dough)", hi: "दही - 2 चम्मच (आटा)" },
-        { en: "Baking soda pinch", hi: "चुटकी बेकिंग सोडा" },
-        { en: "Ginger-garlic, lemon", hi: "अदरक-लहसुन, नींबू" }
-      ],
-      pet_en: [
-        "Chole are fiber-rich, but fried bhature are heavy.",
-        "Use less oil; pair with salad & lemon.",
-        "Add hing/jeera to chole for easier digestion."
-      ],
-      pet_hi: [
-        "छोले फाइबर से भरपूर, पर तले भटूरे भारी होते हैं।",
-        "तेल कम लें; सलाद और नींबू साथ लें।",
-        "छोलों में हींग/जीरा पचाने में मदद करते हैं।"
+        { en: "Curd - 2 tbsp", hi: "दही - 2 चम्मच" },
+        { en: "Baking soda - 1/4 tsp", hi: "बेकिंग सोडा - 1/4 चम्मच" },
+        { en: "Ginger-garlic paste", hi: "अदरक-लहसुन पेस्ट" },
+        { en: "Green chilli", hi: "हरी मिर्च" },
+        { en: "Lemon", hi: "नींबू" }
       ],
       steps_en: [
-        "Cook chickpeas till soft.",
-        "Make onion-tomato masala, add chole & simmer.",
-        "Knead maida + curd + salt, rest.",
-        "Roll and fry bhature.",
-        "Serve hot."
+        "Pressure cook chickpeas till soft.",
+        "Fry onion-tomato masala, add chole masala.",
+        "Add chickpeas, simmer 20 min.",
+        "Knead maida + curd + salt + soda, rest 2 hours.",
+        "Roll bhature and deep fry till puffy.",
+        "Serve hot with chole."
       ],
       steps_hi: [
-        "छोले नरम पकाएँ।",
-        "प्याज-टमाटर मसाला बनाकर छोले उबालें।",
-        "मैदा + दही + नमक गूँधकर रखें।",
-        "बेलकर भटूरे तलें।",
-        "गरम परोसें।"
+        "छोलों को प्रेशर कुकर में नरम होने तक पकाएँ।",
+        "प्याज-टमाटर मसाला भूनें, छोले मसाला डालें।",
+        "छोले डालें, 20 मिनट उबालें।",
+        "मैदा + दही + नमक + सोडा गूँधें, 2 घंटे रखें।",
+        "भटूरे बेलकर तेल में फुलाकर तलें।",
+        "छोले के साथ गरम परोसें।"
       ]
     }
   },
 
-  /* ==================== DINNER ==================== */
-  "Dinner / रात का खाना": {
+  /* ================= DINNER ================= */
+  "Dinner": {
     "paneer_butter_masala": {
       emoji: "🍲", name_en: "Paneer Butter Masala", name_hi: "पनीर बटर मसाला",
-      time_min: 30, servings: 2, gut_score: 7,
-      gut_tag_en: "Creamy · Rich Protein", gut_tag_hi: "क्रीमी · प्रोटीन युक्त",
+      time_min: 30, servings: 2, health: 6,
       required: [
         { en: "Paneer - 250g", hi: "पनीर - 250 ग्राम" },
         { en: "Tomato - 3", hi: "टमाटर - 3" },
-        { en: "Butter - 2 tbsp, cream - 2 tbsp", hi: "मक्खन - 2 चम्मच, क्रीम - 2 चम्मच" },
+        { en: "Butter - 2 tbsp", hi: "मक्खन - 2 चम्मच" },
+        { en: "Cream - 2 tbsp", hi: "क्रीम - 2 चम्मच" },
         { en: "Salt, red chilli, garam masala", hi: "नमक, लाल मिर्च, गरम मसाला" }
       ],
       optional: [
         { en: "Cashews - 10", hi: "काजू - 10" },
         { en: "Kasuri methi", hi: "कसूरी मेथी" },
-        { en: "Onion - 1, ginger-garlic", hi: "प्याज - 1, अदरक-लहसुन" },
+        { en: "Onion - 1", hi: "प्याज - 1" },
+        { en: "Ginger-garlic paste", hi: "अदरक-लहसुन पेस्ट" },
         { en: "Sugar - 1/2 tsp", hi: "चीनी - 1/2 चम्मच" }
       ],
-      pet_en: [
-        "Cooked tomato puree is gentle on stomach.",
-        "Cream/butter can feel heavy — use less if acidity-prone.",
-        "Pair with roti & salad instead of oily naan."
-      ],
-      pet_hi: [
-        "पका टमाटर प्यूरी पेट के लिए सौम्य।",
-        "क्रीम/मक्खन भारी लग सकता है — एसिडिटी हो तो कम करें।",
-        "तेल वाले नान की जगह रोटी और सलाद लें।"
-      ],
       steps_en: [
-        "Boil tomatoes & cashews; blend to puree.",
-        "Heat butter, sauté onion/ginger-garlic.",
-        "Add puree, spices, cream; cook 5 min.",
-        "Add paneer cubes, simmer 5 min.",
-        "Garnish with kasuri methi."
+        "Boil tomatoes and cashews, make puree.",
+        "Heat butter, add onion/ginger-garlic.",
+        "Add tomato puree, cook 5 min.",
+        "Add spices, cream and mix.",
+        "Add paneer, simmer 5 min. Garnish with kasuri methi."
       ],
       steps_hi: [
-        "टमाटर-काजू उबालकर प्यूरी बनाएँ।",
-        "मक्खन में प्याज/अदरक-लहसुन भूनें।",
-        "प्यूरी, मसाले, क्रीम डालकर 5 मिनट पकाएँ।",
-        "पनीर डालकर 5 मिनट पकाएँ।",
-        "कसूरी मेथी से सजाएँ।"
+        "टमाटर और काजू उबालकर प्यूरी बनाएँ।",
+        "मक्खन गरम करें, प्याज/अदरक-लहसुन डालें।",
+        "टमाटर प्यूरी डालें, 5 मिनट पकाएँ।",
+        "मसाले और क्रीम डालकर मिलाएँ।",
+        "पनीर डालें, 5 मिनट पकाएँ। कसूरी मेथी से सजाएँ।"
       ]
     },
-
     "chicken_fry": {
       emoji: "🍗", name_en: "Chicken Fry", name_hi: "चिकन फ्राई",
-      time_min: 35, servings: 3, gut_score: 7,
-      gut_tag_en: "High Protein · Medium Spice", gut_tag_hi: "उच्च प्रोटीन · मध्यम मसाला",
+      time_min: 35, servings: 3, health: 7,
       required: [
         { en: "Chicken - 500g", hi: "चिकन - 500 ग्राम" },
-        { en: "Onion - 2, ginger-garlic - 1 tbsp", hi: "प्याज - 2, अदरक-लहसुन - 1 चम्मच" },
-        { en: "Red chilli, turmeric, salt", hi: "लाल मिर्च, हल्दी, नमक" },
-        { en: "Oil - 4 tbsp", hi: "तेल - 4 चम्मच" }
+        { en: "Onion - 2", hi: "प्याज - 2" },
+        { en: "Ginger-garlic paste - 1 tbsp", hi: "अदरक-लहसुन पेस्ट - 1 चम्मच" },
+        { en: "Red chilli powder - 1 tsp", hi: "लाल मिर्च पाउडर - 1 चम्मच" },
+        { en: "Turmeric - 1/2 tsp", hi: "हल्दी - 1/2 चम्मच" },
+        { en: "Oil - 4 tbsp", hi: "तेल - 4 चम्मच" },
+        { en: "Salt", hi: "नमक" }
       ],
       optional: [
-        { en: "Curd - 2 tbsp (marination)", hi: "दही - 2 चम्मच (मैरिनेशन)" },
-        { en: "Garam masala, curry leaves", hi: "गरम मसाला, कड़ी पत्ता" },
-        { en: "Coriander, lemon", hi: "धनिया, नींबू" }
-      ],
-      pet_en: [
-        "Curd marination tenderizes meat and aids digestion.",
-        "Use less oil; cover-cook so inside softens.",
-        "Squeeze lemon before eating to cut heaviness."
-      ],
-      pet_hi: [
-        "दही मैरिनेशन मांस नरम करता और पचाता है।",
-        "तेल कम लें; ढककर पकाएँ तो अंदर से नरम।",
-        "खाने से पहले नींबू डालें तो भारीपन कम।"
+        { en: "Curd - 2 tbsp", hi: "दही - 2 चम्मच" },
+        { en: "Garam masala", hi: "गरम मसाला" },
+        { en: "Curry leaves", hi: "कड़ी पत्ता" },
+        { en: "Coriander leaves", hi: "धनिया पत्ती" },
+        { en: "Lemon juice", hi: "नींबू का रस" }
       ],
       steps_en: [
-        "Marinate chicken with spices, curd 15 min.",
-        "Fry onion till brown.",
-        "Add chicken, cover-cook 15 min.",
-        "Uncover, roast till oil separates.",
-        "Garnish & serve."
+        "Marinate chicken with salt, turmeric, chilli, ginger-garlic and curd.",
+        "Rest 15 min.",
+        "Heat oil, fry onion till brown.",
+        "Add chicken, cook covered 15-20 min.",
+        "Uncover, fry till oil separates. Garnish and serve."
       ],
       steps_hi: [
-        "चिकन को मसाले-दही में 15 मिनट मैरिनेट करें।",
-        "प्याज भूरा भूनें।",
-        "चिकन डालकर ढककर 15 मिनट पकाएँ।",
-        "ढक्कन हटाकर तेल अलग होने तक भूनें।",
-        "सजाकर परोसें।"
+        "चिकन को नमक, हल्दी, मिर्च, अदरक-लहसुन और दही में मैरिनेट करें।",
+        "15 मिनट रखें।",
+        "तेल गरम करें, प्याज भूरा होने तक भूनें।",
+        "चिकन डालें, ढककर 15-20 मिनट पकाएँ।",
+        "ढक्कन हटाकर तेल अलग होने तक भूनें। सजाकर परोसें।"
       ]
     },
-
     "fish_fry": {
       emoji: "🐟", name_en: "Fish Fry", name_hi: "फिश फ्राई",
-      time_min: 25, servings: 2, gut_score: 8,
-      gut_tag_en: "Omega-3 · Light Protein", gut_tag_hi: "ओमेगा-3 · हल्का प्रोटीन",
+      time_min: 25, servings: 2, health: 8,
       required: [
-        { en: "Fish pieces - 4", hi: "मछली टुकड़े - 4" },
-        { en: "Turmeric, red chilli, salt", hi: "हल्दी, लाल मिर्च, नमक" },
+        { en: "Fish pieces - 4", hi: "मछली के टुकड़े - 4" },
+        { en: "Turmeric - 1 tsp", hi: "हल्दी - 1 चम्मच" },
+        { en: "Red chilli powder - 1 tsp", hi: "लाल मिर्च पाउडर - 1 चम्मच" },
+        { en: "Salt", hi: "नमक" },
         { en: "Oil for frying", hi: "तेल तलने के लिए" }
       ],
       optional: [
-        { en: "Lemon juice", hi: "नींबू रस" },
-        { en: "Rice flour / besan coating", hi: "चावल आटा / बेसन कोटिंग" },
-        { en: "Ginger-garlic, ajwain", hi: "अदरक-लहसुन, अजवाइन" }
-      ],
-      pet_en: [
-        "Fish is light & anti-inflammatory.",
-        "Pan-fry with less oil rather than deep fry.",
-        "Serve with lemon & salad."
-      ],
-      pet_hi: [
-        "मछली हल्की और सूजन कम करने वाली।",
-        "डीप फ्राई की जगह कम तेल में पैन-फ्राई करें।",
-        "नींबू और सलाद के साथ परोसें।"
+        { en: "Lemon juice", hi: "नींबू का रस" },
+        { en: "Rice flour / Besan", hi: "चावल का आटा / बेसन" },
+        { en: "Ginger-garlic paste", hi: "अदरक-लहसुन पेस्ट" },
+        { en: "Ajwain", hi: "अजवाइन" }
       ],
       steps_en: [
-        "Marinate fish with spices & lemon 10 min.",
-        "Light coat flour (optional).",
-        "Pan-fry 3-4 min each side.",
-        "Drain oil, serve with lemon."
+        "Clean fish, apply turmeric, chilli, salt, lemon juice.",
+        "Rest 10 min.",
+        "Optional: coat lightly with rice flour/besan.",
+        "Heat oil, fry fish 3-4 min each side.",
+        "Drain and serve with lemon and onion."
       ],
       steps_hi: [
-        "मछली को मसाले-नींबू में 10 मिनट रखें।",
-        "हल्की कोटिंग करें (ऑप्शनल)।",
-        "हर तरफ 3-4 मिनट पैन-फ्राई करें।",
-        "तेल निकालकर नींबू के साथ परोसें।"
+        "मछली साफ करें, हल्दी, मिर्च, नमक, नींबू रस लगाएँ।",
+        "10 मिनट रखें।",
+        "ऑप्शनल: चावल के आटे/बेसन की हल्की कोटिंग करें।",
+        "पैन में तेल गरम करें, हर तरफ 3-4 मिनट तलें।",
+        "नींबू-प्याज के साथ परोसें।"
       ]
     }
   },
 
-  /* ==================== FAST FOOD ==================== */
-  "Fast Food / फास्ट फूड": {
-    "veg_burger": {
-      emoji: "🍔", name_en: "Veg Burger", name_hi: "वेज बर्गर",
-      time_min: 20, servings: 1, gut_score: 5,
-      gut_tag_en: "Occasional · Processed Bun", gut_tag_hi: "कभी-कभार · मैदा बन",
+  /* ================= FAST FOOD (ALL NEW!) ================= */
+  "Fast Food": {
+    "paneer_kathi_roll": {
+      emoji: "🫔", name_en: "Paneer Kathi Roll", name_hi: "पनीर काठी रोल",
+      time_min: 20, servings: 2, health: 6,
       required: [
-        { en: "Burger bun - 1", hi: "बर्गर बन - 1" },
-        { en: "Aloo tikki - 1", hi: "आलू टिक्की - 1" },
-        { en: "Onion, tomato, sauce", hi: "प्याज, टमाटर, सॉस" }
+        { en: "Paneer - 150g (cubed)", hi: "पनीर - 150 ग्राम" },
+        { en: "Wheat roti/paratha - 2", hi: "गेहूँ की रोटी/पराठा - 2" },
+        { en: "Onion - 1, Capsicum - 1", hi: "प्याज - 1, शिमला मिर्च - 1" },
+        { en: "Oil - 1 tbsp", hi: "तेल - 1 चम्मच" },
+        { en: "Salt, chaat masala", hi: "नमक, चाट मसाला" }
       ],
       optional: [
-        { en: "Cheese slice", hi: "चीज़ स्लाइस" },
-        { en: "Lettuce, cucumber", hi: "लेट्यूस, खीरा" },
-        { en: "Butter for toasting", hi: "मक्खन टोस्ट के लिए" }
-      ],
-      pet_en: [
-        "Fried patty + maida bun is heavy; add lots of salad.",
-        "Use whole-wheat bun & grilled patty for lighter version.",
-        "Avoid mayo overload."
-      ],
-      pet_hi: [
-        "तली टिक्की + मैदा बन भारी; सलाद ज्यादा डालें।",
-        "गेहूँ बन और ग्रिल्ड टिक्की से हल्का बनाएँ।",
-        "मेयो ज्यादा न लगाएँ।"
+        { en: "Green chutney", hi: "हरी चटनी" },
+        { en: "Mayo / Cheese", hi: "मेयो / चीज़" },
+        { en: "Lemon juice", hi: "नींबू का रस" },
+        { en: "Red chilli powder", hi: "लाल मिर्च पाउडर" }
       ],
       steps_en: [
-        "Toast bun lightly.",
-        "Cook/heat patty.",
-        "Layer sauce, patty, veggies, cheese.",
-        "Close and serve."
+        "Stir fry paneer, onion, capsicum with spices for 4 min.",
+        "Warm roti/paratha.",
+        "Apply chutney/mayo on roti.",
+        "Place paneer filling, roll tightly in foil.",
+        "Serve hot with lemon."
       ],
       steps_hi: [
-        "बन हल्का टोस्ट करें।",
-        "टिक्की गरम करें।",
-        "सॉस, टिक्की, सब्ज़ियाँ, चीज़ रखें।",
-        "बंद करके परोसें।"
+        "पनीर, प्याज, शिमला मिर्च को मसालों के साथ 4 मिनट भूनें।",
+        "रोटी/पराठा गरम करें।",
+        "रोटी पर चटनी/मेयो लगाएँ।",
+        "पनीर की फिलिंग रखें, फॉइल में कसकर रोल करें।",
+        "नींबू के साथ गरम परोसें।"
       ]
     },
-
-    "french_fries": {
-      emoji: "🍟", name_en: "French Fries", name_hi: "फ्रेंच फ्राइज़",
-      time_min: 20, servings: 2, gut_score: 4,
-      gut_tag_en: "Deep Fried · Occasional", gut_tag_hi: "डीप फ्राई · कभी-कभार",
+    "chilli_corn": {
+      emoji: "🌽", name_en: "Crispy Chilli Corn", name_hi: "क्रिस्पी चिल्ली कॉर्न",
+      time_min: 18, servings: 2, health: 6,
       required: [
-        { en: "Potatoes - 3", hi: "आलू - 3" },
-        { en: "Oil for frying, salt", hi: "तेल, नमक" }
+        { en: "Sweet corn - 1 cup (boiled)", hi: "स्वीट कॉर्न - 1 कप (उबला)" },
+        { en: "Cornflour - 3 tbsp", hi: "कॉर्नफ्लोर - 3 चम्मच" },
+        { en: "Oil for frying", hi: "तेल तलने के लिए" },
+        { en: "Salt, black pepper", hi: "नमक, काली मिर्च" }
       ],
       optional: [
-        { en: "Chilli powder, chat masala", hi: "मिर्च पाउडर, चाट मसाला" },
-        { en: "Ketchup", hi: "केचप" },
-        { en: "Peri-peri", hi: "पेरी-पेरी" }
-      ],
-      pet_en: [
-        "Air-fry instead of deep-fry to cut 70% oil.",
-        "High carb + oil can cause bloating; share small portion.",
-        "Add lemon & chaat masala if you have it."
-      ],
-      pet_hi: [
-        "डीप फ्राई की जगह एयर-फ्राई करें तो 70% तेल कम।",
-        "कार्ब + तेल भारीपन दे सकता; छोटी मात्रा लें।",
-        "नींबू और चाट मसाला मिलाएँ।"
+        { en: "Chopped garlic", hi: "कटा लहसुन" },
+        { en: "Green chilli", hi: "हरी मिर्च" },
+        { en: "Spring onion", hi: "हरा प्याज" },
+        { en: "Soy sauce - 1 tsp", hi: "सोया सॉस - 1 चम्मच" },
+        { en: "Chilli flakes", hi: "चिल्ली फ्लेक्स" }
       ],
       steps_en: [
-        "Cut potatoes into strips, soak 15 min, dry.",
-        "Fry medium heat till soft; drain.",
-        "Fry again hot till crisp (or air-fry).",
-        "Sprinkle salt & masala."
+        "Coat boiled corn with cornflour, salt and pepper.",
+        "Deep fry till crispy.",
+        "Heat 1 tsp oil, sauté garlic, chilli, spring onion.",
+        "Add fried corn, soy sauce and toss well.",
+        "Serve hot as snack."
       ],
       steps_hi: [
-        "आलू पट्टियों में काटें, 15 मिनट भिगोकर सुखाएँ।",
-        "मध्यम आँच पर नरम तलें; निकालें।",
-        "तेज़ आँच पर कुरकुरा तलें (या एयर-फ्राई)।",
-        "नमक-मसाला छिड़कें।"
+        "उबले कॉर्न को कॉर्नफ्लोर, नमक और मिर्च में लपेटें।",
+        "कुरकुरा होने तक तलें।",
+        "1 चम्मच तेल में लहसुन, मिर्च, हरा प्याज भूनें।",
+        "तले कॉर्न, सोया सॉस डालकर अच्छे से मिलाएँ।",
+        "गरम स्नैक के रूप में परोसें।"
       ]
     },
-
-    "pav_bhaji": {
-      emoji: "🥘", name_en: "Pav Bhaji", name_hi: "पाव भाजी",
-      time_min: 30, servings: 3, gut_score: 6,
-      gut_tag_en: "Veggie Mash · Butter Rich", gut_tag_hi: "सब्ज़ी मैश · मक्खन युक्त",
+    "tandoori_momos": {
+      emoji: "🥟", name_en: "Tandoori Momos", name_hi: "तंदूरी मोमोज़",
+      time_min: 25, servings: 2, health: 6,
       required: [
-        { en: "Boiled potatoes - 3", hi: "उबले आलू - 3" },
-        { en: "Onion - 2, Tomato - 2", hi: "प्याज - 2, टमाटर - 2" },
-        { en: "Pav bhaji masala - 2 tbsp", hi: "पाव भाजी मसाला - 2 चम्मच" },
-        { en: "Butter - 3 tbsp, Pav - 4", hi: "मक्खन - 3 चम्मच, पाव - 4" }
+        { en: "Momos - 8-10 (steamed)", hi: "मोमोज़ - 8-10 (उबले हुए)" },
+        { en: "Curd - 3 tbsp", hi: "दही - 3 चम्मच" },
+        { en: "Tandoori masala - 1 tbsp", hi: "तंदूरी मसाला - 1 चम्मच" },
+        { en: "Oil - 1 tbsp", hi: "तेल - 1 चम्मच" },
+        { en: "Salt", hi: "नमक" }
       ],
       optional: [
-        { en: "Peas, capsicum, cauliflower", hi: "मटर, शिमला मिर्च, फूलगोभी" },
-        { en: "Lemon, coriander", hi: "नींबू, धनिया" }
-      ],
-      pet_en: [
-        "Add extra veggies (peas, capsicum) for fiber.",
-        "Limit butter to 1-2 tbsp.",
-        "Lemon squeeze improves iron absorption."
-      ],
-      pet_hi: [
-        "फाइबर के लिए मटर, शिमला मिर्च ज्यादा डालें।",
-        "मक्खन 1-2 चम्मच तक सीमित रखें।",
-        "नींबू आयरन सोखने में मदद करता है।"
+        { en: "Red chilli powder", hi: "लाल मिर्च पाउडर" },
+        { en: "Lemon juice", hi: "नींबू का रस" },
+        { en: "Butter (for basting)", hi: "मक्खन" },
+        { en: "Capsicum & onion (tossed)", hi: "शिमला मिर्च व प्याज" },
+        { en: "Mayonnaise dip", hi: "मेयोनेज़ डिप" }
       ],
       steps_en: [
-        "Mash boiled potatoes.",
-        "Sauté onion, tomato, veggies in butter.",
-        "Add masala, mash all together.",
-        "Cook 5 min, top with butter.",
-        "Toast pav and serve."
+        "Mix curd, tandoori masala, oil, salt into marinade.",
+        "Coat steamed momos in marinade, rest 10 min.",
+        "Grill on pan/tawa or air fry till charred spots.",
+        "Toss with onion-capsicum (optional).",
+        "Serve with spicy mayo dip."
       ],
       steps_hi: [
-        "उबले आलू मैश करें।",
-        "मक्खन में प्याज, टमाटर, सब्ज़ियाँ भूनें।",
-        "मसाला डालकर सब मैश करें।",
-        "5 मिनट पकाएँ, ऊपर मक्खन डालें।",
-        "पाव टोस्ट करके परोसें।"
+        "दही, तंदूरी मसाला, तेल, नमक मिलाकर मैरिनेड बनाएँ।",
+        "उबले मोमोज़ को मैरिनेड में लपेटें, 10 मिनट रखें।",
+        "पैन/तवे या एयर फ्रायर में चारों तरफ सेंकें।",
+        "ऑप्शनल: प्याज-शिमला मिर्च के साथ टॉस करें।",
+        "स्पाइसी मेयो डिप के साथ परोसें।"
       ]
     },
-
-    "samosa": {
-      emoji: "🔺", name_en: "Samosa", name_hi: "समोसा",
-      time_min: 40, servings: 6, gut_score: 4,
-      gut_tag_en: "Deep Fried · Occasional", gut_tag_hi: "डीप फ्राई · कभी-कभार",
+    "loaded_nachos": {
+      emoji: "🧀", name_en: "Loaded Cheese Nachos", name_hi: "लोडेड चीज़ नाचोज़",
+      time_min: 15, servings: 2, health: 4,
       required: [
-        { en: "Maida - 1 cup", hi: "मैदा - 1 कप" },
-        { en: "Boiled potatoes - 3", hi: "उबले आलू - 3" },
-        { en: "Oil, salt, jeera", hi: "तेल, नमक, जीरा" }
+        { en: "Nacho chips - 1 pack", hi: "नाचो चिप्स - 1 पैक" },
+        { en: "Cheese - 1/2 cup (grated)", hi: "चीज़ - 1/2 कप (कद्दूकस)" },
+        { en: "Kidney beans / Corn - 1/2 cup", hi: "राजमा / कॉर्न - 1/2 कप" },
+        { en: "Tomato & Onion - 1 each (chopped)", hi: "टमाटर व प्याज - 1-1 (कटे)" },
+        { en: "Salt, oregano, chilli flakes", hi: "नमक, ओरेगैनो, चिल्ली फ्लेक्स" }
       ],
       optional: [
-        { en: "Peas, green chilli", hi: "मटर, हरी मिर्च" },
-        { en: "Garam masala, amchur", hi: "गरम मसाला, आमचूर" },
-        { en: "Coriander", hi: "धनिया" }
-      ],
-      pet_en: [
-        "Deep-fried maida is heavy; bake or air-fry for lighter option.",
-        "Pair with mint chutney (digestive).",
-        "Avoid during acidity."
-      ],
-      pet_hi: [
-        "तला मैदा भारी; बेक/एयर-फ्राई करें तो हल्का।",
-        "पुदीना चटनी (पाचक) साथ लें।",
-        "एसिडिटी में परहेज़ करें।"
+        { en: "Jalapeños", hi: "जलापेनो" },
+        { en: "Sour cream / Curd", hi: "सॉर क्रीम / दही" },
+        { en: "Salsa sauce", hi: "साल्सा सॉस" },
+        { en: "Coriander leaves", hi: "धनिया पत्ती" },
+        { en: "Black olives", hi: "ब्लैक ऑलिव्स" }
       ],
       steps_en: [
-        "Knead firm dough with maida, oil, salt.",
-        "Make potato filling with spices.",
-        "Shape cones, fill and seal.",
-        "Deep fry / air-fry till golden.",
-        "Serve with chutney."
+        "Spread nacho chips on a microwave-safe plate.",
+        "Top with beans/corn, onion, tomato.",
+        "Sprinkle grated cheese generously.",
+        "Microwave 1-2 min till cheese melts.",
+        "Add oregano, chilli flakes and serve with salsa."
       ],
       steps_hi: [
-        "मैदा, तेल, नमक से कड़ा आटा गूँधें।",
-        "मसालेदार आलू फिलिंग बनाएँ।",
-        "कोन बनाकर भरें और बंद करें।",
-        "सुनहरा होने तक तलें/एयर-फ्राई करें।",
-        "चटनी के साथ परोसें।"
+        "नाचो चिप्स को माइक्रोवेव-सेफ प्लेट में फैलाएँ।",
+        "ऊपर राजमा/कॉर्न, प्याज, टमाटर डालें।",
+        "ढेर सारा कद्दूकस चीज़ छिड़कें।",
+        "1-2 मिनट माइक्रोवेव करें जब तक चीज़ पिघले।",
+        "ओरेगैनो, चिल्ली फ्लेक्स डालें और साल्सा के साथ परोसें।"
+      ]
+    },
+    "chicken_shawarma": {
+      emoji: "🌯", name_en: "Chicken Shawarma Wrap", name_hi: "चिकन शवरमा रैप",
+      time_min: 30, servings: 2, health: 7,
+      required: [
+        { en: "Chicken (boneless) - 250g", hi: "चिकन (बोनलेस) - 250 ग्राम" },
+        { en: "Pita / Rumali roti - 2", hi: "पीता / रुमाली रोटी - 2" },
+        { en: "Curd - 3 tbsp", hi: "दही - 3 चम्मच" },
+        { en: "Shawarma masala - 2 tsp", hi: "शवरमा मसाला - 2 चम्मच" },
+        { en: "Oil - 1 tbsp", hi: "तेल - 1 चम्मच" }
+      ],
+      optional: [
+        { en: "Lemon juice", hi: "नींबू का रस" },
+        { en: "Garlic paste", hi: "लहसुन पेस्ट" },
+        { en: "Cabbage & onion (shredded)", hi: "पत्तागोभी व प्याज (कटे)" },
+        { en: "Mayo garlic sauce", hi: "मेयो गार्लिक सॉस" },
+        { en: "French fries (inside)", hi: "फ्रेंच फ्राइज़ (अंदर)" }
+      ],
+      steps_en: [
+        "Marinate chicken with curd, garlic, shawarma masala 15 min.",
+        "Pan fry or grill till cooked and slightly charred.",
+        "Slice chicken strips.",
+        "Warm pita/roti, spread mayo sauce.",
+        "Stuff chicken, cabbage, onion, fries; roll and serve."
+      ],
+      steps_hi: [
+        "चिकन को दही, लहसुन, शवरमा मसाले में 15 मिनट मैरिनेट करें।",
+        "पैन फ्राई या ग्रिल करें जब तक पक जाए।",
+        "चिकन की पट्टियाँ काटें।",
+        "पीता/रोटी गरम करें, मेयो सॉस लगाएँ।",
+        "चिकन, पत्तागोभी, प्याज, फ्राइज़ भरें; रोल करके परोसें।"
       ]
     }
   },
 
-  /* ==================== SWEET ==================== */
-  "Sweet / मिठाई": {
+  /* ================= SWEET (Besan Ladoo REMOVED) ================= */
+  "Sweet": {
     "gulab_jamun": {
       emoji: "🍡", name_en: "Gulab Jamun", name_hi: "गुलाब जामुन",
-      time_min: 40, servings: 10, gut_score: 4,
-      gut_tag_en: "Sugar Syrup · Occasional", gut_tag_hi: "चाशनी · कभी-कभार",
+      time_min: 40, servings: 10, health: 4,
       required: [
         { en: "Milk powder - 1 cup", hi: "मिल्क पाउडर - 1 कप" },
-        { en: "Maida - 3 tbsp, milk - 2-3 tbsp", hi: "मैदा - 3 चम्मच, दूध - 2-3 चम्मच" },
-        { en: "Sugar - 1 cup, water - 1.5 cups", hi: "चीनी - 1 कप, पानी - 1.5 कप" },
-        { en: "Oil/ghee for frying", hi: "तेल/घी तलने के लिए" }
+        { en: "Maida - 3 tbsp", hi: "मैदा - 3 चम्मच" },
+        { en: "Milk - 2-3 tbsp", hi: "दूध - 2-3 चम्मच" },
+        { en: "Sugar - 1 cup", hi: "चीनी - 1 कप" },
+        { en: "Water - 1.5 cups", hi: "पानी - 1.5 कप" },
+        { en: "Oil/Ghee for frying", hi: "तेल/घी तलने के लिए" }
       ],
       optional: [
         { en: "Cardamom powder", hi: "इलायची पाउडर" },
-        { en: "Saffron, rose water", hi: "केसर, गुलाब जल" },
-        { en: "Pistachios", hi: "पिस्ते" }
-      ],
-      pet_en: [
-        "High sugar — 1-2 pieces max.",
-        "Cardamom helps reduce bloating after sweet.",
-        "Not for diabetics."
-      ],
-      pet_hi: [
-        "चीनी ज्यादा — 1-2 टुकड़े ही लें।",
-        "इलायची मीठे के बाद गैस कम करती है।",
-        "डायबिटीज़ में न लें।"
+        { en: "Saffron strands", hi: "केसर" },
+        { en: "Rose water", hi: "गुलाब जल" },
+        { en: "Chopped pistachios", hi: "कटे पिस्ते" }
       ],
       steps_en: [
-        "Make 1-string sugar syrup with cardamom.",
-        "Knead milk powder + maida + milk.",
-        "Roll smooth balls, fry on low heat.",
-        "Soak in warm syrup 30 min.",
-        "Garnish & serve."
+        "Make sugar syrup with water (1-string consistency).",
+        "Knead milk powder + maida + milk into soft dough.",
+        "Make small balls without cracks.",
+        "Fry on low heat till golden brown.",
+        "Soak in warm syrup 30 min. Garnish and serve."
       ],
       steps_hi: [
-        "इलायची के साथ 1-तार चाशनी बनाएँ।",
-        "मिल्क पाउडर + मैदा + दूध गूँधें।",
-        "गोलियाँ बनाकर धीमी आँच पर तलें।",
-        "गरम चाशनी में 30 मिनट भिगोएँ।",
-        "सजाकर परोसें।"
+        "पानी से चीनी की चाशनी बनाएँ (1-तार)।",
+        "मिल्क पाउडर + मैदा + दूध से नरम आटा गूँधें।",
+        "बिना दरार वाली छोटी गोलियाँ बनाएँ।",
+        "धीमी आँच पर सुनहरा होने तक तलें।",
+        "गरम चाशनी में 30 मिनट भिगोएँ। सजाकर परोसें।"
       ]
     },
-
     "kheer": {
-      emoji: "🍚", name_en: "Rice Kheer", name_hi: "चावल की खीर",
-      time_min: 45, servings: 4, gut_score: 6,
-      gut_tag_en: "Comforting · Moderate Sugar", gut_tag_hi: "आरामदायक · संयमित चीनी",
+      emoji: "🥛", name_en: "Rice Kheer", name_hi: "चावल की खीर",
+      time_min: 45, servings: 4, health: 6,
       required: [
         { en: "Milk - 1 litre", hi: "दूध - 1 लीटर" },
-        { en: "Rice - 1/4 cup", hi: "चावल - 1/4 कप" },
+        { en: "Rice - 1/4 cup (washed)", hi: "चावल - 1/4 कप (धुला हुआ)" },
         { en: "Sugar - 1/2 cup", hi: "चीनी - 1/2 कप" }
       ],
       optional: [
-        { en: "Cardamom, saffron", hi: "इलायची, केसर" },
-        { en: "Almonds, cashews, raisins", hi: "बादाम, काजू, किशमिश" }
-      ],
-      pet_en: [
-        "Rice + milk is gentle but sugary; reduce sugar by half.",
-        "Cardamom helps digestion.",
-        "Good for kids & recovery in small portion."
-      ],
-      pet_hi: [
-        "चावल + दूध सौम्य पर मीठा; चीनी आधी करें।",
-        "इलायची पाचन में मदद करती है।",
-        "बच्चों और रिकवरी में थोड़ी मात्रा अच्छी।"
+        { en: "Cardamom powder", hi: "इलायची पाउडर" },
+        { en: "Saffron", hi: "केसर" },
+        { en: "Almonds & cashews", hi: "बादाम और काजू" },
+        { en: "Raisins", hi: "किशमिश" }
       ],
       steps_en: [
-        "Boil milk, add washed rice.",
-        "Simmer low heat 25-30 min stirring.",
+        "Boil milk in a heavy pan.",
+        "Add washed rice, cook on low flame, stir often.",
+        "Cook till thick (25-30 min).",
         "Add sugar, cardamom, saffron.",
-        "Garnish with nuts.",
-        "Serve warm or chilled."
+        "Garnish with dry fruits. Serve hot or cold."
       ],
       steps_hi: [
-        "दूध उबालें, धुले चावल डालें।",
-        "धीमी आँच पर 25-30 मिनट हिलाते हुए पकाएँ।",
+        "गहरे पैन में दूध उबालें।",
+        "धुले चावल डालें, धीमी आँच पर पकाएँ, बीच-बीच में हिलाएँ।",
+        "गाढ़ा होने तक पकाएँ (25-30 मिनट)।",
         "चीनी, इलायची, केसर डालें।",
-        "मेवों से सजाएँ।",
-        "गरम या ठंडा परोसें।"
+        "ड्राई फ्रूट्स से सजाएँ। गरम या ठंडा परोसें।"
       ]
     },
-
-    "besan_ladoo": {
-      emoji: "🟡", name_en: "Besan Ladoo", name_hi: "बेसन लड्डू",
-      time_min: 30, servings: 8, gut_score: 5,
-      gut_tag_en: "Ghee + Sugar · Festive Sweet", gut_tag_hi: "घी + चीनी · त्योहारी मीठा",
+    "gajar_halwa": {
+      emoji: "🥕", name_en: "Gajar Ka Halwa", name_hi: "गाजर का हलवा",
+      time_min: 35, servings: 4, health: 6,
       required: [
-        { en: "Besan - 2 cups", hi: "बेसन - 2 कप" },
-        { en: "Ghee - 1/2 cup", hi: "घी - 1/2 कप" },
-        { en: "Powdered sugar - 1 cup", hi: "पिसी चीनी - 1 कप" }
+        { en: "Carrots - 500g (grated)", hi: "गाजर - 500 ग्राम (कद्दूकस)" },
+        { en: "Milk - 1 cup", hi: "दूध - 1 कप" },
+        { en: "Ghee - 3 tbsp", hi: "घी - 3 चम्मच" },
+        { en: "Sugar - 1/2 cup", hi: "चीनी - 1/2 कप" }
       ],
       optional: [
         { en: "Cardamom powder", hi: "इलायची पाउडर" },
+        { en: "Khoya / Mawa", hi: "खोया / मावा" },
         { en: "Chopped nuts", hi: "कटे मेवे" },
         { en: "Raisins", hi: "किशमिश" }
       ],
-      pet_en: [
-        "Besan gives protein + fiber, but ghee & sugar make it calorie-dense.",
-        "1 ladoo is enough; pair with warm water or tea.",
-        "Cardamom prevents post-sweet bloating."
-      ],
-      pet_hi: [
-        "बेसन प्रोटीन + फाइबर देता है, पर घी-चीनी से कैलोरी ज्यादा।",
-        "1 लड्डू पर्याप्त; गरम पानी या चाय साथ लें।",
-        "इलायची गैस नहीं बनने देती।"
-      ],
-      steps_en: [
-        "Heat ghee, add besan.",
-        "Roast low flame till golden & fragrant.",
-        "Cool, add sugar & cardamom.",
-        "Shape ladoos.",
-        "Store in air-tight jar."
-      ],
-      steps_hi: [
-        "घी गरम करें, बेसन डालें।",
-        "धीमी आँच पर सुनहरा और महक आने तक भूनें।",
-        "ठंडा करके चीनी-इलायची मिलाएँ।",
-        "लड्डू बनाएँ।",
-        "एयरटाइट जार में रखें।"
-      ]
-    },
-
-    "gajar_halwa": {
-      emoji: "🥕", name_en: "Gajar Ka Halwa", name_hi: "गाजर का हलवा",
-      time_min: 35, servings: 4, gut_score: 6,
-      gut_tag_en: "Fiber Rich Carrot · Moderate Sugar", gut_tag_hi: "गाजर फाइबर · संयमित चीनी",
-      required: [
-        { en: "Grated carrots - 4 cups", hi: "कद्दूकस गाजर - 4 कप" },
-        { en: "Milk - 1 cup", hi: "दूध - 1 कप" },
-        { en: "Sugar - 1/2 cup", hi: "चीनी - 1/2 कप" },
-        { en: "Ghee - 2 tbsp", hi: "घी - 2 चम्मच" }
-      ],
-      optional: [
-        { en: "Khoya - 2 tbsp", hi: "खोया - 2 चम्मच" },
-        { en: "Cardamom, nuts", hi: "इलायची, मेवे" }
-      ],
-      pet_en: [
-        "Carrots give beta-carotene & soluble fiber (good for gut).",
-        "Cook with less sugar & ghee.",
-        "Ghee helps absorb vitamin A."
-      ],
-      pet_hi: [
-        "गाजर बीटा-कैरोटीन और फाइबर देती है (पेट के लिए अच्छा)।",
-        "चीनी और घी कम रखें।",
-        "घी विटामिन A सोखने में मदद करता है।"
-      ],
       steps_en: [
         "Heat ghee, sauté grated carrots 5 min.",
-        "Add milk, cook till absorbed.",
-        "Add sugar, cook till thick.",
-        "Add cardamom & nuts.",
+        "Add milk and cook till milk absorbs.",
+        "Add sugar, mix and cook till thick.",
+        "Add khoya and cardamom.",
+        "Garnish with nuts and serve warm."
+      ],
+      steps_hi: [
+        "घी गरम करें, कद्दूकस गाजर 5 मिनट भूनें।",
+        "दूध डालें और दूध सूखने तक पकाएँ।",
+        "चीनी डालें, मिलाएँ और गाढ़ा होने तक पकाएँ।",
+        "खोया और इलायची डालें।",
+        "मेवों से सजाकर गरम परोसें।"
+      ]
+    },
+    "rasmalai": {
+      emoji: "🍥", name_en: "Malai Rasmalai", name_hi: "मलाई रसमलाई",
+      time_min: 40, servings: 4, health: 5,
+      required: [
+        { en: "Milk - 1.5 litre (for paneer + rabdi)", hi: "दूध - 1.5 लीटर" },
+        { en: "Lemon juice - 2 tbsp", hi: "नींबू का रस - 2 चम्मच" },
+        { en: "Sugar - 1 cup", hi: "चीनी - 1 कप" },
+        { en: "Water - 2 cups", hi: "पानी - 2 कप" }
+      ],
+      optional: [
+        { en: "Saffron strands", hi: "केसर" },
+        { en: "Cardamom powder", hi: "इलायची पाउडर" },
+        { en: "Chopped pistachios & almonds", hi: "कटे पिस्ते व बादाम" },
+        { en: "Rose water", hi: "गुलाब जल" }
+      ],
+      steps_en: [
+        "Curdle milk with lemon juice, strain chenna.",
+        "Knead smooth, make small flat discs.",
+        "Boil in sugar syrup for 12 min; cool.",
+        "Boil remaining milk with sugar, cardamom, saffron till thickened.",
+        "Add discs to rabdi, chill and garnish."
+      ],
+      steps_hi: [
+        "नींबू रस से दूध फाड़ें, छेना निकालें।",
+        "चिकना गूँधकर छोटी चपटी टिक्कियाँ बनाएँ।",
+        "चीनी की चाशनी में 12 मिनट उबालें; ठंडा करें।",
+        "बचा दूध चीनी, इलायची, केसर के साथ गाढ़ा करें।",
+        "टिक्कियाँ रबड़ी में डालें, ठंडा करें और सजाएँ।"
+      ]
+    }
+  },
+
+  /* ================= NEW: ICE CREAM & UNIQUE ================= */
+  "Ice Cream & Unique": {
+    "kulfi_falooda": {
+      emoji: "🍨", name_en: "Kesar Pista Kulfi Falooda", name_hi: "केसर पिस्ता कुल्फी फालूदा",
+      time_min: 25, servings: 2, health: 5,
+      required: [
+        { en: "Kulfi / Malai ice cream - 2 scoops", hi: "कुल्फी / मलाई आइसक्रीम - 2 स्कूप" },
+        { en: "Falooda sev / Vermicelli - 1/2 cup (boiled)", hi: "फालूदा सेव / सेवई - 1/2 कप (उबली)" },
+        { en: "Rose syrup - 2 tbsp", hi: "रोज़ शरबत - 2 चम्मच" },
+        { en: "Chilled milk - 1 cup", hi: "ठंडा दूध - 1 कप" },
+        { en: "Sugar - 1 tbsp", hi: "चीनी - 1 चम्मच" }
+      ],
+      optional: [
+        { en: "Sabja seeds (basil) - 1 tsp soaked", hi: "सब्जा बीज - 1 चम्मच भिगोए" },
+        { en: "Chopped pistachios & almonds", hi: "कटे पिस्ते व बादाम" },
+        { en: "Saffron strands", hi: "केसर" },
+        { en: "Jelly cubes", hi: "जेली क्यूब्स" },
+        { en: "Whipped cream", hi: "व्हिप्ड क्रीम" }
+      ],
+      steps_en: [
+        "Mix chilled milk, sugar and rose syrup in a tall glass.",
+        "Add sabja seeds and falooda sev.",
+        "Top with kulfi/ice cream scoops.",
+        "Drizzle more rose syrup.",
+        "Garnish with nuts and saffron. Serve chilled."
+      ],
+      steps_hi: [
+        "लंबे गिलास में ठंडा दूध, चीनी और रोज़ शरबत मिलाएँ।",
+        "सब्जा बीज और फालूदा सेव डालें।",
+        "ऊपर कुल्फी/आइसक्रीम स्कूप रखें।",
+        "थोड़ा और रोज़ शरबत डालें।",
+        "मेवे और केसर से सजाकर ठंडा परोसें।"
+      ]
+    },
+    "biscoff_icecream": {
+      emoji: "🍦", name_en: "No-Churn Biscoff Ice Cream", name_hi: "बिस्कॉफ आइसक्रीम",
+      time_min: 15, servings: 4, health: 4,
+      required: [
+        { en: "Whipping cream - 2 cups (chilled)", hi: "व्हिपिंग क्रीम - 2 कप (ठंडी)" },
+        { en: "Condensed milk - 1/2 cup", hi: "कंडेंस्ड मिल्क - 1/2 कप" },
+        { en: "Biscoff spread - 4 tbsp", hi: "बिस्कॉफ स्प्रेड - 4 चम्मच" },
+        { en: "Biscoff biscuits - 4 (crushed)", hi: "बिस्कॉफ बिस्किट - 4 (कुचले)" }
+      ],
+      optional: [
+        { en: "Vanilla essence - 1/2 tsp", hi: "वनीला एसेंस - 1/2 चम्मच" },
+        { en: "Sea salt pinch", hi: "चुटकी भर नमक" },
+        { en: "Chocolate chips", hi: "चॉकलेट चिप्स" },
+        { en: "Crushed nuts", hi: "कुचले मेवे" }
+      ],
+      steps_en: [
+        "Whip chilled cream till soft peaks.",
+        "Fold in condensed milk and vanilla.",
+        "Swirl in Biscoff spread and crushed biscuits.",
+        "Pour into loaf tin, freeze 6 hours.",
+        "Scoop, drizzle Biscoff and serve."
+      ],
+      steps_hi: [
+        "ठंडी क्रीम को सॉफ्ट पीक तक फेंटें।",
+        "कंडेंस्ड मिल्क और वनीला मिलाएँ।",
+        "बिस्कॉफ स्प्रेड और कुचले बिस्किट स्विर्ल करें।",
+        "लोफ टिन में डालें, 6 घंटे फ्रीज़ करें।",
+        "स्कूप निकालें, बिस्कॉफ डालकर परोसें।"
+      ]
+    },
+    "kunafa_chocolate": {
+      emoji: "🍫", name_en: "Viral Kunafa Chocolate", name_hi: "वायरल कुनाफा चॉकलेट",
+      time_min: 30, servings: 4, health: 4,
+      required: [
+        { en: "Kunafa / Sewaiyan (fine) - 1 cup", hi: "कुनाफा / बारीक सेवई - 1 कप" },
+        { en: "Butter - 2 tbsp", hi: "मक्खन - 2 चम्मच" },
+        { en: "Dark chocolate - 150g (melted)", hi: "डार्क चॉकलेट - 150 ग्राम (पिघली)" },
+        { en: "Pistachio cream / Nutella - 3 tbsp", hi: "पिस्ता क्रीम / नुटेला - 3 चम्मच" }
+      ],
+      optional: [
+        { en: "Sugar syrup - 1 tbsp", hi: "शुगर सिरप - 1 चम्मच" },
+        { en: "Crushed pistachios", hi: "कुचले पिस्ते" },
+        { en: "White chocolate drizzle", hi: "व्हाइट चॉकलेट ड्रिज़ल" },
+        { en: "Sea salt", hi: "समुद्री नमक" }
+      ],
+      steps_en: [
+        "Roast kunafa/sevaiyan in butter till golden and crisp.",
+        "Mix with sugar syrup (optional) and cool.",
+        "Melt chocolate, coat moulds and set in fridge 10 min.",
+        "Fill with kunafa + pistachio cream.",
+        "Seal with chocolate, chill and serve."
+      ],
+      steps_hi: [
+        "कुनाफा/सेवई को मक्खन में सुनहरा और कुरकुरा होने तक भूनें।",
+        "शुगर सिरप (ऑप्शनल) मिलाकर ठंडा करें।",
+        "चॉकलेट पिघलाएँ, मोल्ड में कोट करें, 10 मिनट फ्रीज़ करें।",
+        "कुनाफा + पिस्ता क्रीम से भरें।",
+        "चॉकलेट से सील करें, ठंडा करके परोसें।"
+      ]
+    },
+    "mango_sticky_rice": {
+      emoji: "🥭", name_en: "Mango Sticky Rice", name_hi: "मैंगो स्टिकी राइस",
+      time_min: 35, servings: 2, health: 6,
+      required: [
+        { en: "Glutinous / Sticky rice - 1/2 cup (soaked)", hi: "चिपचिपा चावल - 1/2 कप (भिगोया)" },
+        { en: "Ripe mango - 1 (sliced)", hi: "पका आम - 1 (कटा)" },
+        { en: "Coconut milk - 1/2 cup", hi: "नारियल का दूध - 1/2 कप" },
+        { en: "Sugar - 2 tbsp", hi: "चीनी - 2 चम्मच" },
+        { en: "Salt pinch", hi: "चुटकी नमक" }
+      ],
+      optional: [
+        { en: "Sesame seeds (toasted)", hi: "भुने तिल" },
+        { en: "Crushed peanuts", hi: "कुचली मूंगफली" },
+        { en: "Pandan leaf (for aroma)", hi: "पान के पत्ते की खुशबू" },
+        { en: "Coconut cream drizzle", hi: "नारियल क्रीम" }
+      ],
+      steps_en: [
+        "Steam soaked sticky rice till soft.",
+        "Warm coconut milk + sugar + salt (do not boil).",
+        "Mix half into rice, rest 10 min.",
+        "Plate rice with mango slices.",
+        "Drizzle remaining coconut sauce, sprinkle sesame and serve."
+      ],
+      steps_hi: [
+        "भिगोए चावल को नरम होने तक स्टीम करें।",
+        "नारियल दूध + चीनी + नमक गुनगुना करें।",
+        "आधा चावल में मिलाएँ, 10 मिनट रखें।",
+        "चावल और आम के स्लाइस प्लेट करें।",
+        "बचा नारियल सॉस डालें, तिल छिड़ककर परोसें।"
+      ]
+    },
+    "matka_rabdi_icecream": {
+      emoji: "🍧", name_en: "Matka Rabdi Ice Cream", name_hi: "मटका रबड़ी आइसक्रीम",
+      time_min: 40, servings: 3, health: 5,
+      required: [
+        { en: "Full fat milk - 1 litre", hi: "फुल फैट दूध - 1 लीटर" },
+        { en: "Sugar - 4 tbsp", hi: "चीनी - 4 चम्मच" },
+        { en: "Fresh cream - 3 tbsp", hi: "ताज़ी क्रीम - 3 चम्मच" }
+      ],
+      optional: [
+        { en: "Cardamom powder", hi: "इलायची पाउडर" },
+        { en: "Saffron", hi: "केसर" },
+        { en: "Chopped dry fruits", hi: "कटे ड्राई फ्रूट्स" },
+        { en: "Rose water", hi: "गुलाब जल" }
+      ],
+      steps_en: [
+        "Simmer milk on low flame till reduced to half (rabdi).",
+        "Add sugar, cardamom, saffron; cool.",
+        "Mix fresh cream.",
+        "Pour into matka / moulds and freeze 6 hours.",
+        "Scoop and garnish with dry fruits."
+      ],
+      steps_hi: [
+        "दूध को धीमी आँच पर आधा होने तक पकाएँ (रबड़ी)।",
+        "चीनी, इलायची, केसर डालें; ठंडा करें।",
+        "ताज़ी क्रीम मिलाएँ।",
+        "मटके/मोल्ड में डालें और 6 घंटे फ्रीज़ करें।",
+        "स्कूप निकालें, ड्राई फ्रूट्स से सजाएँ।"
+      ]
+    }
+  },
+
+  /* ================= CAKES & BAKES ================= */
+  "Cakes & Bakes": {
+    "lava_cake": {
+      emoji: "🍫", name_en: "Molten Chocolate Lava Cake", name_hi: "चॉकलेट लावा केक",
+      time_min: 20, servings: 2, health: 4,
+      required: [
+        { en: "Dark chocolate - 100g", hi: "डार्क चॉकलेट - 100 ग्राम" },
+        { en: "Butter - 50g", hi: "मक्खन - 50 ग्राम" },
+        { en: "Eggs - 2", hi: "अंडे - 2" },
+        { en: "Powdered sugar - 1/3 cup", hi: "पिसी चीनी - 1/3 कप" },
+        { en: "Maida - 3 tbsp", hi: "मैदा - 3 चम्मच" }
+      ],
+      optional: [
+        { en: "Vanilla essence", hi: "वनीला एसेंस" },
+        { en: "Coffee powder pinch", hi: "चुटकी कॉफी पाउडर" },
+        { en: "Chocolate chips (center)", hi: "चॉकलेट चिप्स (बीच में)" },
+        { en: "Ice cream scoop (serve)", hi: "आइसक्रीम स्कूप" }
+      ],
+      steps_en: [
+        "Melt chocolate + butter together.",
+        "Whisk eggs + sugar till fluffy.",
+        "Fold in chocolate mix and maida.",
+        "Pour in greased ramekins, place chocolate chip center.",
+        "Bake 200°C for 10-12 min. Serve warm with ice cream."
+      ],
+      steps_hi: [
+        "चॉकलेट + मक्खन पिघलाएँ।",
+        "अंडे + चीनी को फूलने तक फेंटें।",
+        "चॉकलेट मिश्रण और मैदा मिलाएँ।",
+        "ग्रीस्ड रेमेकिन में डालें, बीच में चॉकलेट चिप रखें।",
+        "200°C पर 10-12 मिनट बेक करें। आइसक्रीम के साथ गरम परोसें।"
+      ]
+    },
+    "red_velvet_mug": {
+      emoji: "🧁", name_en: "Red Velvet Mug Cake", name_hi: "रेड वेलवेट मग केक",
+      time_min: 5, servings: 1, health: 4,
+      required: [
+        { en: "Maida - 4 tbsp", hi: "मैदा - 4 चम्मच" },
+        { en: "Sugar - 2 tbsp", hi: "चीनी - 2 चम्मच" },
+        { en: "Milk - 3 tbsp", hi: "दूध - 3 चम्मच" },
+        { en: "Oil - 1 tbsp", hi: "तेल - 1 चम्मच" },
+        { en: "Red colour + cocoa - 1/2 tsp each", hi: "लाल रंग + कोको - 1/2 चम्मच" }
+      ],
+      optional: [
+        { en: "Baking powder - 1/4 tsp", hi: "बेकिंग पाउडर - 1/4 चम्मच" },
+        { en: "Vanilla essence", hi: "वनीला एसेंस" },
+        { en: "Cream cheese frosting", hi: "क्रीम चीज़ फ्रॉस्टिंग" },
+        { en: "White chocolate chips", hi: "व्हाइट चॉकलेट चिप्स" }
+      ],
+      steps_en: [
+        "Mix all dry ingredients in a mug.",
+        "Add milk, oil and vanilla; mix well.",
+        "Microwave 60-90 seconds.",
+        "Cool 1 min, top with cream cheese.",
         "Serve warm."
       ],
       steps_hi: [
-        "घी में गाजर 5 मिनट भूनें।",
-        "दूध डालकर सूखने तक पकाएँ।",
-        "चीनी डालकर गाढ़ा होने तक पकाएँ।",
-        "इलायची और मेवे डालें।",
+        "मग में सभी सूखी सामग्री मिलाएँ।",
+        "दूध, तेल और वनीला डालकर अच्छे से मिलाएँ।",
+        "60-90 सेकंड माइक्रोवेव करें।",
+        "1 मिनट ठंडा करें, क्रीम चीज़ डालें।",
         "गरम परोसें।"
+      ]
+    },
+    "garlic_cheese_bread": {
+      emoji: "🥖", name_en: "Cheese Garlic Bread", name_hi: "चीज़ गार्लिक ब्रेड",
+      time_min: 20, servings: 3, health: 5,
+      required: [
+        { en: "Baguette / Bread loaf - 1", hi: "बैगूएट / ब्रेड - 1" },
+        { en: "Butter - 3 tbsp (soft)", hi: "मक्खन - 3 चम्मच" },
+        { en: "Garlic - 4 cloves (minced)", hi: "लहसुन - 4 कली (कटी)" },
+        { en: "Mozzarella cheese - 1 cup", hi: "मोज़ारेला चीज़ - 1 कप" },
+        { en: "Coriander / Oregano", hi: "धनिया / ओरेगैनो" }
+      ],
+      optional: [
+        { en: "Chilli flakes", hi: "चिल्ली फ्लेक्स" },
+        { en: "Chaat masala", hi: "चाट मसाला" },
+        { en: "Capsicum / Corn toppings", hi: "शिमला मिर्च / कॉर्न टॉपिंग" },
+        { en: "Black pepper", hi: "काली मिर्च" }
+      ],
+      steps_en: [
+        "Mix butter, garlic, coriander.",
+        "Slice bread and spread garlic butter.",
+        "Top generously with cheese and toppings.",
+        "Bake/air fry 180°C for 8-10 min till cheese melts.",
+        "Serve hot."
+      ],
+      steps_hi: [
+        "मक्खन, लहसुन, धनिया मिलाएँ।",
+        "ब्रेड काटें और गार्लिक बटर लगाएँ।",
+        "ऊपर ढेर सारा चीज़ और टॉपिंग डालें।",
+        "180°C पर 8-10 मिनट बेक/एयर फ्राई करें।",
+        "गरम परोसें।"
+      ]
+    },
+    "banana_walnut_loaf": {
+      emoji: "🍌", name_en: "Banana Walnut Loaf", name_hi: "बनाना वॉलनट लोफ",
+      time_min: 45, servings: 6, health: 7,
+      required: [
+        { en: "Ripe bananas - 3 (mashed)", hi: "पके केले - 3 (मैश किए)" },
+        { en: "Maida / Wheat flour - 1.5 cups", hi: "मैदा / गेहूँ का आटा - 1.5 कप" },
+        { en: "Sugar - 1/2 cup", hi: "चीनी - 1/2 कप" },
+        { en: "Oil - 1/3 cup", hi: "तेल - 1/3 कप" },
+        { en: "Baking soda - 1/2 tsp", hi: "बेकिंग सोडा - 1/2 चम्मच" }
+      ],
+      optional: [
+        { en: "Chopped walnuts", hi: "कटे अखरोट" },
+        { en: "Cinnamon powder", hi: "दालचीनी पाउडर" },
+        { en: "Vanilla essence", hi: "वनीला एसेंस" },
+        { en: "Chocolate chips", hi: "चॉकलेट चिप्स" }
+      ],
+      steps_en: [
+        "Mash bananas, mix sugar and oil.",
+        "Add dry ingredients and mix gently.",
+        "Fold in walnuts.",
+        "Pour into greased loaf tin.",
+        "Bake 175°C for 35-40 min. Cool and slice."
+      ],
+      steps_hi: [
+        "केले मैश करें, चीनी और तेल मिलाएँ।",
+        "सूखी सामग्री डालकर धीरे से मिलाएँ।",
+        "अखरोट मिलाएँ।",
+        "ग्रीस्ड लोफ टिन में डालें।",
+        "175°C पर 35-40 मिनट बेक करें। ठंडा करके काटें।"
+      ]
+    }
+  },
+
+  /* ================= ISLAMIC & FESTIVE ================= */
+  "Islamic & Festive": {
+    "chicken_biryani": {
+      emoji: "🍛", name_en: "Chicken Dum Biryani", name_hi: "चिकन दम बिरयानी",
+      time_min: 55, servings: 4, health: 6,
+      required: [
+        { en: "Chicken - 500g", hi: "चिकन - 500 ग्राम" },
+        { en: "Basmati rice - 2 cups", hi: "बासमती चावल - 2 कप" },
+        { en: "Onion - 3 (fried birista)", hi: "प्याज - 3 (तला हुआ बिरिस्ता)" },
+        { en: "Curd - 1/2 cup", hi: "दही - 1/2 कप" },
+        { en: "Biryani masala - 2 tbsp", hi: "बिरयानी मसाला - 2 चम्मच" },
+        { en: "Ghee - 3 tbsp", hi: "घी - 3 चम्मच" }
+      ],
+      optional: [
+        { en: "Saffron milk", hi: "केसर दूध" },
+        { en: "Mint & coriander leaves", hi: "पुदीना व धनिया पत्ती" },
+        { en: "Kewra water", hi: "केवड़ा पानी" },
+        { en: "Whole spices (bay leaf, cardamom)", hi: "खड़े मसाले (तेजपत्ता, इलायची)" },
+        { en: "Boiled egg", hi: "उबला अंडा" }
+      ],
+      steps_en: [
+        "Marinate chicken with curd, biryani masala, half birista.",
+        "Parboil rice with whole spices (70% cooked).",
+        "Layer chicken and rice in heavy pot.",
+        "Add saffron milk, ghee, mint and remaining birista.",
+        "Seal with dough/foil, cook on dum 20 min on low flame."
+      ],
+      steps_hi: [
+        "चिकन को दही, बिरयानी मसाला, आधे बिरिस्ता में मैरिनेट करें।",
+        "चावल को खड़े मसालों के साथ 70% पकाएँ।",
+        "भारी बर्तन में चिकन और चावल की परतें लगाएँ।",
+        "केसर दूध, घी, पुदीना और बचा बिरिस्ता डालें।",
+        "आटे/फॉइल से सील करें, धीमी आँच पर 20 मिनट दम दें।"
+      ]
+    },
+    "haleem": {
+      emoji: "🥘", name_en: "Chicken Haleem", name_hi: "चिकन हलीम",
+      time_min: 60, servings: 4, health: 8,
+      required: [
+        { en: "Chicken - 500g (shredded)", hi: "चिकन - 500 ग्राम (चीरा)" },
+        { en: "Broken wheat / Dalia - 1 cup", hi: "दलिया - 1 कप" },
+        { en: "Chana dal + Moong dal - 1/2 cup", hi: "चना दाल + मूंग दाल - 1/2 कप" },
+        { en: "Onion - 3 (fried)", hi: "प्याज - 3 (तला)" },
+        { en: "Ghee - 4 tbsp", hi: "घी - 4 चम्मच" },
+        { en: "Haleem masala", hi: "हलीम मसाला" }
+      ],
+      optional: [
+        { en: "Ginger-garlic paste", hi: "अदरक-लहसुन पेस्ट" },
+        { en: "Curd - 1/2 cup", hi: "दही - 1/2 कप" },
+        { en: "Mint & coriander", hi: "पुदीना व धनिया" },
+        { en: "Lemon + fried onion (garnish)", hi: "नींबू + तला प्याज (गार्निश)" },
+        { en: "Green chilli", hi: "हरी मिर्च" }
+      ],
+      steps_en: [
+        "Pressure cook dalia, dals and chicken with salt till mushy.",
+        "Heat ghee, fry onion, ginger-garlic, add spices.",
+        "Add cooked mixture and mash continuously.",
+        "Cook 20 min, stirring so it becomes smooth paste.",
+        "Garnish with ghee, mint, lemon, fried onion."
+      ],
+      steps_hi: [
+        "दलिया, दालें और चिकन को नमक के साथ नरम होने तक प्रेशर कुक करें।",
+        "घी गरम करें, प्याज, अदरक-लहसुन भूनें, मसाले डालें।",
+        "पका मिश्रण डालें और लगातार मैश करें।",
+        "20 मिनट पकाएँ, चिकना पेस्ट बन जाए तब तक हिलाएँ।",
+        "घी, पुदीना, नींबू, तले प्याज से सजाएँ।"
+      ]
+    },
+    "sheer_khurma": {
+      emoji: "🍜", name_en: "Sheer Khurma", name_hi: "शीर खुरमा",
+      time_min: 30, servings: 4, health: 6,
+      required: [
+        { en: "Milk - 1 litre", hi: "दूध - 1 लीटर" },
+        { en: "Vermicelli (sevaiyan) - 1/2 cup", hi: "सेवई - 1/2 कप" },
+        { en: "Dates - 8 (chopped)", hi: "खजूर - 8 (कटी)" },
+        { en: "Sugar - 1/3 cup", hi: "चीनी - 1/3 कप" },
+        { en: "Ghee - 2 tbsp", hi: "घी - 2 चम्मच" }
+      ],
+      optional: [
+        { en: "Mixed dry fruits (almonds, cashew, pistachio)", hi: "मिक्स ड्राई फ्रूट्स" },
+        { en: "Cardamom powder", hi: "इलायची पाउडर" },
+        { en: "Saffron", hi: "केसर" },
+        { en: "Chironji", hi: "चिरौंजी" },
+        { en: "Raisins", hi: "किशमिश" }
+      ],
+      steps_en: [
+        "Roast vermicelli and dry fruits in ghee till golden.",
+        "Boil milk, simmer 10 min.",
+        "Add roasted vermicelli, dates and sugar.",
+        "Cook 8-10 min till sevaiyan soft.",
+        "Add cardamom, saffron and serve warm."
+      ],
+      steps_hi: [
+        "घी में सेवई और ड्राई फ्रूट्स सुनहरा होने तक भूनें।",
+        "दूध उबालें, 10 मिनट उबालें।",
+        "भुनी सेवई, खजूर और चीनी डालें।",
+        "8-10 मिनट पकाएँ जब तक सेवई नरम हो।",
+        "इलायची, केसर डालें और गरम परोसें।"
+      ]
+    },
+    "seekh_kebab": {
+      emoji: "🍢", name_en: "Chicken Seekh Kebab", name_hi: "चिकन सीख कबाब",
+      time_min: 30, servings: 3, health: 7,
+      required: [
+        { en: "Minced chicken - 500g", hi: "चिकन कीमा - 500 ग्राम" },
+        { en: "Onion - 1 (grated, squeezed)", hi: "प्याज - 1 (कद्दूकस, निचोड़ा)" },
+        { en: "Ginger-garlic paste - 1 tbsp", hi: "अदरक-लहसुन पेस्ट - 1 चम्मच" },
+        { en: "Garam masala - 1 tsp", hi: "गरम मसाला - 1 चम्मच" },
+        { en: "Besan - 2 tbsp (roasted)", hi: "बेसन - 2 चम्मच (भुना)" }
+      ],
+      optional: [
+        { en: "Green chilli paste", hi: "हरी मिर्च पेस्ट" },
+        { en: "Coriander leaves", hi: "धनिया पत्ती" },
+        { en: "Curd - 2 tbsp", hi: "दही - 2 चम्मच" },
+        { en: "Lemon juice", hi: "नींबू का रस" },
+        { en: "Coal smoke (dhuandar)", hi: "कोयला धुआँ" }
+      ],
+      steps_en: [
+        "Mix all ingredients well, knead 5 min.",
+        "Rest in fridge 15 min.",
+        "Shape onto skewers or shape by hand.",
+        "Grill on pan/oven/air fryer till charred.",
+        "Serve with mint chutney and onion rings."
+      ],
+      steps_hi: [
+        "सभी सामग्री अच्छे से मिलाएँ, 5 मिनट गूँधें।",
+        "15 मिनट फ्रिज में रखें।",
+        "सीख या हाथ से आकार दें।",
+        "पैन/ओवन/एयर फ्रायर में सेंकें।",
+        "पुदीना चटनी और प्याज रिंग्स के साथ परोसें।"
+      ]
+    },
+    "phirni": {
+      emoji: "🍚", name_en: "Kesar Phirni", name_hi: "केसर फिरनी",
+      time_min: 35, servings: 4, health: 6,
+      required: [
+        { en: "Milk - 1 litre", hi: "दूध - 1 लीटर" },
+        { en: "Rice - 1/3 cup (soaked & ground)", hi: "चावल - 1/3 कप (भिगोकर पीसा)" },
+        { en: "Sugar - 1/2 cup", hi: "चीनी - 1/2 कप" }
+      ],
+      optional: [
+        { en: "Saffron strands", hi: "केसर" },
+        { en: "Cardamom powder", hi: "इलायची पाउडर" },
+        { en: "Chopped pistachios & almonds", hi: "कटे पिस्ते व बादाम" },
+        { en: "Rose water", hi: "गुलाब जल" }
+      ],
+      steps_en: [
+        "Boil milk, add ground rice paste slowly.",
+        "Cook on low flame, stirring till thick (20 min).",
+        "Add sugar, saffron, cardamom.",
+        "Pour into small clay bowls (matka).",
+        "Chill 2 hours, garnish with nuts and serve."
+      ],
+      steps_hi: [
+        "दूध उबालें, पिसा चावल धीरे-धीरे डालें।",
+        "धीमी आँच पर हिलाते हुए गाढ़ा होने तक पकाएँ (20 मिनट)।",
+        "चीनी, केसर, इलायची डालें।",
+        "छोटे मटके/कटोरी में डालें।",
+        "2 घंटे ठंडा करें, मेवों से सजाकर परोसें।"
       ]
     }
   }
 };
 
 /* ============================================================
-   STATE & DOM
+   HELPERS
 ============================================================ */
-let currentCategory = Object.keys(RECIPES)[0];
-let currentLang = "both";
-
-const categoryTabsEl = document.getElementById("categoryTabs");
-const dishGridEl     = document.getElementById("dishGrid");
-const emptyStateEl   = document.getElementById("emptyState");
-const searchInputEl  = document.getElementById("searchInput");
-const modalOverlay   = document.getElementById("modalOverlay");
-const modalContent   = document.getElementById("modalContent");
-const mainTabsEl     = document.getElementById("mainTabs");
-const recipesView    = document.getElementById("recipesView");
-const timerView      = document.getElementById("timerView");
+function getAllDishes() {
+  const list = [];
+  Object.entries(RECIPES).forEach(([cat, dishes]) => {
+    Object.entries(dishes).forEach(([key, dish]) => {
+      list.push({ id: cat + "::" + key, cat, key, dish });
+    });
+  });
+  return list;
+}
 
 /* ============================================================
-   RENDER CATEGORIES
+   STATE
 ============================================================ */
-function renderCategories() {
-  categoryTabsEl.innerHTML = "";
+let currentView = "recipes";
+let currentCategory = "Breakfast";
+let currentLang = "both";
+let activeDishId = null;
+
+const searchInputEl = document.getElementById("searchInput");
+const categoryPillsEl = document.getElementById("categoryPills");
+const dishGridEl = document.getElementById("dishGrid");
+const emptyStateEl = document.getElementById("emptyState");
+const sectionTitleEl = document.getElementById("sectionTitle");
+const resultCountEl = document.getElementById("resultCount");
+const menuGridEl = document.getElementById("menuGrid");
+const favGridEl = document.getElementById("favGrid");
+const favEmptyEl = document.getElementById("favEmpty");
+const favCountTextEl = document.getElementById("favCountText");
+const modalOverlay = document.getElementById("modalOverlay");
+const modalContent = document.getElementById("modalContent");
+
+const recipesView = document.getElementById("recipesView");
+const menuView = document.getElementById("menuView");
+const favoritesView = document.getElementById("favoritesView");
+const timerView = document.getElementById("timerView");
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+document.querySelectorAll("#mainNav .nav-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#mainNav .nav-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentView = btn.dataset.view;
+
+    [recipesView, menuView, favoritesView, timerView].forEach(v => v.classList.add("hidden"));
+
+    if (currentView === "recipes") {
+      recipesView.classList.remove("hidden");
+      renderCategoryPills();
+      renderDishes(searchInputEl.value);
+    } else if (currentView === "menu") {
+      menuView.classList.remove("hidden");
+      renderMenuCards();
+    } else if (currentView === "favorites") {
+      favoritesView.classList.remove("hidden");
+      renderFavorites();
+    } else {
+      timerView.classList.remove("hidden");
+    }
+  };
+});
+
+/* ============================================================
+   CATEGORY PILLS
+============================================================ */
+function renderCategoryPills() {
+  categoryPillsEl.innerHTML = "";
   Object.keys(RECIPES).forEach(cat => {
+    const meta = CATEGORY_META[cat] || { icon: "🍽️", hi: cat };
     const btn = document.createElement("button");
-    btn.className = "tab-btn" + (cat === currentCategory ? " active" : "");
-    btn.textContent = cat;
+    btn.className = "pill" + (cat === currentCategory ? " active" : "");
+    btn.textContent = `${meta.icon} ${cat} / ${meta.hi}`;
     btn.onclick = () => {
       currentCategory = cat;
-      renderCategories();
-      renderDishes();
       searchInputEl.value = "";
+      renderCategoryPills();
+      renderDishes();
     };
-    categoryTabsEl.appendChild(btn);
+    categoryPillsEl.appendChild(btn);
   });
 }
 
 /* ============================================================
-   RENDER DISHES
+   DISH CARDS
 ============================================================ */
+function buildDishCard(item) {
+  const { id, cat, dish } = item;
+  const fav = isFav(id);
+  const card = document.createElement("div");
+  card.className = "dish-card";
+  card.innerHTML = `
+    <div class="dish-top">
+      <div class="dish-title-wrap">
+        <div class="dish-title">${dish.emoji || "🍲"} ${dish.name_en}</div>
+        <div class="dish-hi">${dish.name_hi}</div>
+      </div>
+      <button class="fav-btn" title="Favourite">${fav ? "❤️" : "🤍"}</button>
+    </div>
+    <div class="dish-meta">
+      <span>⏱️ ${dish.time_min} min</span>
+      <span>🍽️ ${dish.servings} servings</span>
+      <span>❤️ ${dish.health}/10</span>
+    </div>
+    <span class="dish-tag">${(CATEGORY_META[cat]?.icon || "🍽️")} ${cat}</span>
+  `;
+  card.querySelector(".fav-btn").onclick = (e) => toggleFav(id, e);
+  card.onclick = () => openDishModal(item);
+  return card;
+}
+
 function renderDishes(query = "") {
   const q = query.trim().toLowerCase();
-  const dishes = RECIPES[currentCategory];
-  const entries = Object.entries(dishes);
-
-  const filtered = entries.filter(([key, d]) => {
-    if (!q) return true;
-    return (
-      d.name_en.toLowerCase().includes(q) ||
-      d.name_hi.includes(query) ||
-      key.toLowerCase().includes(q) ||
-      (d.gut_tag_en && d.gut_tag_en.toLowerCase().includes(q)) ||
-      (d.gut_tag_hi && d.gut_tag_hi.includes(query))
-    );
-  });
-
   dishGridEl.innerHTML = "";
-  if (filtered.length === 0) {
+
+  let items = [];
+  if (q) {
+    // Smart global search across all categories
+    items = getAllDishes().filter(({ dish }) =>
+      dish.name_en.toLowerCase().includes(q) ||
+      dish.name_hi.includes(query) ||
+      (dish.emoji || "").includes(q)
+    );
+    sectionTitleEl.textContent = `🔍 Results for "${query}"`;
+  } else {
+    items = Object.entries(RECIPES[currentCategory] || {}).map(([key, dish]) => ({
+      id: currentCategory + "::" + key,
+      cat: currentCategory,
+      key,
+      dish
+    }));
+    const meta = CATEGORY_META[currentCategory] || { icon: "🍽️", hi: currentCategory };
+    sectionTitleEl.textContent = `${meta.icon} ${currentCategory} / ${meta.hi}`;
+  }
+
+  if (items.length === 0) {
     emptyStateEl.classList.remove("hidden");
+    resultCountEl.textContent = "";
     return;
   }
   emptyStateEl.classList.add("hidden");
+  resultCountEl.textContent = `${items.length} dish${items.length > 1 ? "es" : ""}`;
 
-  filtered.forEach(([key, d]) => {
+  items.forEach(item => dishGridEl.appendChild(buildDishCard(item)));
+}
+
+/* ============================================================
+   CATEGORY MENU VIEW
+============================================================ */
+function renderMenuCards() {
+  menuGridEl.innerHTML = "";
+  Object.entries(RECIPES).forEach(([cat, dishes]) => {
+    const meta = CATEGORY_META[cat] || { icon: "🍽️", hi: cat };
+    const names = Object.values(dishes).map(d => d.name_en).join(", ");
     const card = document.createElement("div");
-    card.className = "dish-card";
+    card.className = "menu-card";
     card.innerHTML = `
-      <div>
-        <div class="dish-head">
-          <div>
-            <h3>${d.emoji || "🍲"} ${d.name_en}</h3>
-            <div class="hi">${d.name_hi}</div>
-          </div>
-          ${d.gut_score >= 7 ? `<span class="gut-badge">🫀 ${d.gut_score}/10</span>` : ""}
+      <div class="menu-card-head">
+        <div class="menu-icon">${meta.icon}</div>
+        <div>
+          <h3>${cat}</h3>
+          <div class="hi">${meta.hi}</div>
         </div>
       </div>
-      <div class="dish-meta">
-        <span>⏱️ ${d.time_min} min</span>
-        <span>🍽️ ${d.servings} servings</span>
-        ${d.gut_score < 7 ? `<span>🫀 ${d.gut_score}/10</span>` : ""}
-      </div>
+      <div class="menu-preview">${names}</div>
+      <div class="menu-count">${Object.keys(dishes).length} dishes • Click to explore</div>
     `;
-    card.onclick = () => openDishModal(key, d);
-    dishGridEl.appendChild(card);
+    card.onclick = () => {
+      currentCategory = cat;
+      searchInputEl.value = "";
+      // Switch to recipes view
+      document.querySelectorAll("#mainNav .nav-btn").forEach(b => b.classList.remove("active"));
+      document.querySelector('#mainNav .nav-btn[data-view="recipes"]').classList.add("active");
+      currentView = "recipes";
+      [recipesView, menuView, favoritesView, timerView].forEach(v => v.classList.add("hidden"));
+      recipesView.classList.remove("hidden");
+      renderCategoryPills();
+      renderDishes();
+    };
+    menuGridEl.appendChild(card);
   });
+}
+
+/* ============================================================
+   FAVORITES VIEW
+============================================================ */
+function renderFavorites() {
+  favGridEl.innerHTML = "";
+  const all = getAllDishes().filter(x => isFav(x.id));
+  favCountTextEl.textContent = `${all.length} saved`;
+
+  if (all.length === 0) {
+    favEmptyEl.classList.remove("hidden");
+    return;
+  }
+  favEmptyEl.classList.add("hidden");
+  all.forEach(item => favGridEl.appendChild(buildDishCard(item)));
 }
 
 /* ============================================================
    MODAL
 ============================================================ */
-let activeDish = null;
-
-function openDishModal(key, dish) {
+function openDishModal(item) {
+  activeDishId = item.id;
   currentLang = "both";
-  activeDish = dish;
-  renderModalContent(dish);
+  renderModalContent(item);
   modalOverlay.classList.add("show");
 }
 
-function renderModalContent(dish) {
+function renderModalContent(item) {
+  const { id, dish } = item;
   const showEn = currentLang === "both" || currentLang === "en";
   const showHi = currentLang === "both" || currentLang === "hi";
+  const fav = isFav(id);
 
-  const reqHtml = dish.required.map(item => {
-    if (currentLang === "en") return `<li>${item.en}</li>`;
-    if (currentLang === "hi") return `<li>${item.hi}</li>`;
-    return `<li>${item.en} <span class="hi">· ${item.hi}</span></li>`;
+  const requiredHtml = dish.required.map(x => {
+    if (currentLang === "en") return `<li>${x.en}</li>`;
+    if (currentLang === "hi") return `<li>${x.hi}</li>`;
+    return `<li>${x.en} <span class="hi">· ${x.hi}</span></li>`;
   }).join("");
 
-  const optHtml = dish.optional.map(item => {
-    if (currentLang === "en") return `<li>${item.en}</li>`;
-    if (currentLang === "hi") return `<li>${item.hi}</li>`;
-    return `<li>${item.en} <span class="hi">· ${item.hi}</span></li>`;
+  const optionalHtml = dish.optional.map(x => {
+    if (currentLang === "en") return `<li>${x.en}</li>`;
+    if (currentLang === "hi") return `<li>${x.hi}</li>`;
+    return `<li>${x.en} <span class="hi">· ${x.hi}</span></li>`;
   }).join("");
-
-  let petHtml = "";
-  if (showEn) {
-    petHtml += `<ul>${dish.pet_en.map(p => `<li>${p}</li>`).join("")}</ul>`;
-  }
-  if (showHi) {
-    petHtml += `<div class="hi-pet"><ul>${dish.pet_hi.map(p => `<li>${p}</li>`).join("")}</ul></div>`;
-  }
 
   let stepsHtml = "";
   if (showEn) {
@@ -2561,13 +2025,19 @@ function renderModalContent(dish) {
   }
 
   const titleHtml = currentLang === "hi"
-    ? `<h2>${dish.emoji || "🍲"} ${dish.name_hi}</h2>`
+    ? `<h2>${dish.emoji} ${dish.name_hi}</h2>`
     : currentLang === "en"
-      ? `<h2>${dish.emoji || "🍲"} ${dish.name_en}</h2>`
-      : `<h2>${dish.emoji || "🍲"} ${dish.name_en}</h2><div class="hi-title">${dish.name_hi}</div>`;
+      ? `<h2>${dish.emoji} ${dish.name_en}</h2>`
+      : `<h2>${dish.emoji} ${dish.name_en}</h2><div class="hi-title">${dish.name_hi}</div>`;
 
   modalContent.innerHTML = `
     <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <div class="owner-wrap" style="margin-bottom:12px;">
+      <div class="owner-name" style="font-size:0.85rem; padding:5px 16px;">
+        🌹محمد شريف ا لحق🌹
+      </div>
+    </div>
 
     <div class="lang-toggle">
       <button class="${currentLang === 'both' ? 'active' : ''}" data-lang="both">Both</button>
@@ -2575,27 +2045,24 @@ function renderModalContent(dish) {
       <button class="${currentLang === 'hi' ? 'active' : ''}" data-lang="hi">हिं</button>
     </div>
 
-    ${titleHtml}
+    <div class="modal-title-row">
+      <div>${titleHtml}</div>
+      <button class="fav-btn" id="modalFavBtn" title="Favourite" style="font-size:1.6rem;">
+        ${fav ? "❤️" : "🤍"}
+      </button>
+    </div>
 
     <div class="meta-row">
       <span>⏱️ ${dish.time_min} min</span>
       <span>🍽️ ${dish.servings} servings</span>
-      <span>🫀 Gut Score: <strong>${dish.gut_score}/10</strong></span>
-      <button class="timer-jump-btn" onclick="jumpToTimer(${dish.time_min})">⏲️ Start Timer</button>
-    </div>
-
-    <div class="pet-box">
-      <h4>🫀 Pet / Digestion Analysis
-        <span class="pet-score">${dish.gut_score}/10 · ${dish.gut_tag_en}</span>
-      </h4>
-      ${petHtml}
+      <span>❤️ ${dish.health}/10</span>
     </div>
 
     <div class="section-title">✅ Required / आवश्यक</div>
-    <ul class="ing-list">${reqHtml}</ul>
+    <ul class="ing-list">${requiredHtml}</ul>
 
     <div class="section-title opt">⭐ Optional / वैकल्पिक (ज़रूरी नहीं)</div>
-    <ul class="ing-list">${optHtml}</ul>
+    <ul class="ing-list">${optionalHtml}</ul>
 
     ${stepsHtml}
   `;
@@ -2603,87 +2070,41 @@ function renderModalContent(dish) {
   modalContent.querySelectorAll(".lang-toggle button").forEach(btn => {
     btn.onclick = () => {
       currentLang = btn.dataset.lang;
-      renderModalContent(activeDish);
+      renderModalContent(item);
     };
   });
+
+  document.getElementById("modalFavBtn").onclick = (e) => {
+    toggleFav(id, e);
+    renderModalContent(item);
+  };
 }
 
 function closeModal() { modalOverlay.classList.remove("show"); }
-
 modalOverlay.addEventListener("click", (e) => {
   if (e.target === modalOverlay) closeModal();
 });
 
 /* ============================================================
-   SEARCH (Global across categories if query, else current category)
+   SEARCH + SURPRISE
 ============================================================ */
 searchInputEl.addEventListener("input", (e) => {
-  const q = e.target.value.trim().toLowerCase();
-  if (!q) {
-    renderDishes();
-    return;
+  if (currentView !== "recipes") {
+    document.querySelectorAll("#mainNav .nav-btn").forEach(b => b.classList.remove("active"));
+    document.querySelector('#mainNav .nav-btn[data-view="recipes"]').classList.add("active");
+    currentView = "recipes";
+    [recipesView, menuView, favoritesView, timerView].forEach(v => v.classList.add("hidden"));
+    recipesView.classList.remove("hidden");
+    renderCategoryPills();
   }
-  // Search across ALL categories
-  const allMatches = [];
-  Object.entries(RECIPES).forEach(([cat, dishes]) => {
-    Object.entries(dishes).forEach(([key, d]) => {
-      if (
-        d.name_en.toLowerCase().includes(q) ||
-        d.name_hi.includes(e.target.value.trim()) ||
-        key.toLowerCase().includes(q) ||
-        (d.gut_tag_en && d.gut_tag_en.toLowerCase().includes(q))
-      ) {
-        allMatches.push([key, d, cat]);
-      }
-    });
-  });
-
-  dishGridEl.innerHTML = "";
-  if (allMatches.length === 0) {
-    emptyStateEl.classList.remove("hidden");
-    return;
-  }
-  emptyStateEl.classList.add("hidden");
-
-  allMatches.forEach(([key, d, cat]) => {
-    const card = document.createElement("div");
-    card.className = "dish-card";
-    card.innerHTML = `
-      <div>
-        <div class="dish-head">
-          <div>
-            <h3>${d.emoji || "🍲"} ${d.name_en}</h3>
-            <div class="hi">${d.name_hi} · <em style="color:var(--muted);font-style:normal;">${cat.split("/")[0].trim()}</em></div>
-          </div>
-          ${d.gut_score >= 7 ? `<span class="gut-badge">🫀 ${d.gut_score}/10</span>` : ""}
-        </div>
-      </div>
-      <div class="dish-meta">
-        <span>⏱️ ${d.time_min} min</span>
-        <span>🍽️ ${d.servings} servings</span>
-      </div>
-    `;
-    card.onclick = () => openDishModal(key, d);
-    dishGridEl.appendChild(card);
-  });
+  renderDishes(e.target.value);
 });
 
-/* ============================================================
-   MAIN TABS
-============================================================ */
-mainTabsEl.querySelectorAll(".tab-btn").forEach(btn => {
-  btn.onclick = () => {
-    mainTabsEl.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    if (btn.dataset.tab === "recipes") {
-      recipesView.classList.remove("hidden");
-      timerView.classList.add("hidden");
-    } else {
-      recipesView.classList.add("hidden");
-      timerView.classList.remove("hidden");
-    }
-  };
-});
+document.getElementById("surpriseBtn").onclick = () => {
+  const all = getAllDishes();
+  const pick = all[Math.floor(Math.random() * all.length)];
+  openDishModal(pick);
+};
 
 /* ============================================================
    TIMER
@@ -2693,11 +2114,11 @@ let remainingSeconds = 120;
 let timerRunning = false;
 
 const timerDisplay = document.getElementById("timerDisplay");
-const minInput     = document.getElementById("minInput");
-const startBtn     = document.getElementById("startTimerBtn");
-const pauseBtn     = document.getElementById("pauseTimerBtn");
-const resetBtn     = document.getElementById("resetTimerBtn");
-const presetsEl    = document.getElementById("presets");
+const minInput = document.getElementById("minInput");
+const startBtn = document.getElementById("startTimerBtn");
+const pauseBtn = document.getElementById("pauseTimerBtn");
+const resetBtn = document.getElementById("resetTimerBtn");
+const presetsEl = document.getElementById("presets");
 
 function formatTime(sec) {
   const m = Math.floor(sec / 60).toString().padStart(2, "0");
@@ -2730,9 +2151,9 @@ function startTimer() {
         const beep = (delay) => {
           setTimeout(() => {
             const o = ctx.createOscillator();
-            o.type = "sine"; o.frequency.value = 740;
+            o.type = "sine"; o.frequency.value = 880;
             o.connect(ctx.destination);
-            o.start(); setTimeout(() => o.stop(), 380);
+            o.start(); setTimeout(() => o.stop(), 350);
           }, delay);
         };
         beep(0); beep(500);
@@ -2763,23 +2184,10 @@ startBtn.onclick = startTimer;
 pauseBtn.onclick = pauseTimer;
 resetBtn.onclick = resetTimer;
 
-function jumpToTimer(mins) {
-  closeModal();
-  recipesView.classList.add("hidden");
-  timerView.classList.remove("hidden");
-  mainTabsEl.querySelectorAll(".tab-btn").forEach(b => {
-    b.classList.toggle("active", b.dataset.tab === "timer");
-  });
-  minInput.value = mins;
-  resetTimer();
-}
-window.jumpToTimer = jumpToTimer;
-window.closeModal = closeModal;
-
 [1, 2, 5, 10, 15, 30].forEach(m => {
   const btn = document.createElement("button");
   btn.className = "btn btn-secondary";
-  btn.style.padding = "4px 12px";
+  btn.style.padding = "4px 11px";
   btn.style.fontSize = "0.78rem";
   btn.textContent = m + "m";
   btn.onclick = () => { minInput.value = m; resetTimer(); };
@@ -2789,12 +2197,10 @@ window.closeModal = closeModal;
 /* ============================================================
    INIT
 ============================================================ */
-function init() {
-  renderCategories();
-  renderDishes();
-  updateTimerDisplay();
-}
-init();
+updateFavBadge();
+renderCategoryPills();
+renderDishes();
+updateTimerDisplay();
 </script>
 </body>
 </html>
