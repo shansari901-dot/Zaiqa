@@ -1,55 +1,164 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Cooking Assistant | कुकिंग असिस्टेंट</title>
+<title>Zaiqa | ज़ायका</title>
 <style>
+  /* ============================================================
+     THEME COLORS — Cooking / Masala inspired
+     Dark:  Saffron + Turmeric on deep charcoal
+     Light: Saffron + Turmeric on warm cream
+  ============================================================ */
   :root {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --card2: #273449;
-    --accent: #f59e0b;
-    --accent2: #10b981;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --danger: #ef4444;
     --radius: 14px;
+    --saffron: #f59e0b;
+    --turmeric: #eab308;
+    --chili:   #ef4444;
+    --mint:    #10b981;
+    --brown:   #92400e;
+  }
+
+  /* ---------- DARK THEME (Masala Night) ---------- */
+  [data-theme="dark"] {
+    --bg1: #1a0f08;
+    --bg2: #2d1810;
+    --bg-grad1: #3a1d0d;
+    --bg-grad2: #1a0f08;
+    --card: #2a1810;
+    --card2: #3a2418;
+    --border: #5c3a22;
+    --text: #f5e6d3;
+    --muted: #c9a88a;
+    --accent: var(--saffron);
+    --accent2: var(--mint);
+    --danger: var(--chili);
+    --shadow: rgba(245,158,11,0.35);
+    --shadow2: rgba(16,185,129,0.25);
+  }
+
+  /* ---------- LIGHT THEME (Warm Cream) ---------- */
+  [data-theme="light"] {
+    --bg1: #fef6e7;
+    --bg2: #fde9c8;
+    --bg-grad1: #fff8ec;
+    --bg-grad2: #fbe4be;
+    --card: #ffffff;
+    --card2: #fdf1dc;
+    --border: #f0d4a8;
+    --text: #3a1d0d;
+    --muted: #8b5e3c;
+    --accent: #d97706;
+    --accent2: #059669;
+    --danger: #dc2626;
+    --shadow: rgba(217,119,6,0.25);
+    --shadow2: rgba(5,150,105,0.20);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-    background: linear-gradient(135deg, #0f172a 0%, #1a2540 100%);
+    font-family: "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Arabic", sans-serif;
+    background: radial-gradient(circle at 20% 0%, var(--bg-grad1) 0%, var(--bg-grad2) 70%);
     color: var(--text);
     min-height: 100vh;
     padding: 20px;
     line-height: 1.55;
+    transition: background 0.4s ease, color 0.4s ease;
   }
 
-  .container {
-    max-width: 1000px;
-    margin: 0 auto;
+  .container { max-width: 1000px; margin: 0 auto; }
+
+  /* ===== Theme toggle button (top-right) ===== */
+  .theme-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 200;
+    background: var(--card);
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 16px var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .theme-toggle:hover {
+    transform: rotate(25deg) scale(1.08);
+    box-shadow: 0 0 26px var(--shadow);
   }
 
-  header {
-    text-align: center;
-    padding: 20px 0 30px;
+  /* ===== Header ===== */
+  header { text-align: center; padding: 20px 0 30px; }
+
+  .owner-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  .owner-name {
+    display: inline-block;
+    padding: 10px 26px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    direction: rtl;
+    color: #ffffff;
+    font-family: "Noto Nastaliq Urdu", "Noto Sans Arabic", "Segoe UI", sans-serif;
+    background: linear-gradient(135deg,
+                rgba(245,158,11,0.22),
+                rgba(16,185,129,0.22));
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    text-shadow:
+        0 0 10px rgba(245,158,11,0.95),
+        0 0 22px rgba(16,185,129,0.65);
+    box-shadow:
+        0 0 18px rgba(245,158,11,0.45),
+        0 0 36px rgba(16,185,129,0.30);
+    animation: ownerGlow 2.5s ease-in-out infinite;
+  }
+  [data-theme="light"] .owner-name {
+    color: #3a1d0d;
+    text-shadow: 0 0 8px rgba(217,119,6,0.5);
+  }
+
+  @keyframes ownerGlow {
+    0%, 100% {
+      box-shadow:
+        0 0 15px rgba(245,158,11,0.45),
+        0 0 30px rgba(16,185,129,0.25);
+      transform: scale(1);
+    }
+    50% {
+      box-shadow:
+        0 0 32px rgba(245,158,11,0.9),
+        0 0 60px rgba(16,185,129,0.55);
+      transform: scale(1.03);
+    }
   }
 
   header h1 {
-    font-size: 2rem;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    font-size: 2.2rem;
+    background: linear-gradient(90deg, var(--saffron), var(--turmeric), var(--chili));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     margin-bottom: 8px;
+    font-weight: 900;
+    letter-spacing: 1px;
   }
 
   header p { color: var(--muted); font-size: 0.95rem; }
 
-  /* ===== Navigation Tabs ===== */
+  /* ===== Tabs ===== */
   .tabs {
     display: flex;
     gap: 10px;
@@ -68,31 +177,31 @@
     font-weight: 600;
     transition: all 0.2s;
   }
-
   .tab-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .tab-btn.active { background: var(--accent); color: #0f172a; }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #1a0f08;
+    box-shadow: 0 4px 16px var(--shadow);
+  }
+  [data-theme="light"] .tab-btn.active { color: #fff; }
 
   /* ===== Search ===== */
-  .search-box {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-  }
+  .search-box { display: flex; gap: 10px; margin-bottom: 20px; }
 
   .search-box input {
     flex: 1;
     padding: 12px 16px;
     border-radius: var(--radius);
-    border: 2px solid var(--card2);
+    border: 2px solid var(--border);
     background: var(--card);
     color: var(--text);
     font-size: 1rem;
     outline: none;
+    transition: border 0.2s;
   }
-
   .search-box input:focus { border-color: var(--accent); }
 
-  /* ===== Dish Cards ===== */
+  /* ===== Dish grid ===== */
   .dish-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -104,14 +213,29 @@
     border-radius: var(--radius);
     padding: 18px;
     cursor: pointer;
-    border: 2px solid transparent;
+    border: 2px solid var(--border);
     transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
   }
+
+  .dish-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px; height: 100%;
+    background: linear-gradient(180deg, var(--saffron), var(--chili));
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s;
+  }
+  .dish-card:hover::before { transform: scaleY(1); }
 
   .dish-card:hover {
     border-color: var(--accent);
     transform: translateY(-4px);
     background: var(--card2);
+    box-shadow: 0 8px 24px var(--shadow);
   }
 
   .dish-card h3 { font-size: 1.1rem; margin-bottom: 4px; }
@@ -124,7 +248,7 @@
     color: var(--muted);
   }
 
-  /* ===== Detail Modal ===== */
+  /* ===== Modal ===== */
   .modal-overlay {
     position: fixed;
     inset: 0;
@@ -136,7 +260,6 @@
     overflow-y: auto;
     z-index: 100;
   }
-
   .modal-overlay.show { display: flex; }
 
   .modal {
@@ -146,32 +269,26 @@
     width: 100%;
     padding: 28px;
     position: relative;
+    border: 2px solid var(--border);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
   }
 
   .modal-close {
     position: absolute;
-    top: 14px;
-    right: 14px;
+    top: 14px; right: 14px;
     background: var(--danger);
     color: white;
     border: none;
-    width: 36px;
-    height: 36px;
+    width: 36px; height: 36px;
     border-radius: 50%;
     font-size: 1.2rem;
     cursor: pointer;
+    transition: transform 0.2s;
   }
+  .modal-close:hover { transform: rotate(90deg); }
 
-  .modal h2 {
-    font-size: 1.6rem;
-    margin-bottom: 4px;
-  }
-
-  .modal .hi-title {
-    color: var(--accent);
-    font-size: 1.2rem;
-    margin-bottom: 16px;
-  }
+  .modal h2 { font-size: 1.6rem; margin-bottom: 4px; }
+  .modal .hi-title { color: var(--accent); font-size: 1.2rem; margin-bottom: 16px; }
 
   .meta-row {
     display: flex;
@@ -182,6 +299,7 @@
     background: var(--card2);
     border-radius: 10px;
     font-size: 0.9rem;
+    border-left: 4px solid var(--accent);
   }
 
   .section-title {
@@ -191,13 +309,12 @@
     padding-left: 8px;
     border-left: 4px solid var(--accent);
   }
-
   .section-title.opt { border-color: var(--accent2); }
 
   ul.ing-list { list-style: none; }
   ul.ing-list li {
     padding: 6px 0;
-    border-bottom: 1px dashed #334155;
+    border-bottom: 1px dashed var(--border);
     font-size: 0.92rem;
   }
   ul.ing-list li span.hi { color: var(--muted); }
@@ -212,12 +329,10 @@
   .steps li::before {
     content: counter(s);
     position: absolute;
-    left: 0;
-    top: 8px;
-    width: 26px;
-    height: 26px;
+    left: 0; top: 8px;
+    width: 26px; height: 26px;
     background: var(--accent);
-    color: #0f172a;
+    color: #1a0f08;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -225,8 +340,7 @@
     font-weight: 700;
     font-size: 0.85rem;
   }
-
-  .steps.hi li::before { background: var(--accent2); }
+  .steps.hi li::before { background: var(--accent2); color: #fff; }
 
   .lang-toggle {
     display: inline-flex;
@@ -235,7 +349,6 @@
     padding: 4px;
     margin-bottom: 16px;
   }
-
   .lang-toggle button {
     background: transparent;
     border: none;
@@ -246,8 +359,10 @@
     font-size: 0.85rem;
     font-weight: 600;
   }
-
-  .lang-toggle button.active { background: var(--accent); color: #0f172a; }
+  .lang-toggle button.active {
+    background: var(--accent);
+    color: #1a0f08;
+  }
 
   /* ===== Timer ===== */
   .timer-panel {
@@ -255,6 +370,7 @@
     border-radius: var(--radius);
     padding: 40px 24px;
     text-align: center;
+    border: 2px solid var(--border);
   }
 
   .timer-display {
@@ -264,6 +380,7 @@
     color: var(--accent);
     margin: 20px 0;
     letter-spacing: 4px;
+    text-shadow: 0 0 20px var(--shadow);
   }
 
   .timer-inputs {
@@ -278,7 +395,7 @@
     width: 120px;
     padding: 10px 14px;
     border-radius: 10px;
-    border: 2px solid var(--card2);
+    border: 2px solid var(--border);
     background: var(--card2);
     color: var(--text);
     font-size: 1rem;
@@ -294,14 +411,21 @@
     cursor: pointer;
     transition: all 0.2s;
   }
-
-  .btn-primary { background: var(--accent); color: #0f172a; }
-  .btn-primary:hover { background: #fbbf24; }
-
-  .btn-secondary { background: var(--card2); color: var(--text); }
-  .btn-secondary:hover { background: #334155; }
-
+  .btn-primary {
+    background: var(--accent);
+    color: #1a0f08;
+    box-shadow: 0 4px 14px var(--shadow);
+  }
+  .btn-primary:hover { filter: brightness(1.12); }
+  .btn-secondary {
+    background: var(--card2);
+    color: var(--text);
+    border: 2px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--accent); }
   .btn-danger { background: var(--danger); color: white; }
+  .btn-danger:hover { filter: brightness(1.1); }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
   .hidden { display: none !important; }
 
@@ -314,59 +438,60 @@
 
   @media (max-width: 600px) {
     header h1 { font-size: 1.5rem; }
+    .owner-name { font-size: 1.05rem; padding: 8px 18px; }
     .timer-display { font-size: 2.8rem; }
     .modal { padding: 20px; }
+    .theme-toggle { top: 10px; right: 10px; width: 42px; height: 42px; font-size: 1.1rem; }
   }
 </style>
 </head>
 <body>
+
+<!-- ===== Theme Toggle ===== -->
+<button class="theme-toggle" id="themeToggle" title="Theme badlo / Toggle theme">🌙</button>
+
 <div class="container">
 
   <header>
-    <h1>🍳 Cooking Assistant</h1>
-    <p>कुकिंग असिस्टेंट · Required + Optional ingredients · Hindi &amp; English</p>
+    <!-- Owner name -->
+    <div class="owner-wrap">
+      <div class="owner-name">🌹محمد شريف ا لحق🌹</div>
+    </div>
+
+    <h1>🍳 Zaiqa | ज़ायका</h1>
+    <p>Cooking Assistant · कुकिंग असिस्टेंट · Required + Optional · Hindi &amp; English</p>
   </header>
 
-  <!-- Main Tabs -->
+  <!-- Main tabs -->
   <div class="tabs" id="mainTabs">
     <button class="tab-btn active" data-tab="recipes">🍽️ Recipes / रेसिपी</button>
     <button class="tab-btn" data-tab="timer">⏲️ Timer / टाइमर</button>
   </div>
 
-  <!-- ===== RECIPES VIEW ===== -->
+  <!-- ===== RECIPES ===== -->
   <section id="recipesView">
-
-    <!-- Category Tabs -->
     <div class="tabs" id="categoryTabs"></div>
-
-    <!-- Search -->
     <div class="search-box">
-      <input type="text" id="searchInput"
-             placeholder="Search dish... / डिश खोजें..." />
+      <input type="text" id="searchInput" placeholder="Search dish... / डिश खोजें..." />
     </div>
-
-    <!-- Dish Grid -->
     <div class="dish-grid" id="dishGrid"></div>
     <div class="empty hidden" id="emptyState">😕 Koi dish nahi mili / कोई डिश नहीं मिली</div>
   </section>
 
-  <!-- ===== TIMER VIEW ===== -->
+  <!-- ===== TIMER ===== -->
   <section id="timerView" class="hidden">
     <div class="timer-panel">
       <h2>⏲️ Cooking Timer / कुकिंग टाइमर</h2>
       <div class="timer-display" id="timerDisplay">00:00</div>
-
       <div class="timer-inputs">
-        <input type="number" id="minInput" min="0" max="180" value="2"
-               placeholder="Min" />
+        <input type="number" id="minInput" min="0" max="180" value="2" placeholder="Min" />
         <button class="btn btn-primary" id="startTimerBtn">▶ Start</button>
         <button class="btn btn-secondary" id="pauseTimerBtn">⏸ Pause</button>
         <button class="btn btn-danger" id="resetTimerBtn">↺ Reset</button>
       </div>
       <p style="color: var(--muted); font-size: 0.9rem;">
         Quick preset:
-        <span id="presets" style="display:inline-flex; gap:8px; margin-left:8px; flex-wrap:wrap;">
-        </span>
+        <span id="presets" style="display:inline-flex; gap:8px; margin-left:8px; flex-wrap:wrap;"></span>
       </p>
     </div>
   </section>
@@ -380,22 +505,28 @@
 
 <script>
 /* ============================================================
+   THEME TOGGLE
+============================================================ */
+const themeToggle = document.getElementById("themeToggle");
+const htmlEl = document.documentElement;
+
+// Load saved theme
+const savedTheme = localStorage.getItem("zaiqa-theme") || "dark";
+htmlEl.setAttribute("data-theme", savedTheme);
+themeToggle.textContent = savedTheme === "dark" ? "🌙" : "☀️";
+
+themeToggle.onclick = () => {
+  const current = htmlEl.getAttribute("data-theme");
+  const next = current === "dark" ? "light" : "dark";
+  htmlEl.setAttribute("data-theme", next);
+  themeToggle.textContent = next === "dark" ? "🌙" : "☀️";
+  localStorage.setItem("zaiqa-theme", next);
+};
+
+/* ============================================================
    RECIPE DATABASE
-   Structure:
-   {
-     "Category": {
-        "dish_key": {
-           name_en, name_hi, time_min, servings,
-           required: [{en, hi}, ...],
-           optional: [{en, hi}, ...],
-           steps_en: [...],
-           steps_hi: [...]
-        }
-     }
-   }
 ============================================================ */
 const RECIPES = {
-
   "Breakfast": {
     "poha": {
       name_en: "Poha", name_hi: "पोहा",
@@ -429,7 +560,6 @@ const RECIPES = {
         "नींबू और सेव से सजाकर गरम परोसें।"
       ]
     },
-
     "omelette": {
       name_en: "Egg Omelette", name_hi: "अंडा ऑमलेट",
       time_min: 10, servings: 1,
@@ -460,7 +590,6 @@ const RECIPES = {
         "गरम परोसें।"
       ]
     },
-
     "aloo_paratha": {
       name_en: "Aloo Paratha", name_hi: "आलू पराठा",
       time_min: 25, servings: 2,
@@ -529,7 +658,6 @@ const RECIPES = {
         "तड़का दाल में मिलाएँ। चावल के साथ परोसें।"
       ]
     },
-
     "rajma_chawal": {
       name_en: "Rajma Chawal", name_hi: "राजमा चावल",
       time_min: 45, servings: 3,
@@ -561,7 +689,6 @@ const RECIPES = {
         "चावल के साथ परोसें।"
       ]
     },
-
     "chole_bhature": {
       name_en: "Chole Bhature", name_hi: "छोले भटूरे",
       time_min: 50, servings: 3,
@@ -632,7 +759,6 @@ const RECIPES = {
         "पनीर डालें, 5 मिनट पकाएँ। कसूरी मेथी से सजाएँ।"
       ]
     },
-
     "chicken_fry": {
       name_en: "Chicken Fry", name_hi: "चिकन फ्राई",
       time_min: 35, servings: 3,
@@ -667,7 +793,6 @@ const RECIPES = {
         "ढक्कन हटाकर तेल अलग होने तक भूनें। सजाकर परोसें।"
       ]
     },
-
     "fish_fry": {
       name_en: "Fish Fry", name_hi: "फिश फ्राई",
       time_min: 25, servings: 2,
@@ -685,4 +810,525 @@ const RECIPES = {
         { en: "Ajwain (carom seeds)", hi: "अजवाइन" }
       ],
       steps_en: [
-        "Clean fish, a
+        "Clean fish, apply turmeric, chilli, salt, lemon juice.",
+        "Rest 10 min.",
+        "Optional: coat lightly with rice flour/besan.",
+        "Heat oil in pan, fry fish 3-4 min each side.",
+        "Drain on tissue, serve with lemon and onion."
+      ],
+      steps_hi: [
+        "मछली साफ करें, हल्दी, मिर्च, नमक, नींबू रस लगाएँ।",
+        "10 मिनट रखें।",
+        "ऑप्शनल: चावल के आटे/बेसन की हल्की कोटिंग करें।",
+        "पैन में तेल गरम करें, हर तरफ 3-4 मिनट तलें।",
+        "टिशू पर निकालें, नींबू-प्याज के साथ परोसें।"
+      ]
+    }
+  },
+
+  "Fast Food": {
+    "veg_burger": {
+      name_en: "Veg Burger", name_hi: "वेज बर्गर",
+      time_min: 20, servings: 1,
+      required: [
+        { en: "Burger bun - 1", hi: "बर्गर बन - 1" },
+        { en: "Aloo tikki / patty - 1", hi: "आलू टिक्की / पैटी - 1" },
+        { en: "Onion rings, tomato slice", hi: "प्याज रिंग्स, टमाटर स्लाइस" },
+        { en: "Mayonnaise / Sauce", hi: "मेयोनेज़ / सॉस" }
+      ],
+      optional: [
+        { en: "Cheese slice", hi: "चीज़ स्लाइस" },
+        { en: "Lettuce", hi: "लेट्यूस" },
+        { en: "Cucumber slices", hi: "खीरे के स्लाइस" },
+        { en: "Butter (for toasting bun)", hi: "मक्खन (बन टोस्ट करने के लिए)" }
+      ],
+      steps_en: [
+        "Toast bun with butter (optional).",
+        "Fry patty if frozen.",
+        "Spread mayo on bun, add patty.",
+        "Add onion, tomato, cheese and veggies.",
+        "Close bun, press gently, serve."
+      ],
+      steps_hi: [
+        "बन को मक्खन के साथ टोस्ट करें (ऑप्शनल)।",
+        "फ्रॉज़न पैटी को तलें।",
+        "बन पर मेयो लगाएँ, पैटी रखें।",
+        "प्याज, टमाटर, चीज़ और सब्जियाँ डालें।",
+        "बन बंद करें, हल्का दबाएँ, परोसें।"
+      ]
+    },
+    "french_fries": {
+      name_en: "French Fries", name_hi: "फ्रेंच फ्राइज़",
+      time_min: 20, servings: 2,
+      required: [
+        { en: "Potatoes - 3 (cut in strips)", hi: "आलू - 3 (लंबी पट्टियों में कटा हुआ)" },
+        { en: "Oil - for frying", hi: "तेल - तलने के लिए" },
+        { en: "Salt", hi: "नमक" }
+      ],
+      optional: [
+        { en: "Red chilli powder", hi: "लाल मिर्च पाउडर" },
+        { en: "Chat masala", hi: "चाट मसाला" },
+        { en: "Tomato ketchup", hi: "टोमैटो केचप" },
+        { en: "Peri-peri masala", hi: "पेरी-पेरी मसाला" }
+      ],
+      steps_en: [
+        "Soak potato strips in water 15 min, pat dry.",
+        "Heat oil, fry on medium till soft.",
+        "Remove, increase heat, fry again till crispy.",
+        "Sprinkle salt and masala.",
+        "Serve with ketchup."
+      ],
+      steps_hi: [
+        "आलू की पट्टियों को 15 मिनट पानी में भिगोएँ, सुखाएँ।",
+        "तेल गरम करें, मध्यम आँच पर नरम होने तक तलें।",
+        "निकालें, आँच बढ़ाएँ, कुरकुरा होने तक दोबारा तलें।",
+        "नमक और मसाला छिड़कें।",
+        "केचप के साथ परोसें।"
+      ]
+    },
+    "pav_bhaji": {
+      name_en: "Pav Bhaji", name_hi: "पाव भाजी",
+      time_min: 30, servings: 3,
+      required: [
+        { en: "Boiled potatoes - 3", hi: "उबले आलू - 3" },
+        { en: "Onion - 2, Tomato - 2", hi: "प्याज - 2, टमाटर - 2" },
+        { en: "Pav bhaji masala - 2 tbsp", hi: "पाव भाजी मसाला - 2 चम्मच" },
+        { en: "Butter - 3 tbsp", hi: "मक्खन - 3 चम्मच" },
+        { en: "Pav - 4", hi: "पाव - 4" }
+      ],
+      optional: [
+        { en: "Green peas", hi: "हरी मटर" },
+        { en: "Capsicum", hi: "शिमला मिर्च" },
+        { en: "Cauliflower", hi: "फूलगोभी" },
+        { en: "Lemon", hi: "नींबू" },
+        { en: "Coriander leaves", hi: "धनिया पत्ती" }
+      ],
+      steps_en: [
+        "Mash boiled potatoes.",
+        "Heat butter, fry onion, add tomato and veggies.",
+        "Add masala and mash everything together.",
+        "Cook 5 min, add butter on top.",
+        "Toast pav with butter and serve."
+      ],
+      steps_hi: [
+        "उबले आलू मैश करें।",
+        "मक्खन गरम करें, प्याज भूनें, टमाटर और सब्जियाँ डालें।",
+        "मसाला डालें और सब कुछ मैश करें।",
+        "5 मिनट पकाएँ, ऊपर मक्खन डालें।",
+        "पाव को मक्खन में टोस्ट करके परोसें।"
+      ]
+    },
+    "samosa": {
+      name_en: "Samosa", name_hi: "समोसा",
+      time_min: 40, servings: 6,
+      required: [
+        { en: "Maida - 1 cup", hi: "मैदा - 1 कप" },
+        { en: "Boiled potatoes - 3", hi: "उबले आलू - 3" },
+        { en: "Oil for frying + 2 tbsp for dough", hi: "तेल तलने के लिए + 2 चम्मच आटे के लिए" },
+        { en: "Salt", hi: "नमक" },
+        { en: "Cumin seeds", hi: "जीरा" }
+      ],
+      optional: [
+        { en: "Green peas", hi: "हरी मटर" },
+        { en: "Green chilli", hi: "हरी मिर्च" },
+        { en: "Garam masala", hi: "गरम मसाला" },
+        { en: "Coriander leaves", hi: "धनिया पत्ती" },
+        { en: "Amchur (dry mango powder)", hi: "आमचूर" }
+      ],
+      steps_en: [
+        "Knead maida + oil + salt with water into firm dough.",
+        "Make potato filling with spices.",
+        "Roll dough, cut into semicircles, form cones.",
+        "Fill with potato mix, seal edges.",
+        "Deep fry on medium heat till golden.",
+        "Serve with chutney."
+      ],
+      steps_hi: [
+        "मैदा + तेल + नमक से पानी डालकर कड़ा आटा गूँधें।",
+        "मसालों के साथ आलू की फिलिंग बनाएँ।",
+        "आटा बेलें, अर्धवृत्त में काटें, कोन बनाएँ।",
+        "आलू भरें, किनारे बंद करें।",
+        "मध्यम आँच पर सुनहरा होने तक तलें।",
+        "चटनी के साथ परोसें।"
+      ]
+    }
+  },
+
+  "Sweet": {
+    "gulab_jamun": {
+      name_en: "Gulab Jamun", name_hi: "गुलाब जामुन",
+      time_min: 40, servings: 10,
+      required: [
+        { en: "Milk powder - 1 cup", hi: "मिल्क पाउडर - 1 कप" },
+        { en: "Maida - 3 tbsp", hi: "मैदा - 3 चम्मच" },
+        { en: "Milk - 2-3 tbsp (for dough)", hi: "दूध - 2-3 चम्मच (आटे के लिए)" },
+        { en: "Sugar - 1 cup", hi: "चीनी - 1 कप" },
+        { en: "Water - 1.5 cups", hi: "पानी - 1.5 कप" },
+        { en: "Oil/Ghee - for frying", hi: "तेल/घी - तलने के लिए" }
+      ],
+      optional: [
+        { en: "Cardamom powder", hi: "इलायची पाउडर" },
+        { en: "Saffron strands", hi: "केसर" },
+        { en: "Rose water", hi: "गुलाब जल" },
+        { en: "Chopped pistachios", hi: "कटे पिस्ते" }
+      ],
+      steps_en: [
+        "Make sugar syrup with water (1-string consistency).",
+        "Knead milk powder + maida + milk into soft dough.",
+        "Make small balls (no cracks).",
+        "Fry on low heat till golden brown.",
+        "Soak in warm syrup 30 min. Garnish."
+      ],
+      steps_hi: [
+        "पानी से चीनी की चाशनी बनाएँ (1-तार)।",
+        "मिल्क पाउडर + मैदा + दूध से नरम आटा गूँधें।",
+        "छोटी गोलियाँ बनाएँ (दरार नहीं)।",
+        "धीमी आँच पर सुनहरा होने तक तलें।",
+        "गरम चाशनी में 30 मिनट भिगोएँ। सजाएँ।"
+      ]
+    },
+    "kheer": {
+      name_en: "Rice Kheer", name_hi: "चावल की खीर",
+      time_min: 45, servings: 4,
+      required: [
+        { en: "Milk - 1 litre", hi: "दूध - 1 लीटर" },
+        { en: "Rice - 1/4 cup (washed)", hi: "चावल - 1/4 कप (धुला हुआ)" },
+        { en: "Sugar - 1/2 cup", hi: "चीनी - 1/2 कप" }
+      ],
+      optional: [
+        { en: "Cardamom powder", hi: "इलायची पाउडर" },
+        { en: "Saffron", hi: "केसर" },
+        { en: "Almonds & cashews", hi: "बादाम और काजू" },
+        { en: "Raisins", hi: "किशमिश" }
+      ],
+      steps_en: [
+        "Boil milk in a heavy pan.",
+        "Add washed rice, cook on low flame, stir often.",
+        "Cook till thick (25-30 min).",
+        "Add sugar, cardamom, saffron.",
+        "Garnish with dry fruits. Serve hot or cold."
+      ],
+      steps_hi: [
+        "गहरे पैन में दूध उबालें।",
+        "धुले चावल डालें, धीमी आँच पर पकाएँ, बीच-बीच में हिलाएँ।",
+        "गाढ़ा होने तक पकाएँ (25-30 मिनट)।",
+        "चीनी, इलायची, केसर डालें।",
+        "ड्राई फ्रूट्स से सजाएँ। गरम या ठंडा परोसें।"
+      ]
+    },
+    "besan_ladoo": {
+      name_en: "Besan Ladoo", name_hi: "बेसन लड्डू",
+      time_min: 30, servings: 8,
+      required: [
+        { en: "Besan (gram flour) - 2 cups", hi: "बेसन - 2 कप" },
+        { en: "Ghee - 1/2 cup", hi: "घी - 1/2 कप" },
+        { en: "Powdered sugar - 1 cup", hi: "पिसी चीनी - 1 कप" }
+      ],
+      optional: [
+        { en: "Cardamom powder", hi: "इलायची पाउडर" },
+        { en: "Chopped nuts", hi: "कटे मेवे" },
+        { en: "Raisins", hi: "किशमिश" }
+      ],
+      steps_en: [
+        "Heat ghee, add besan.",
+        "Roast on low flame till golden and aromatic (15-20 min).",
+        "Cool slightly, add sugar and cardamom.",
+        "Mix well, shape into ladoos.",
+        "Cool and store."
+      ],
+      steps_hi: [
+        "घी गरम करें, बेसन डालें।",
+        "धीमी आँच पर सुनहरा और खुशबूदार होने तक भूनें (15-20 मिनट)।",
+        "थोड़ा ठंडा करें, चीनी और इलायची डालें।",
+        "अच्छी तरह मिलाकर लड्डू बनाएँ।",
+        "ठंडा करके स्टोर करें।"
+      ]
+    }
+  }
+};
+
+/* ============================================================
+   STATE
+============================================================ */
+let currentCategory = Object.keys(RECIPES)[0];
+let currentLang = "both";
+
+const categoryTabsEl = document.getElementById("categoryTabs");
+const dishGridEl     = document.getElementById("dishGrid");
+const emptyStateEl   = document.getElementById("emptyState");
+const searchInputEl  = document.getElementById("searchInput");
+const modalOverlay   = document.getElementById("modalOverlay");
+const modalContent   = document.getElementById("modalContent");
+const mainTabsEl     = document.getElementById("mainTabs");
+const recipesView    = document.getElementById("recipesView");
+const timerView      = document.getElementById("timerView");
+
+/* ============================================================
+   RENDER CATEGORY TABS
+============================================================ */
+function renderCategories() {
+  categoryTabsEl.innerHTML = "";
+  Object.keys(RECIPES).forEach(cat => {
+    const btn = document.createElement("button");
+    btn.className = "tab-btn" + (cat === currentCategory ? " active" : "");
+    btn.textContent = cat;
+    btn.onclick = () => {
+      currentCategory = cat;
+      renderCategories();
+      renderDishes();
+      searchInputEl.value = "";
+    };
+    categoryTabsEl.appendChild(btn);
+  });
+}
+
+/* ============================================================
+   RENDER DISH CARDS
+============================================================ */
+function renderDishes(query = "") {
+  const q = query.trim().toLowerCase();
+  const dishes = RECIPES[currentCategory];
+  const filtered = Object.entries(dishes).filter(([key, d]) => {
+    if (!q) return true;
+    return (
+      d.name_en.toLowerCase().includes(q) ||
+      d.name_hi.includes(query) ||
+      key.toLowerCase().includes(q)
+    );
+  });
+
+  dishGridEl.innerHTML = "";
+  if (filtered.length === 0) {
+    emptyStateEl.classList.remove("hidden");
+    return;
+  }
+  emptyStateEl.classList.add("hidden");
+
+  filtered.forEach(([key, d]) => {
+    const card = document.createElement("div");
+    card.className = "dish-card";
+    card.innerHTML = `
+      <h3>${d.name_en}</h3>
+      <div class="hi">${d.name_hi}</div>
+      <div class="meta">
+        <span>⏱️ ${d.time_min} min</span>
+        <span>🍽️ ${d.servings} servings</span>
+      </div>
+    `;
+    card.onclick = () => openDishModal(key, d);
+    dishGridEl.appendChild(card);
+  });
+}
+
+/* ============================================================
+   MODAL
+============================================================ */
+function openDishModal(key, dish) {
+  currentLang = "both";
+  renderModalContent(dish);
+  modalOverlay.classList.add("show");
+}
+
+function renderModalContent(dish) {
+  const showEn = currentLang === "both" || currentLang === "en";
+  const showHi = currentLang === "both" || currentLang === "hi";
+
+  const requiredHtml = dish.required.map(item => {
+    if (currentLang === "en") return `<li>${item.en}</li>`;
+    if (currentLang === "hi") return `<li>${item.hi}</li>`;
+    return `<li>${item.en} <span class="hi">· ${item.hi}</span></li>`;
+  }).join("");
+
+  const optionalHtml = dish.optional.map(item => {
+    if (currentLang === "en") return `<li>${item.en}</li>`;
+    if (currentLang === "hi") return `<li>${item.hi}</li>`;
+    return `<li>${item.en} <span class="hi">· ${item.hi}</span></li>`;
+  }).join("");
+
+  let stepsHtml = "";
+  if (showEn) {
+    stepsHtml += `
+      <div class="section-title">👨‍🍳 Steps (English)</div>
+      <ol class="steps">${dish.steps_en.map(s => `<li>${s}</li>`).join("")}</ol>
+    `;
+  }
+  if (showHi) {
+    stepsHtml += `
+      <div class="section-title opt">👨‍🍳 स्टेप्स (हिन्दी)</div>
+      <ol class="steps hi">${dish.steps_hi.map(s => `<li>${s}</li>`).join("")}</ol>
+    `;
+  }
+
+  const titleHtml = currentLang === "hi"
+    ? `<h2>${dish.name_hi}</h2>`
+    : currentLang === "en"
+      ? `<h2>${dish.name_en}</h2>`
+      : `<h2>${dish.name_en}</h2><div class="hi-title">${dish.name_hi}</div>`;
+
+  modalContent.innerHTML = `
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <div class="owner-wrap" style="margin-bottom:16px;">
+      <div class="owner-name" style="font-size:0.95rem; padding:6px 18px;">
+        🌹محمد شريف ا لحق🌹
+      </div>
+    </div>
+
+    <div class="lang-toggle">
+      <button class="${currentLang === 'both' ? 'active' : ''}" data-lang="both">Both</button>
+      <button class="${currentLang === 'en' ? 'active' : ''}" data-lang="en">EN</button>
+      <button class="${currentLang === 'hi' ? 'active' : ''}" data-lang="hi">हिं</button>
+    </div>
+
+    ${titleHtml}
+
+    <div class="meta-row">
+      <span>⏱️ ${dish.time_min} min</span>
+      <span>🍽️ ${dish.servings} servings</span>
+    </div>
+
+    <div class="section-title">✅ Required / आवश्यक</div>
+    <ul class="ing-list">${requiredHtml}</ul>
+
+    <div class="section-title opt">⭐ Optional / वैकल्पिक (ज़रूरी नहीं)</div>
+    <ul class="ing-list">${optionalHtml}</ul>
+
+    ${stepsHtml}
+  `;
+
+  modalContent.querySelectorAll(".lang-toggle button").forEach(btn => {
+    btn.onclick = () => {
+      currentLang = btn.dataset.lang;
+      renderModalContent(dish);
+    };
+  });
+}
+
+function closeModal() { modalOverlay.classList.remove("show"); }
+
+modalOverlay.addEventListener("click", (e) => {
+  if (e.target === modalOverlay) closeModal();
+});
+
+/* ============================================================
+   SEARCH
+============================================================ */
+searchInputEl.addEventListener("input", (e) => renderDishes(e.target.value));
+
+/* ============================================================
+   MAIN TABS
+============================================================ */
+mainTabsEl.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.onclick = () => {
+    mainTabsEl.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    if (btn.dataset.tab === "recipes") {
+      recipesView.classList.remove("hidden");
+      timerView.classList.add("hidden");
+    } else {
+      recipesView.classList.add("hidden");
+      timerView.classList.remove("hidden");
+    }
+  };
+});
+
+/* ============================================================
+   TIMER
+============================================================ */
+let timerInterval = null;
+let remainingSeconds = 120;
+let timerRunning = false;
+
+const timerDisplay = document.getElementById("timerDisplay");
+const minInput     = document.getElementById("minInput");
+const startBtn     = document.getElementById("startTimerBtn");
+const pauseBtn     = document.getElementById("pauseTimerBtn");
+const resetBtn     = document.getElementById("resetTimerBtn");
+const presetsEl    = document.getElementById("presets");
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60).toString().padStart(2, "0");
+  const s = (sec % 60).toString().padStart(2, "0");
+  return `${m}:${s}`;
+}
+function updateTimerDisplay() { timerDisplay.textContent = formatTime(remainingSeconds); }
+
+function startTimer() {
+  if (timerRunning) return;
+  const mins = parseFloat(minInput.value) || 0;
+  if (mins <= 0) { alert("Sahi minutes daalo / Enter valid minutes"); return; }
+  if (remainingSeconds <= 0) remainingSeconds = Math.round(mins * 60);
+
+  timerRunning = true;
+  startBtn.textContent = "▶ Running";
+  startBtn.disabled = true;
+
+  timerInterval = setInterval(() => {
+    remainingSeconds--;
+    updateTimerDisplay();
+    if (remainingSeconds <= 0) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      startBtn.disabled = false;
+      startBtn.textContent = "▶ Start";
+      timerDisplay.textContent = "00:00";
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const beep = (delay) => {
+          setTimeout(() => {
+            const o = ctx.createOscillator();
+            o.type = "sine"; o.frequency.value = 880;
+            o.connect(ctx.destination);
+            o.start(); setTimeout(() => o.stop(), 400);
+          }, delay);
+        };
+        beep(0); beep(500);
+      } catch (e) {}
+      alert("🔔 Time up! Khana ready hai / खाना तैयार है!");
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerRunning = false;
+    startBtn.disabled = false;
+    startBtn.textContent = "▶ Resume";
+  }
+}
+
+function resetTimer() {
+  pauseTimer();
+  remainingSeconds = Math.round((parseFloat(minInput.value) || 0) * 60);
+  startBtn.textContent = "▶ Start";
+  updateTimerDisplay();
+}
+
+startBtn.onclick = startTimer;
+pauseBtn.onclick = pauseTimer;
+resetBtn.onclick = resetTimer;
+
+[1, 2, 5, 10, 15, 30].forEach(m => {
+  const btn = document.createElement("button");
+  btn.className = "btn btn-secondary";
+  btn.style.padding = "4px 12px";
+  btn.style.fontSize = "0.8rem";
+  btn.textContent = m + "m";
+  btn.onclick = () => { minInput.value = m; resetTimer(); };
+  presetsEl.appendChild(btn);
+});
+
+/* ============================================================
+   INIT
+============================================================ */
+function init() {
+  renderCategories();
+  renderDishes();
+  updateTimerDisplay();
+}
+init();
+</script>
+</body>
+</html>
