@@ -293,7 +293,7 @@ function answer(q){let t=q.toLowerCase().trim();if(/किसने|बनाय
 $('#send').onclick=()=>{let q=$('#ask').value.trim();if(!q)return;stopVoice();say(q,'user');$('#ask').value='';say(answer(q))};
 $('#ask').onkeydown=e=>{if(e.key==='Enter')$('#send').click()};
 
-say('सलाम! मैं अल ज़ायका सहायक हूँ। किसी रेसिपी की सामग्री, स्वाद या बनाने का तरीका पूछें। 🎤 दबाकर बोलकर भी पूछ सकते हैं।');
+say('अस्सलामों अलैकुम ! मैं अल ज़ायका सहायक हूँ। किसी रेसिपी की सामग्री, स्वाद या बनाने का तरीका पूछें। 🎤 दबाकर बोलकर भी पूछ सकते हैं।');
 
 applySettings(); render(); display();
 </script></body></html>
