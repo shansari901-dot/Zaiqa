@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cooking Assistant | कुकिंग असिस्टेंट</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card2: #273449;
+    --accent: #f59e0b;
+    --accent2: #10b981;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --danger: #ef4444;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1a2540 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.55;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    padding: 20px 0 30px;
+  }
+
+  header h1 {
+    font-size: 2rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 8px;
+  }
+
+  header p { color: var(--muted); font-size: 0.95rem; }
+
+  /* ===== Navigation Tabs ===== */
+  .tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .tab-btn {
+    background: var(--card);
+    color: var(--text);
+    border: 2px solid transparent;
+    padding: 12px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .tab-btn.active { background: var(--accent); color: #0f172a; }
+
+  /* ===== Search ===== */
+  .search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .search-box input {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    border: 2px solid var(--card2);
+    background: var(--card);
+    color: var(--text);
+    font-size: 1rem;
+    outline: none;
+  }
+
+  .search-box input:focus { border-color: var(--accent); }
+
+  /* ===== Dish Cards ===== */
+  .dish-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .dish-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.25s;
+  }
+
+  .dish-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    background: var(--card2);
+  }
+
+  .dish-card h3 { font-size: 1.1rem; margin-bottom: 4px; }
+  .dish-card .hi { color: var(--accent); font-size: 0.95rem; }
+  .dish-card .meta {
+    margin-top: 10px;
+    display: flex;
+    gap: 12px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* ===== Detail Modal ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 30px 16px;
+    overflow-y: auto;
+    z-index: 100;
+  }
+
+  .modal-overlay.show { display: flex; }
+
+  .modal {
+    background: var(--card);
+    border-radius: var(--radius);
+    max-width: 720px;
+    width: 100%;
+    padding: 28px;
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: var(--danger);
+    color: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  .modal h2 {
+    font-size: 1.6rem;
+    margin-bottom: 4px;
+  }
+
+  .modal .hi-title {
+    color: var(--accent);
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    background: var(--card2);
+    border-radius: 10px;
+    font-size: 0.9rem;
+  }
+
+  .section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 18px 0 10px;
+    padding-left: 8px;
+    border-left: 4px solid var(--accent);
+  }
+
+  .section-title.opt { border-color: var(--accent2); }
+
+  ul.ing-list { list-style: none; }
+  ul.ing-list li {
+    padding: 6px 0;
+    border-bottom: 1px dashed #334155;
+    font-size: 0.92rem;
+  }
+  ul.ing-list li span.hi { color: var(--muted); }
+
+  .steps { counter-reset: s; list-style: none; }
+  .steps li {
+    counter-increment: s;
+    padding: 8px 0 8px 38px;
+    position: relative;
+    font-size: 0.92rem;
+  }
+  .steps li::before {
+    content: counter(s);
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 26px;
+    height: 26px;
+    background: var(--accent);
+    color: #0f172a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .steps.hi li::before { background: var(--accent2); }
+
+  .lang-toggle {
+    display: inline-flex;
+    background: var(--card2);
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 16px;
+  }
+
+  .lang-toggle button {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    padding: 6px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .lang-toggle button.active { background: var(--accent); color: #0f172a; }
+
+  /* ===== Timer ===== */
+  .timer-panel {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  .timer-display {
+    font-size: 4rem;
+    font-weight: 700;
+    font-family: "Courier New", monospace;
+    color: var(--accent);
+    margin: 20px 0;
+    letter-spacing: 4px;
+  }
+
+  .timer-inputs {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .timer-inputs input {
+    width: 120px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--card2);
+    background: var(--card2);
+    color: var(--text);
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    border-radius: 10px;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary { background: var(--accent); color: #0f172a; }
+  .btn-primary:hover { background: #fbbf24; }
+
+  .btn-secondary { background: var(--card2); color: var(--text); }
+  .btn-secondary:hover { background: #334155; }
+
+  .btn-danger { background: var(--danger); color: white; }
+
+  .hidden { display: none !important; }
+
+  .empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.5rem; }
+    .timer-display { font-size: 2.8rem; }
+    .modal { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>🍳 Cooking Assistant</h1>
+    <p>कुकिंग असिस्टेंट · Required + Optional ingredients · Hindi &amp; English</p>
+  </header>
+
+  <!-- Main Tabs -->
+  <div class="tabs" id="mainTabs">
+    <button class="tab-btn active" data-tab="recipes">🍽️ Recipes / रेसिपी</button>
+    <button class="tab-btn" data-tab="timer">⏲️ Timer / टाइमर</button>
+  </div>
+
+  <!-- ===== RECIPES VIEW ===== -->
+  <section id="recipesView">
+
+    <!-- Category Tabs -->
+    <div class="tabs" id="categoryTabs"></div>
+
+    <!-- Search -->
+    <div class="search-box">
+      <input type="text" id="searchInput"
+             placeholder="Search dish... / डिश खोजें..." />
+    </div>
+
+    <!-- Dish Grid -->
+    <div class="dish-grid" id="dishGrid"></div>
+    <div class="empty hidden" id="emptyState">😕 Koi dish nahi mili / कोई डिश नहीं मिली</div>
+  </section>
+
+  <!-- ===== TIMER VIEW ===== -->
+  <section id="timerView" class="hidden">
+    <div class="timer-panel">
+      <h2>⏲️ Cooking Timer / कुकिंग टाइमर</h2>
+      <div class="timer-display" id="timerDisplay">00:00</div>
+
+      <div class="timer-inputs">
+        <input type="number" id="minInput" min="0" max="180" value="2"
+               placeholder="Min" />
+        <button class="btn btn-primary" id="startTimerBtn">▶ Start</button>
+        <button class="btn btn-secondary" id="pauseTimerBtn">⏸ Pause</button>
+        <button class="btn btn-danger" id="resetTimerBtn">↺ Reset</button>
+      </div>
+      <p style="color: var(--muted); font-size: 0.9rem;">
+        Quick preset:
+        <span id="presets" style="display:inline-flex; gap:8px; margin-left:8px; flex-wrap:wrap;">
+        </span>
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== DETAIL MODAL ===== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+/* ============================================================
+   RECIPE DATABASE
+   Structure:
+   {
+     "Category": {
+        "dish_key": {
+           name_en, name_hi, time_min, servings,
+           required: [{en, hi}, ...],
+           optional: [{en, hi}, ...],
+           steps_en: [...],
+           steps_hi: [...]
+        }
+     }
+   }
+============================================================ */
+const RECIPES = {
+
+  "Breakfast": {
+    "poha": {
+      name_en: "Poha", name_hi: "पोहा",
+      time_min: 15, servings: 2,
+      required: [
+        { en: "Poha (flattened rice) - 2 cups", hi: "पोहा - 2 कप" },
+        { en: "Onion - 1 (chopped)", hi: "प्याज - 1 (कटी हुई)" },
+        { en: "Oil - 2 tbsp", hi: "तेल - 2 चम्मच" },
+        { en: "Salt", hi: "नमक" },
+        { en: "Turmeric - 1/2 tsp", hi: "हल्दी - 1/2 चम्मच" }
+      ],
+      optional: [
+        { en: "Peanuts", hi: "मूंगफली" },
+        { en: "Green chilli", hi: "हरी मिर्च" },
+        { en: "Curry leaves", hi: "कड़ी पत्ता" },
+        { en: "Lemon", hi: "नींबू" },
+        { en: "Sev", hi: "सेव" }
+      ],
+      steps_en: [
+        "Wash poha and drain water.",
+        "Heat oil, add onion and fry till golden.",
+        "Add turmeric, salt and mix.",
+        "Add poha and mix gently. Cook 3-4 min.",
+        "Garnish with lemon and sev, serve hot."
+      ],
+      steps_hi: [
+        "पोहा धोकर पानी निकाल लें।",
+        "तेल गरम करें, प्याज डालकर सुनहरा होने तक भूनें।",
+        "हल्दी और नमक डालकर मिलाएँ।",
+        "पोहा डालें और धीरे से मिलाएँ। 3-4 मिनट पकाएँ।",
+        "नींबू और सेव से सजाकर गरम परोसें।"
+      ]
+    },
+
+    "omelette": {
+      name_en: "Egg Omelette", name_hi: "अंडा ऑमलेट",
+      time_min: 10, servings: 1,
+      required: [
+        { en: "Eggs - 2", hi: "अंडे - 2" },
+        { en: "Oil/Butter - 1 tsp", hi: "तेल/मक्खन - 1 चम्मच" },
+        { en: "Salt", hi: "नमक" }
+      ],
+      optional: [
+        { en: "Onion (chopped)", hi: "प्याज (कटी हुई)" },
+        { en: "Green chilli", hi: "हरी मिर्च" },
+        { en: "Coriander leaves", hi: "धनिया पत्ती" },
+        { en: "Cheese", hi: "चीज़" },
+        { en: "Black pepper", hi: "काली मिर्च" }
+      ],
+      steps_en: [
+        "Beat eggs with salt.",
+        "Add optional veggies.",
+        "Heat oil in pan, pour mixture.",
+        "Cook 2 min, flip and cook 1 min.",
+        "Serve hot."
+      ],
+      steps_hi: [
+        "अंडों को नमक के साथ फेंटें।",
+        "ऑप्शनल सब्जियाँ डालें।",
+        "पैन में तेल गरम करें, मिश्रण डालें।",
+        "2 मिनट पकाएँ, पलटें और 1 मिनट पकाएँ।",
+        "गरम परोसें।"
+      ]
+    },
+
+    "aloo_paratha": {
+      name_en: "Aloo Paratha", name_hi: "आलू पराठा",
+      time_min: 25, servings: 2,
+      required: [
+        { en: "Wheat flour - 2 cups", hi: "गेहूँ का आटा - 2 कप" },
+        { en: "Boiled potatoes - 3", hi: "उबले आलू - 3" },
+        { en: "Salt", hi: "नमक" },
+        { en: "Ghee/Oil for frying", hi: "घी/तेल तलने के लिए" }
+      ],
+      optional: [
+        { en: "Green chilli", hi: "हरी मिर्च" },
+        { en: "Coriander leaves", hi: "धनिया पत्ती" },
+        { en: "Onion (finely chopped)", hi: "प्याज (बारीक कटी)" },
+        { en: "Garam masala", hi: "गरम मसाला" },
+        { en: "Butter", hi: "मक्खन" }
+      ],
+      steps_en: [
+        "Knead flour + water + salt into soft dough.",
+        "Mash potatoes, mix salt and optional spices.",
+        "Stuff potato mixture into dough ball.",
+        "Roll out flat.",
+        "Fry on tawa with ghee till golden both sides.",
+        "Serve hot with curd or butter."
+      ],
+      steps_hi: [
+        "आटा + पानी + नमक से नरम आटा गूँधें।",
+        "आलू मैश करें, नमक और मसाले मिलाएँ।",
+        "आटे की लोई में आलू भरें।",
+        "बेलकर गोल पराठा बनाएँ।",
+        "तवे पर घी के साथ दोनों तरफ सुनहरा करें।",
+        "गरम-गरम दही या मक्खन के साथ परोसें।"
+      ]
+    }
+  },
+
+  "Lunch": {
+    "dal_rice": {
+      name_en: "Dal Rice", name_hi: "दाल चावल",
+      time_min: 30, servings: 2,
+      required: [
+        { en: "Toor/Arhar dal - 1 cup", hi: "तूर/अरहर दाल - 1 कप" },
+        { en: "Rice - 1 cup", hi: "चावल - 1 कप" },
+        { en: "Water", hi: "पानी" },
+        { en: "Salt", hi: "नमक" },
+        { en: "Turmeric", hi: "हल्दी" }
+      ],
+      optional: [
+        { en: "Tomato", hi: "टमाटर" },
+        { en: "Garlic", hi: "लहसुन" },
+        { en: "Cumin seeds", hi: "जीरा" },
+        { en: "Ghee", hi: "घी" },
+        { en: "Green chilli", hi: "हरी मिर्च" }
+      ],
+      steps_en: [
+        "Wash dal and rice separately.",
+        "Pressure cook dal with turmeric, salt and water (3 whistles).",
+        "Cook rice with water (2 whistles).",
+        "Optional: prepare tadka with ghee, cumin, garlic.",
+        "Mix tadka into dal. Serve with rice."
+      ],
+      steps_hi: [
+        "दाल और चावल अलग-अलग धोएँ।",
+        "दाल को हल्दी, नमक और पानी के साथ प्रेशर कुकर में 3 सीटी तक पकाएँ।",
+        "चावल को पानी के साथ 2 सीटी तक पकाएँ।",
+        "ऑप्शनल: घी, जीरा, लहसुन का तड़का बनाएँ।",
+        "तड़का दाल में मिलाएँ। चावल के साथ परोसें।"
+      ]
+    },
+
+    "rajma_chawal": {
+      name_en: "Rajma Chawal", name_hi: "राजमा चावल",
+      time_min: 45, servings: 3,
+      required: [
+        { en: "Rajma (kidney beans) - 1 cup (soaked overnight)", hi: "राजमा - 1 कप (रातभर भिगोएँ)" },
+        { en: "Onion - 2", hi: "प्याज - 2" },
+        { en: "Tomato - 2", hi: "टमाटर - 2" },
+        { en: "Oil - 2 tbsp", hi: "तेल - 2 चम्मच" },
+        { en: "Salt, turmeric, red chilli", hi: "नमक, हल्दी, लाल मिर्च" }
+      ],
+      optional: [
+        { en: "Ginger-garlic paste", hi: "अदरक-लहसुन पेस्ट" },
+        { en: "Garam masala", hi: "गरम मसाला" },
+        { en: "Coriander leaves", hi: "धनिया पत्ती" },
+        { en: "Butter", hi: "मक्खन" }
+      ],
+      steps_en: [
+        "Pressure cook soaked rajma with salt (5-6 whistles).",
+        "Heat oil, fry onion till golden.",
+        "Add tomato and spices, cook till soft.",
+        "Add cooked rajma with water, simmer 15 min.",
+        "Serve with rice."
+      ],
+      steps_hi: [
+        "भिगोए राजमा को नमक के साथ प्रेशर कुकर में 5-6 सीटी तक पकाएँ।",
+        "तेल गरम करें, प्याज सुनहरा होने तक भूनें।",
+        "टमाटर और मसाले डालें, नरम होने तक पकाएँ।",
+        "पका राजमा पानी के साथ डालें, 15 मिनट उबालें।",
+        "चावल के साथ परोसें।"
+      ]
+    },
+
+    "chole_bhature": {
+      name_en: "Chole Bhature", name_hi: "छोले भटूरे",
+      time_min: 50, servings: 3,
+      required: [
+        { en: "Chickpeas (chole) - 1 cup soaked", hi: "छोले - 1 कप भिगोए" },
+        { en: "Onion - 2, Tomato - 2", hi: "प्याज - 2, टमाटर - 2" },
+        { en: "Chole masala - 2 tbsp", hi: "छोले मसाला - 2 चम्मच" },
+        { en: "Maida - 2 cups", hi: "मैदा - 2 कप" },
+        { en: "Oil for frying", hi: "तेल तलने के लिए" },
+        { en: "Salt", hi: "नमक" }
+      ],
+      optional: [
+        { en: "Curd - 2 tbsp (for bhature dough)", hi: "दही - 2 चम्मच (भटूरे के आटे में)" },
+        { en: "Baking soda - 1/4 tsp", hi: "बेकिंग सोडा - 1/4 चम्मच" },
+        { en: "Ginger-garlic paste", hi: "अदरक-लहसुन पेस्ट" },
+        { en: "Green chilli", hi: "हरी मिर्च" },
+        { en: "Lemon", hi: "नींबू" }
+      ],
+      steps_en: [
+        "Pressure cook chickpeas till soft.",
+        "Fry onion-tomato masala, add chole masala.",
+        "Add chickpeas, simmer 20 min.",
+        "Knead maida + curd + salt + soda, rest 2 hours.",
+        "Roll bhature and deep fry till puffy.",
+        "Serve hot with chole."
+      ],
+      steps_hi: [
+        "छोलों को प्रेशर कुकर में नरम होने तक पकाएँ।",
+        "प्याज-टमाटर मसाला भूनें, छोले मसाला डालें।",
+        "छोले डालें, 20 मिनट उबालें।",
+        "मैदा + दही + नमक + सोडा गूँधें, 2 घंटे रखें।",
+        "भटूरे बेलकर तेल में फुलाकर तलें।",
+        "छोले के साथ गरम परोसें।"
+      ]
+    }
+  },
+
+  "Dinner": {
+    "paneer_butter_masala": {
+      name_en: "Paneer Butter Masala", name_hi: "पनीर बटर मसाला",
+      time_min: 30, servings: 2,
+      required: [
+        { en: "Paneer - 250g (cubed)", hi: "पनीर - 250 ग्राम (टुकड़े)" },
+        { en: "Tomato - 3", hi: "टमाटर - 3" },
+        { en: "Butter - 2 tbsp", hi: "मक्खन - 2 चम्मच" },
+        { en: "Cream - 2 tbsp", hi: "क्रीम - 2 चम्मच" },
+        { en: "Salt, red chilli, garam masala", hi: "नमक, लाल मिर्च, गरम मसाला" }
+      ],
+      optional: [
+        { en: "Cashews - 10", hi: "काजू - 10" },
+        { en: "Kasuri methi", hi: "कसूरी मेथी" },
+        { en: "Onion - 1", hi: "प्याज - 1" },
+        { en: "Ginger-garlic paste", hi: "अदरक-लहसुन पेस्ट" },
+        { en: "Sugar - 1/2 tsp", hi: "चीनी - 1/2 चम्मच" }
+      ],
+      steps_en: [
+        "Boil tomatoes (and cashews) and make puree.",
+        "Heat butter, add onion/ginger-garlic (optional).",
+        "Add tomato puree, cook 5 min.",
+        "Add spices, cream and mix.",
+        "Add paneer, simmer 5 min. Garnish with kasuri methi."
+      ],
+      steps_hi: [
+        "टमाटर (और काजू) उबालकर प्यूरी बनाएँ।",
+        "मक्खन गरम करें, प्याज/अदरक-लहसुन (ऑप्शनल) डालें।",
+        "टमाटर प्यूरी डालें, 5 मिनट पकाएँ।",
+        "मसाले और क्रीम डालकर मिलाएँ।",
+        "पनीर डालें, 5 मिनट पकाएँ। कसूरी मेथी से सजाएँ।"
+      ]
+    },
+
+    "chicken_fry": {
+      name_en: "Chicken Fry", name_hi: "चिकन फ्राई",
+      time_min: 35, servings: 3,
+      required: [
+        { en: "Chicken - 500g (with bone or boneless)", hi: "चिकन - 500 ग्राम (हड्डी सहित या बोनलेस)" },
+        { en: "Onion - 2 (chopped)", hi: "प्याज - 2 (कटी हुई)" },
+        { en: "Ginger-garlic paste - 1 tbsp", hi: "अदरक-लहसुन पेस्ट - 1 चम्मच" },
+        { en: "Red chilli powder - 1 tsp", hi: "लाल मिर्च पाउडर - 1 चम्मच" },
+        { en: "Turmeric - 1/2 tsp", hi: "हल्दी - 1/2 चम्मच" },
+        { en: "Oil - 4 tbsp", hi: "तेल - 4 चम्मच" },
+        { en: "Salt", hi: "नमक" }
+      ],
+      optional: [
+        { en: "Curd - 2 tbsp (for marination)", hi: "दही - 2 चम्मच (मैरिनेशन के लिए)" },
+        { en: "Garam masala", hi: "गरम मसाला" },
+        { en: "Curry leaves", hi: "कड़ी पत्ता" },
+        { en: "Coriander leaves", hi: "धनिया पत्ती" },
+        { en: "Lemon juice", hi: "नींबू का रस" }
+      ],
+      steps_en: [
+        "Marinate chicken with salt, turmeric, chilli, ginger-garlic (and curd).",
+        "Rest 15 min.",
+        "Heat oil, fry onion till brown.",
+        "Add chicken, cook on medium flame 15-20 min covered.",
+        "Uncover, fry till oil separates. Garnish and serve."
+      ],
+      steps_hi: [
+        "चिकन को नमक, हल्दी, मिर्च, अदरक-लहसुन (और दही) में मैरिनेट करें।",
+        "15 मिनट रखें।",
+        "तेल गरम करें, प्याज भूरा होने तक भूनें।",
+        "चिकन डालें, ढककर मध्यम आँच पर 15-20 मिनट पकाएँ।",
+        "ढक्कन हटाकर तेल अलग होने तक भूनें। सजाकर परोसें।"
+      ]
+    },
+
+    "fish_fry": {
+      name_en: "Fish Fry", name_hi: "फिश फ्राई",
+      time_min: 25, servings: 2,
+      required: [
+        { en: "Fish pieces - 4 (Rohu/Pomfret/Surmai)", hi: "मछली के टुकड़े - 4 (रोहू/पोम्फ्रेट/सुरमई)" },
+        { en: "Turmeric - 1 tsp", hi: "हल्दी - 1 चम्मच" },
+        { en: "Red chilli powder - 1 tsp", hi: "लाल मिर्च पाउडर - 1 चम्मच" },
+        { en: "Salt", hi: "नमक" },
+        { en: "Oil - for frying", hi: "तेल - तलने के लिए" }
+      ],
+      optional: [
+        { en: "Lemon juice", hi: "नींबू का रस" },
+        { en: "Rice flour / Besan (for coating)", hi: "चावल का आटा / बेसन (कोटिंग के लिए)" },
+        { en: "Ginger-garlic paste", hi: "अदरक-लहसुन पेस्ट" },
+        { en: "Ajwain (carom seeds)", hi: "अजवाइन" }
+      ],
+      steps_en: [
+        "Clean fish, a
